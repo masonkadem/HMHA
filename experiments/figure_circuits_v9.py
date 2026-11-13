@@ -36,7 +36,7 @@ LW = 0.7
 fig = plt.figure(figsize=(7.0, 3.55))
 rows = fig.add_gridspec(2, 1, height_ratios=[1.12, 1.12], hspace=0.48)
 top = rows[0].subgridspec(1, 3, width_ratios=[2.45, 1.0, 0.85], wspace=0.28)
-bot = rows[1].subgridspec(1, 2, width_ratios=[2.95, 1.05], wspace=0.25)
+bot = rows[1].subgridspec(1, 2, width_ratios=[2.8, 1.2], wspace=0.22)
 
 
 def arrow(ax, x0, y0, x1, y1, color=K, lw=LW, ms=4.5):
@@ -219,7 +219,7 @@ ax.text(0.36, 0.63, "kept in all 5 seeds", fontsize=5.6, va="center")
 ax.add_patch(Rectangle((2.75, 0.53), 0.26, 0.2, fc=PINK, ec="none"))
 ax.text(3.11, 0.63, "in some", fontsize=5.6, va="center")
 ax.add_patch(Rectangle((4.15, 0.53), 0.26, 0.2, fc="white", ec=G2, lw=0.6))
-ax.text(4.51, 0.63, "never" + (f"    outside the circuit: {', '.join(f'{l}.{h}' for l, h in outside)}" if outside else ""),
+ax.text(4.51, 0.63, "never" + (f"    also kept: {', '.join(f'{l}.{h}' for l, h in outside)}" if outside else ""),
         fontsize=5.6, va="center")
 
 title(ax, "d", "GPT-2 small, frozen: kept heads on the hand-mapped circuit")
@@ -230,26 +230,25 @@ ROWS = [(f"ours ({min(nk)}–{max(nk)})", [c["acc"]["rule"]["0.01"] for c in CR]
         ("published (26)", [c["acc"]["published"] for c in CR], ld("published"), G2),
         ("full (144)", [c["acc"]["full"] for c in CR], [1.0] * len(CR), K),
         ("ranked once", [c["acc"]["once"]["0.01"] for c in CR], ld("once"), "#cfcfcf")]
-right = bot[1].subgridspec(2, 1, hspace=0.75)
-for k_, (key, name, lim) in enumerate(((1, "correct name (%)", (0, 1.0)), (2, "logit difference (% of full)", (-0.3, 1.3)))):
-    ia = fig.add_subplot(right[k_])
-    for i, row in enumerate(ROWS):
-        v = np.asarray(row[key])
-        ia.barh(i, v.mean(), height=0.62, color=row[3], lw=0)
-        ia.hlines(i, v.min(), v.max(), color=K, lw=0.6)
-        ia.text(max(v.max(), 0) + 0.03 * (lim[1] - lim[0]), i, f"{v.mean() * 100:.0f}", va="center", fontsize=5,
-                color=RED if i == 0 else K, fontweight="bold" if i == 0 else "normal")
-    ia.axvline(0, color=K, lw=0.5)
-    ia.set(xlim=lim, ylim=(len(ROWS) - 0.45, -0.55), yticks=range(len(ROWS)), xticks=[])
-    ia.set_yticklabels([r[0] for r in ROWS], fontsize=5.3)
-    ia.get_yticklabels()[0].set_color(RED)
-    ia.tick_params(axis="y", length=0, pad=2)
-    for sp in ("top", "right", "bottom", "left"):
-        ia.spines[sp].set_visible(False)
-    if k_ == 0:
-        title(ia, "e", "Held out: " + name)
-    else:
-        ia.set_title(name, fontsize=6.2, pad=3, loc="left")
+# a small table of numbers: range over the 5 seeds, as in the text
+ia = fig.add_subplot(bot[1]); ia.axis("off"); ia.set(xlim=(0, 1.12), ylim=(0, 1))
+num_ = lambda x: f"−{-x}" if x < 0 else f"{x}"
+rng_ = lambda v: (lambda lo, hi: num_(lo) if lo == hi else (f"{num_(lo)} to {num_(hi)}" if lo < 0 else f"{lo}–{hi}"))(
+    round(100 * min(v)), round(100 * max(v)))
+xs_ = (0.0, 0.66, 1.12)
+ia.text(xs_[1], 0.86, "correct\nname (%)", ha="right", va="bottom", fontsize=5.6, color=G1)
+ia.text(xs_[2], 0.86, "logit diff.\n(% of full)", ha="right", va="bottom", fontsize=5.6, color=G1)
+ia.plot([0, 1.12], [0.84, 0.84], color=K, lw=0.6)
+for i, (name, acc, ldv, c) in enumerate(ROWS):
+    y = 0.72 - 0.17 * i
+    col = RED if i == 0 else K
+    ia.text(xs_[0], y, name, va="center", fontsize=6.0, color=col, fontweight="bold" if i == 0 else "normal")
+    ia.text(xs_[1], y, rng_(acc), va="center", ha="right", fontsize=6.0, color=col)
+    ia.text(xs_[2], y, rng_(ldv), va="center", ha="right", fontsize=6.0, color=col)
+ia.plot([0, 1.12], [0.72 - 0.17 * 3.6] * 2, color=K, lw=0.6)
+ia.text(0, 0.72 - 0.17 * 3.6 - 0.05, "held out, 5 seeds; ranked once: same\nnumber of heads, one removal each",
+        va="top", fontsize=5.0, color=G1)
+title(ia, "e", "Held-out results")
 
 out = os.path.join(ROOT, "paper", "neuroai", "fig_circuits_v9")
 for ext in ("pdf", "png"):

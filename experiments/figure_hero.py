@@ -84,7 +84,7 @@ if GPT2:
             for i, s_ in enumerate(sts):
                 bx, by = at(i)
                 tx, ty = bx + side * 0.18, by + 0.38
-                mx, my = (bx + tx) / 2 - side * 0.25 * (ty - by), (by + ty) / 2 + side * 0.25 * (tx - bx)
+                mx, my = (bx + tx) / 2, (by + ty) / 2                      # straight twig
                 t_ = np.linspace(0, 1, 16)
                 xs = (1 - t_) ** 2 * bx + 2 * (1 - t_) * t_ * mx + t_ ** 2 * tx
                 ys = (1 - t_) ** 2 * by + 2 * (1 - t_) * t_ * my + t_ ** 2 * ty
