@@ -1,0 +1,257 @@
+"""Figure 3, known circuits, laid out like Figure 2: task, model, result.
+  a  induction task, with the kept circuit's predictions and the same model with layer 2 switched off
+     (one model, seed 0, cached in figures/induction_model.pt by experiments/figure_induction.py)
+  b  induction model: 2 layers x 8 heads, the 2 + 1 valves the rule keeps open
+  c  induction runs: open heads per layer, 10 runs
+  d  the published IOI circuit of Wang et al. (2023) in GPT-2 small; red = kept in all 5 seeds at the lowest
+     upkeep, pink = in some
+  e  held-out accuracy and logit difference (results/gpt2_cross)
+
+  python experiments/figure_circuits_v9.py  ->  paper/neuroai/fig_circuits_v9.pdf (and .png)
+"""
+import glob, os, pickle, sys
+import numpy as np
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+from matplotlib.patches import Rectangle, FancyBboxPatch, Polygon
+
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+sys.path.insert(0, os.path.join(ROOT, "src"))
+from dataclasses import replace
+import torch
+from hemo.induction import ICfg, InductionNet, train, make_batch, predict_mask
+
+RED, PINK, K, G1, G2, G3 = "#b2182b", "#e8a5a5", "#111111", "#6b6b6b", "#a8a8a8", "#e4e4e4"
+plt.rcParams.update({
+    "font.family": "sans-serif", "font.sans-serif": ["Arial", "Helvetica", "DejaVu Sans"],
+    "mathtext.fontset": "custom", "mathtext.rm": "Arial", "mathtext.it": "Arial:italic", "mathtext.bf": "Arial:bold",
+    "font.size": 7, "axes.titlesize": 7, "axes.labelsize": 7, "xtick.labelsize": 6.5, "ytick.labelsize": 6.5,
+    "legend.fontsize": 6, "axes.titlelocation": "left", "axes.spines.top": False, "axes.spines.right": False,
+    "axes.linewidth": 0.6, "xtick.major.width": 0.6, "ytick.major.width": 0.6, "xtick.major.size": 2.5,
+    "ytick.major.size": 2.5, "legend.frameon": False, "savefig.dpi": 450, "pdf.fonttype": 42})
+title = lambda ax, letter, text="": ax.set_title(rf"$\mathbf{{{letter}}}$   {text}", pad=4)
+LW = 0.7
+
+fig = plt.figure(figsize=(7.0, 3.55))
+rows = fig.add_gridspec(2, 1, height_ratios=[1.12, 1.12], hspace=0.48)
+top = rows[0].subgridspec(1, 3, width_ratios=[2.45, 1.0, 0.85], wspace=0.28)
+bot = rows[1].subgridspec(1, 2, width_ratios=[2.95, 1.05], wspace=0.25)
+
+
+def arrow(ax, x0, y0, x1, y1, color=K, lw=LW, ms=4.5):
+    ax.annotate("", xy=(x1, y1), xytext=(x0, y0),
+                arrowprops=dict(arrowstyle="-|>", color=color, lw=lw, mutation_scale=ms, shrinkA=0, shrinkB=0))
+
+
+def adder(ax, x, y):
+    """A summing node, drawn as markers so it stays round whatever the panel's aspect."""
+    ax.plot(x, y, marker="o", ms=5.0, mfc="white", mec=K, mew=LW, zorder=4)
+    ax.plot(x, y, marker="+", ms=3.6, mec=K, mew=LW, zorder=5)
+
+
+# ---------------------------------------------------------------- a  induction task, kept circuit on and off
+SAME_I = dict(probe="logit", price_mode="bar", price_frac=0.05, steps=6000, squeeze_at=0.0, trial=0)
+icfg = replace(ICfg(), rule="collateral", seed=0, **SAME_I)
+CACHE = os.path.join(ROOT, "figures", "induction_model.pt")
+blob = torch.load(CACHE, map_location="cpu") if os.path.exists(CACHE) else None
+if blob is None or blob.get("cfg") != SAME_I:                # same cache as experiments/figure_induction.py
+    model, out_ = train(icfg)
+    blob = {"state": model.cpu().state_dict(), "kept": torch.tensor(out_["kept"]), "cfg": SAME_I}
+    torch.save(blob, CACHE)
+imodel = InductionNet(icfg); imodel.load_state_dict(blob["state"]); imodel.eval()
+gate = blob["kept"].float()
+off = gate.clone(); off[imodel.sizes[0]:] = 0                # every kept layer-2 head switched off
+with torch.no_grad():
+    gen = torch.Generator().manual_seed(7)
+    for _ in range(200):                                     # an example with a short prefix and gap
+        tok, starts = make_batch(1, icfg, gen)
+        if int(starts[0, 0]) <= 2 and 3 <= int(starts[0, 1] - starts[0, 0]) - icfg.L <= 5:
+            break
+    pred_on, pred_off = imodel(tok, gate).argmax(-1)[0], imodel(tok, off).argmax(-1)[0]
+mask = predict_mask(starts, icfg)[0]
+f0, s0 = int(starts[0, 0]), int(starts[0, 1])
+end = s0 + icfg.L
+ax = fig.add_subplot(top[0]); ax.axis("off")
+ax.set(xlim=(-5.4, end + 1.6), ylim=(-3.0, 2.1))
+for y, name in ((0, "sequence"), (-1.3, "kept heads"), (-2.45, "layer 2 off")):
+    ax.text(-5.4, y, name, va="center", color=G1, fontsize=5.8)
+for t in range(end):
+    rep = f0 <= t < f0 + icfg.L or s0 <= t < s0 + icfg.L
+    ax.add_patch(Rectangle((t - 0.45, -0.4), 0.9, 0.8, fc=G3 if rep else "white", ec=K if rep else G2, lw=0.5))
+    ax.text(t, 0, str(int(tok[0, t])), ha="center", va="center", fontsize=4.2, color=K if rep else G1)
+ok = {}
+for row, pred in ((-1.3, pred_on), (-2.45, pred_off)):
+    ok[row] = 0
+    for t in range(end - 1):
+        if not mask[t]:
+            continue
+        hit = int(pred[t]) == int(tok[0, t + 1])
+        ok[row] += hit
+        ax.add_patch(Rectangle((t + 1 - 0.45, row - 0.4), 0.9, 0.8, fc="white", ec=K if hit else RED, lw=0.5 if hit else 0.9))
+        ax.text(t + 1, row, str(int(pred[t])), ha="center", va="center", fontsize=4.2, color=K if hit else RED)
+nr = int(mask.sum())
+ax.text(end + 0.3, -1.3, f"{ok[-1.3]}/{nr}", va="center", fontsize=5.6, color=K)
+ax.text(end + 0.3, -2.45, f"{ok[-2.45]}/{nr}", va="center", fontsize=5.6, color=RED)
+x0, x1, yb = s0 + 2, f0 + 3, 1.05                            # from a token in the repeat back to what followed it
+ax.plot([x0, x0, x1], [0.45, yb, yb], color=RED, lw=0.7)
+arrow(ax, x1, yb + 0.01, x1, 0.45, color=RED, ms=5)
+ax.text((x0 + x1) / 2, yb + 0.15, f"after {int(tok[0, x0])} came {int(tok[0, x1])} last time, so predict {int(tok[0, x1])}",
+        ha="center", va="bottom", fontsize=5.5, color=RED)
+title(ax, "a", "Induction task")
+
+# ---------------------------------------------------------------- b  induction model
+ax = fig.add_subplot(top[1]); ax.axis("off"); ax.set(xlim=(0, 6.2), ylim=(0.4, 12.4))
+xr = 0.9                                                    # residual stream
+ax.text(xr, 12.15, "tokens", ha="center", va="center", fontsize=5.4)
+arrow(ax, xr, 11.8, xr, 11.25)
+ax.add_patch(Polygon([(xr - 0.45, 11.25), (xr + 0.45, 11.25), (xr + 0.8, 10.45), (xr - 0.8, 10.45)], closed=True,
+                     fc="white", ec=K, lw=LW, zorder=3))
+ax.plot([xr, xr], [10.45, 1.6], color=K, lw=2.0, solid_capstyle="butt", zorder=1)
+hx = [1.95 + 0.55 * i for i in range(8)]
+
+
+def layer(yb, open_set, name):
+    ax.plot([xr, hx[-1]], [yb, yb], color=K, lw=LW)
+    for i, x in enumerate(hx):
+        on = i in open_set
+        arrow(ax, x, yb, x, yb - 0.35, ms=3.5)
+        ax.add_patch(Rectangle((x - 0.17, yb - 1.55), 0.34, 1.2, fc="white", ec=K if on else G2, lw=LW,
+                               ls="-" if on else (0, (2, 1.5)), zorder=3))
+        ax.plot([x, x], [yb - 1.55, yb - 1.75], color=K if on else G2, lw=LW)
+        ax.add_patch(Rectangle((x - 0.12, yb - 2.1), 0.24, 0.35, fc=RED if on else "white",
+                               ec=RED if on else G2, lw=0.6, zorder=3))
+        ax.plot([x, x], [yb - 2.1, yb - 2.4], color=K if on else G2, lw=LW)
+    ax.plot([xr, hx[-1]], [yb - 2.4, yb - 2.4], color=K, lw=LW)
+    arrow(ax, hx[0], yb - 2.4, xr + 0.3, yb - 2.4, ms=3.5)
+    adder(ax, xr, yb - 2.4)
+    ax.text(hx[0] - 0.15, yb + 0.18, name, fontsize=5.2, va="bottom")
+
+
+kept_i = [int(x) for x in blob["kept"]]                     # the heads panel a's model kept
+layer(9.8, {i for i in range(8) if kept_i[i]}, "layer 1: 8 heads")
+layer(6.2, {i for i in range(8) if kept_i[8 + i]}, "layer 2: 8 heads")
+ax.add_patch(Rectangle((xr - 0.6, 1.6), 1.2, 0.85, fc="white", ec=K, lw=LW, zorder=3))
+arrow(ax, xr, 1.6, xr, 1.0)
+ax.text(xr - 0.7, 0.55, "next token", ha="left", va="center", fontsize=5.4)
+title(ax, "b", "Model: two layers")
+
+# ---------------------------------------------------------------- c  induction runs
+RUNS = [r for r in (pickle.load(open(p, "rb")) for p in glob.glob(os.path.join(ROOT, "results", "induction", "*.pkl")))
+        if isinstance(r, dict) and "cfg" in r]
+SAME = dict(probe="logit", price_mode="bar", price_frac=0.05, steps=6000, squeeze_at=0.0, trial=0, start_frac=0.25,
+            rule="collateral")
+base = ICfg()
+rs = [r for r in RUNS if all(r["cfg"].get(k, getattr(base, k)) == v for k, v in SAME.items()) and tuple(r["sizes"]) == (8, 8)]
+ax = fig.add_subplot(top[2])
+for r in rs:
+    led = np.asarray(r["hist"]["ledger"]) > 0
+    for cols, color, label in ((slice(0, 8), RED, "layer 1"), (slice(8, None), K, "layer 2")):
+        ax.plot(led[:, cols].sum(1), color=color, lw=0.8, alpha=0.6, label=label if r["cfg"]["seed"] == 0 else None)
+ax.axhline(1, color=G2, lw=0.7, ls="--", zorder=0)
+ax.set(xlim=(0, 6000), ylim=(0, 8.6), yticks=[0, 1, 2, 4, 8], xticks=[0, 3000, 6000], xticklabels=["0", "3k", "6k"],
+       xlabel="training step", ylabel="open heads")
+ax.legend(loc="upper right", handlelength=1.0, handletextpad=0.4, borderaxespad=0, fontsize=5.6)
+title(ax, "c", f"Closes to 2 + 1 ({len(rs)} runs)")
+
+# ---------------------------------------------------------------- GPT-2 results shared by d and e
+WANG = {
+    "name movers": [(9, 6), (9, 9), (10, 0)],
+    "backup name movers": [(9, 0), (9, 7), (10, 1), (10, 2), (10, 6), (10, 10), (11, 2), (11, 9)],
+    "negative name movers": [(10, 7), (11, 10)],
+    "S-inhibition": [(7, 3), (7, 9), (8, 6), (8, 10)],
+    "induction": [(5, 5), (5, 8), (5, 9), (6, 9)],
+    "duplicate token": [(0, 1), (0, 10), (3, 0)],
+    "previous token": [(2, 2), (4, 11)],
+}
+role = {h: r for r, hs in WANG.items() for h in hs}
+R = [pickle.load(open(os.path.join(ROOT, "results", "gpt2_ioi_wang", f"ioiwang_pf0.01_s{s}.pkl"), "rb")) for s in range(5)]
+times = {}
+for r in R:
+    for h in map(tuple, r["kept"]):
+        times[h] = times.get(h, 0) + 1
+kept = {h for h, c in times.items() if c == len(R)}
+some = {h for h, c in times.items() if c < len(R)}
+outside = sorted(h for h in kept if h not in role)
+CR = [pickle.load(open(os.path.join(ROOT, "results", "gpt2_cross", f"cross_s{s}.pkl"), "rb")) for s in range(5)]
+nk = [len(r["kept"]) for r in R]
+
+# ---------------------------------------------------------------- d  the published circuit
+ax = fig.add_subplot(bot[0]); ax.axis("off"); ax.set(xlim=(-0.05, 11.0), ylim=(0.2, 6.3))
+ax.text(0.0, 6.12, "Then, Mary and John went to the store. John gave a drink to → Mary", fontsize=5.6,
+        color=G1, style="italic", va="center")
+CW, CH, GAP = 0.8, 0.5, 0.1
+
+
+def box(x, y, w, name, heads, per_row):
+    nrow = int(np.ceil(len(heads) / per_row))
+    h = 0.55 + nrow * (CH + GAP) + 0.12
+    ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0,rounding_size=0.1", fc="#f7f7f7", ec=G2, lw=0.6))
+    ax.text(x + w / 2, y + h - 0.28, name, ha="center", va="center", fontsize=5.6)
+    for i, hd in enumerate(sorted(heads)):
+        r, c = divmod(i, per_row)
+        m = min(per_row, len(heads) - r * per_row)
+        x0 = x + (w - m * CW - (m - 1) * GAP) / 2 + c * (CW + GAP)
+        y0 = y + h - 0.6 - (r + 1) * (CH + GAP) + GAP
+        on = hd in kept
+        ax.add_patch(FancyBboxPatch((x0, y0), CW, CH, boxstyle="round,pad=0,rounding_size=0.07",
+                                    fc=RED if on else PINK if hd in some else "white",
+                                    ec="none" if (on or hd in some) else G2, lw=0.6))
+        ax.text(x0 + CW / 2, y0 + CH / 2, f"{hd[0]}.{hd[1]}", ha="center", va="center", fontsize=5.8,
+                color="white" if on else G1)
+    return dict(l=x, r=x + w, b=y, t=y + h, m=y + h / 2)
+
+
+P = box(0.0, 3.55, 2.1, "previous token", WANG["previous token"], 2)
+D = box(0.0, 1.05, 2.1, "duplicate token", WANG["duplicate token"], 2)
+I = box(2.65, 3.0, 2.0, "induction", WANG["induction"], 2)
+S = box(5.3, 2.15, 2.0, "S-inhibition", WANG["S-inhibition"], 2)
+N = box(7.95, 4.6, 3.0, "name movers", WANG["name movers"], 3)
+B = box(7.95, 1.65, 3.0, "backup name movers", WANG["backup name movers"], 3)
+M = box(7.95, 0.3, 3.0, "negative name movers", WANG["negative name movers"], 3)
+arrow(ax, P["r"], P["m"], I["l"], P["m"])
+arrow(ax, I["r"], I["m"], S["l"], S["m"] + 0.3)
+arrow(ax, D["r"], D["m"], S["l"], S["m"] - 0.3)
+for T in (N, B, M):
+    arrow(ax, S["r"], S["m"], T["l"], T["m"])
+ax.add_patch(Rectangle((0.0, 0.53), 0.26, 0.2, fc=RED, ec="none"))
+ax.text(0.36, 0.63, "kept in all 5 seeds", fontsize=5.6, va="center")
+ax.add_patch(Rectangle((2.75, 0.53), 0.26, 0.2, fc=PINK, ec="none"))
+ax.text(3.11, 0.63, "in some", fontsize=5.6, va="center")
+ax.add_patch(Rectangle((4.15, 0.53), 0.26, 0.2, fc="white", ec=G2, lw=0.6))
+ax.text(4.51, 0.63, "never" + (f"    outside the circuit: {', '.join(f'{l}.{h}' for l, h in outside)}" if outside else ""),
+        fontsize=5.6, va="center")
+
+title(ax, "d", "GPT-2 small, frozen: kept heads on the hand-mapped circuit")
+
+# ---------------------------------------------------------------- e  held-out results, same number of heads
+ld = lambda key: [(c["ld"][key]["0.01"] if isinstance(c["ld"][key], dict) else c["ld"][key]) / c["ld"]["full"] for c in CR]
+ROWS = [(f"ours ({min(nk)}–{max(nk)})", [c["acc"]["rule"]["0.01"] for c in CR], ld("rule"), RED),
+        ("published (26)", [c["acc"]["published"] for c in CR], ld("published"), G2),
+        ("full (144)", [c["acc"]["full"] for c in CR], [1.0] * len(CR), K),
+        ("ranked once", [c["acc"]["once"]["0.01"] for c in CR], ld("once"), "#cfcfcf")]
+right = bot[1].subgridspec(2, 1, hspace=0.75)
+for k_, (key, name, lim) in enumerate(((1, "correct name (%)", (0, 1.0)), (2, "logit difference (% of full)", (-0.3, 1.3)))):
+    ia = fig.add_subplot(right[k_])
+    for i, row in enumerate(ROWS):
+        v = np.asarray(row[key])
+        ia.barh(i, v.mean(), height=0.62, color=row[3], lw=0)
+        ia.hlines(i, v.min(), v.max(), color=K, lw=0.6)
+        ia.text(max(v.max(), 0) + 0.03 * (lim[1] - lim[0]), i, f"{v.mean() * 100:.0f}", va="center", fontsize=5,
+                color=RED if i == 0 else K, fontweight="bold" if i == 0 else "normal")
+    ia.axvline(0, color=K, lw=0.5)
+    ia.set(xlim=lim, ylim=(len(ROWS) - 0.45, -0.55), yticks=range(len(ROWS)), xticks=[])
+    ia.set_yticklabels([r[0] for r in ROWS], fontsize=5.3)
+    ia.get_yticklabels()[0].set_color(RED)
+    ia.tick_params(axis="y", length=0, pad=2)
+    for sp in ("top", "right", "bottom", "left"):
+        ia.spines[sp].set_visible(False)
+    if k_ == 0:
+        title(ia, "e", "Held out: " + name)
+    else:
+        ia.set_title(name, fontsize=6.2, pad=3, loc="left")
+
+out = os.path.join(ROOT, "paper", "neuroai", "fig_circuits_v9")
+for ext in ("pdf", "png"):
+    fig.savefig(f"{out}.{ext}", bbox_inches="tight", facecolor="white")
+print("wrote", out, "| kept in all seeds:", len(kept), "in some:", len(some), "outside circuit:", outside)

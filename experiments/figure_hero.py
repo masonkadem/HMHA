@@ -8,14 +8,17 @@
   d  heads: loss + upkeep x open heads; closing heads moves downhill until the heads needed
 
   python experiments/figure_hero.py  ->  paper/neuroai/fig_hero.pdf (and .png)
+
+With --gpt2, panel b is data instead: GPT-2 small after the rule on IOI, drawn as a pruned tree (trunk = residual
+stream, a branch per layer, a twig per head; red = kept in all 5 seeds at the lowest upkeep, pink = in some,
+grey = closed; results/gpt2_ioi_wang)  ->  paper/neuroai/fig_hero_gpt2.pdf (and .png)
 """
-import os
+import os, pickle, sys
 import numpy as np
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyArrowPatch, Polygon, Rectangle
-from scipy.interpolate import splprep, splev
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 RED = "#b2182b"
@@ -54,8 +57,53 @@ ax.text(0.95, 0.1, "little flow:\nregresses", fontsize=5.3, color=G1, ha="right"
 ax.text(-0.95, 0.1, "flow:\nkept", fontsize=5.3, color=RED, ha="left", va="bottom")
 title(ax, "a", "Brain vessels")
 
+GPT2 = "--gpt2" in sys.argv
+if GPT2:
+    # ------------------------------------------------------------ b  GPT-2 small after the rule, as a pruned tree
+    R = [pickle.load(open(os.path.join(ROOT, "results", "gpt2_ioi_wang", f"ioiwang_pf0.01_s{s}.pkl"), "rb"))
+         for s in range(5)]
+    times = {}
+    for r_ in R:
+        for h in map(tuple, r_["kept"]):
+            times[h] = times.get(h, 0) + 1
+    state = lambda l, h: "kept" if times.get((l, h)) == len(R) else "some" if (l, h) in times else "closed"
+    PINK = "#e8a5a5"
+    # drawn like panel a: the residual stream is the trunk, from the tokens (bottom) to the output (top); each
+    # layer sends a branch up-left (heads 0-5) and up-right (6-11), and each head is a curved twig on it
+    ax = fig.add_subplot(gs[0, 1]); ax.axis("off"); ax.set(xlim=(-3.15, 2.75), ylim=(-0.9, 13.4))
+    ax.plot([0, 0], [-0.6, 12.2], color=RED, lw=2.6, solid_capstyle="round", zorder=2)
+    ang = np.radians(35)
+    for l in range(12):
+        for side, hs in ((-1, range(5, -1, -1)), (1, range(6, 12))):
+            at = lambda i: (side * (0.35 + 0.42 * i) * np.cos(ang), l + (0.35 + 0.42 * i) * np.sin(ang))
+            sts = [state(l, h) for h in hs]
+            far = max([i for i, s_ in enumerate(sts) if s_ != "closed"], default=-1)
+            ax.plot([0, at(5)[0]], [l, at(5)[1]], color=G2, lw=0.35, ls=(0, (1.0, 1.0)), zorder=1)
+            if far >= 0:
+                ax.plot([0, at(far)[0]], [l, at(far)[1]], color=RED, lw=1.0, solid_capstyle="round", zorder=2)
+            for i, s_ in enumerate(sts):
+                bx, by = at(i)
+                tx, ty = bx + side * 0.18, by + 0.38
+                mx, my = (bx + tx) / 2 - side * 0.25 * (ty - by), (by + ty) / 2 + side * 0.25 * (tx - bx)
+                t_ = np.linspace(0, 1, 16)
+                xs = (1 - t_) ** 2 * bx + 2 * (1 - t_) * t_ * mx + t_ ** 2 * tx
+                ys = (1 - t_) ** 2 * by + 2 * (1 - t_) * t_ * my + t_ ** 2 * ty
+                on = s_ != "closed"
+                ax.plot(xs, ys, color=RED if s_ == "kept" else PINK if on else G2, lw=0.9 if on else 0.3,
+                        ls="-" if on else (0, (1.0, 1.0)), solid_capstyle="round", zorder=3 if on else 1)
+                if on:
+                    ax.scatter(tx, ty, s=3.5, color=RED if s_ == "kept" else PINK, lw=0, zorder=4)
+    n_all = sum(1 for c in times.values() if c == len(R))
+    ax.text(0.35, -0.75, "tokens", fontsize=5.0, color=G1, ha="left", va="center")
+    ax.text(-3.15, 11.2, "L11", fontsize=4.8, color=G1, ha="left", va="center")
+    ax.text(-3.15, 0.2, "L0", fontsize=4.8, color=G1, ha="left", va="center")
+    title(ax, "b", f"GPT-2 small: {n_all} of 144 kept")
+
 # ---------------------------------------------------------------- b  attention heads, architecture style
-ax = fig.add_subplot(gs[0, 1]); ax.axis("off"); ax.set(xlim=(0, 10), ylim=(0, 8.6))
+ax = fig.add_subplot(gs[0, 1]) if not GPT2 else None
+if GPT2:
+    ax = fig.add_axes([0, 0, 0.01, 0.01]); ax.set_visible(False)             # the schematic is drawn off-figure
+ax.axis("off"); ax.set(xlim=(0, 10), ylim=(0, 8.6))
 LW = 0.7
 
 
@@ -83,7 +131,8 @@ arrow(5.0, 1.45, 5.0, 0.6)
 ax.text(9.15, 6.0, "heads", fontsize=5.2, color=G1, ha="left", va="center")
 ax.text(9.15, 4.27, "valves", fontsize=5.2, color=RED, ha="left", va="center")
 ax.text(7.7, 2.1, "read-out", fontsize=5.2, color=G1, ha="left", va="center")
-title(ax, "b", "Attention heads")
+if not GPT2:
+    title(ax, "b", "Attention heads")
 
 # ---------------------------------------------------------------- c  Murray's law
 ax = fig.add_subplot(gs[1, 0])
@@ -119,7 +168,7 @@ ax.text(12.4, 0.5, "upkeep", fontsize=5.3, color=G1, ha="right", va="top")
 ax.set(xlim=(-0.3, 12.6), ylim=(-0.05, 1.25), xticks=[0, 4, 8, 12], yticks=[], xlabel="open heads", ylabel="cost")
 title(ax, "d", "Our rule")
 
-out = os.path.join(ROOT, "paper", "neuroai", "fig_hero")
+out = os.path.join(ROOT, "paper", "neuroai", "fig_hero_gpt2" if GPT2 else "fig_hero")
 for ext in ("pdf", "png"):
     fig.savefig(f"{out}.{ext}", bbox_inches="tight", facecolor="white")
 print("wrote", out)

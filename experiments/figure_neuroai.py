@@ -83,7 +83,7 @@ ROW = "--row" in sys.argv                # full width, second row of Figure 2: p
 COL3 = "--col3" in sys.argv or ROW       # the methods panel in its COL3 form (weak and strong L0 rows)
 if ROW:
     fig = plt.figure(figsize=(7.0, 1.28))
-    gs = fig.add_gridspec(1, 3, width_ratios=[1.0, 1.35, 1.0], wspace=0.75)
+    gs = fig.add_gridspec(1, 4, width_ratios=[0.75, 1.2, 0.85, 0.8], wspace=0.95)
     SA, SB, SC, SD = gs[0], gs[1], gs[2], None
 elif COL3:
     fig = plt.figure(figsize=(3.35, 3.25))
@@ -103,14 +103,19 @@ ax = fig.add_subplot(SA)
 for k, shade in zip(EQUAL, (PINK, "#d6604d", RED)):
     r = sorted(runs(**RULE, n_rel=k), key=lambda r: get(r, "seed"))[0]
     on = (r["hist"]["ledger"] > 0).sum(1)
-    ax.plot(np.arange(len(on)), on, color=shade, lw=1.0, drawstyle="steps-post", label=f"$k^*={k}$")
+    ax.plot(np.arange(len(on)), on, color=shade, lw=1.2 if ROW else 1.0, drawstyle="steps-post", label=f"$k^*={k}$")
     ax.axhline(k, color=G2, lw=0.6, ls=":")
+# in the row figure the axis stops at 2.5k: the counts are settled by about 1.3k and flat to the end (4k)
 ax.set(yscale="log", ylim=(1.5, 45), yticks=[2, 4, 8, 16, 32], yticklabels=["2", "4", "8", "16", "32"],
-       xlim=(0, 4000), xticks=[0, 2000, 4000], xticklabels=["0", "2k", "4k"],
-       xlabel="training step", ylabel="open heads")
+       xlim=(0, 2500 if ROW else 4000), xticks=[0, 1000, 2000] if ROW else [0, 2000, 4000],
+       xticklabels=["0", "1k", "2k"] if ROW else ["0", "2k", "4k"], xlabel="training step", ylabel="open heads")
 ax.minorticks_off()
-ax.legend(loc="upper right", handlelength=1.0, borderaxespad=0)
-ax.set_title(r"$\mathbf{d}$   Heads closing" if ROW else r"$\mathbf{a}$   Heads closing", pad=4)
+if ROW:
+    ax.text(0.98, 0.86, "no target\nsize given", transform=ax.transAxes, ha="right", va="center",
+            fontsize=6.5, color=K, style="italic")
+else:
+    ax.legend(loc="upper right", handlelength=1.0, borderaxespad=0)
+ax.set_title(r"$\mathbf{d}$   Closing" if ROW else r"$\mathbf{a}$   Heads closing", pad=4)
 
 if not SIMPLE:
     # ---------------------------------------------------------------- b  methods
@@ -119,7 +124,8 @@ if not SIMPLE:
     rows = [("Ours", score(RULE)),
             ("ZipLM-style", score({**RULE, "oneshot": 1, "budget_hold_frac": 0.3})),
             ("Michel et al.", score(dict(supply="prune"))),
-            *((("$L_0$, weak penalty", gates[0.05]), ("$L_0$, strong penalty", gates[1.0])) if COL3
+            *(((("$L_0$ weak" if ROW else "$L_0$, weak penalty"), gates[0.05]),
+                (("$L_0$ strong" if ROW else "$L_0$, strong penalty"), gates[1.0])) if COL3
               else (("Voita et al.", gates[best]),)),
             ("no fade", score({**RULE, "taper": 0})),
             ("no re-fit", score({**RULE, "local_value": "ablate"})),
@@ -167,7 +173,36 @@ ax.minorticks_off()
 ax.text(0.85, 1.25, "predicted\ncollapse", fontsize=5.5, color=G1, va="center", ha="right")
 ax.set_title(r"$\mathbf{f}$   Upkeep" if ROW else r"$\mathbf{b}$   Upkeep" if (SIMPLE or COL3) else r"$\mathbf{c}$   Upkeep", pad=4)
 
-if not (SIMPLE or COL3):
+if ROW:
+    # ---------------------------------------------------------------- g  backups under failure, pre-registered runs
+    from collections import Counter
+    from math import comb
+    value = lambda B, R, p: (1 - p) * sum(comb(B - 1, a) * (1 - p) ** a * p ** (B - 1 - a)
+                                          for a in range(min(R - 1, B - 1) + 1)) / R
+    predict = lambda R, p, price: max(B for B in range(1, 33) if value(B, R, p) >= price)
+    BRULE = dict(task="multi_relation", supply="local", taper=100, budget_hold_frac=0.1, conserve=0,
+                 local_value="refit", oneshot=0, trial=0, plant_copies=0, probe_masks=32, steps=4000,
+                 phases="", sprout=0)
+    BACK = [r for r in load(("results/backup",)) if all(get(r, k) == v for k, v in BRULE.items())
+            and get(r, "head_dropout") > 0]          # the 100 runs predicted in results/backup/predictions.md
+    pts = [(predict(get(r, "n_rel"), get(r, "head_dropout"), get(r, "price_frac")), kept(r)) for r in BACK]
+    exact = sum(pr == m for pr, m in pts)
+    within = sum(abs(pr - m) <= 1 for pr, m in pts)
+    print(f"panel g: {len(pts)} runs, {exact} exact, {within} within one head")
+    ax = fig.add_subplot(gs[3])
+    lo, hi = 1.5, 13.5
+    ax.plot([lo, hi], [lo, hi], color=G2, lw=0.6, ls="--", zorder=0)
+    jit = np.random.default_rng(0)                   # one equal dot per run, spread so overlapping runs show
+    for pr, m in pts:
+        ax.scatter(pr + jit.uniform(-0.35, 0.35), m + jit.uniform(-0.25, 0.25), s=3.5,
+                   color=RED if pr == m else K, alpha=0.7, lw=0)
+    ax.set(xlim=(lo, hi), ylim=(lo, hi), xticks=[4, 8, 12], yticks=[4, 8, 12],
+           xlabel="predicted heads", ylabel="heads kept")
+    ax.text(0.04, 0.98, f"{within}/{len(pts)}\nwithin 1\n{exact} exact", transform=ax.transAxes,
+            ha="left", va="top", fontsize=5.6, color=RED, linespacing=1.1)
+    ax.set_title(r"$\mathbf{g}$   Backups", pad=4)
+
+if not (SIMPLE or COL3 or ROW):
     # ---------------------------------------------------------------- d  changing demand
     ax = fig.add_subplot(gs[3])
     total = None
