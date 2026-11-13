@@ -74,13 +74,16 @@ We know of no earlier pruning rule that says in advance what it will keep. On ou
 \centering
 \footnotesize
 \setlength{\tabcolsep}{2.2pt}
-\newcommand{\y}{$\checkmark$}
-\newcommand{\n}{\textcolor{black!40}{--}}
+\definecolor{ours}{HTML}{B2182B}
+\newcommand{\y}{\raisebox{-0.15ex}{\scalebox{1.6}{$\bullet$}}}
+\newcommand{\yo}{\textcolor{ours}{\y}}
+\newcommand{\n}{\textcolor{black!35}{---}}
 \begin{tabular}{@{}llccccc@{}}
 \toprule
 Method & Unit & \begin{tabular}[c]{@{}c@{}}During\\training\end{tabular} & \begin{tabular}[c]{@{}c@{}}Re-fit\\score\end{tabular} & \begin{tabular}[c]{@{}c@{}}Re-values\\each step\end{tabular} & \begin{tabular}[c]{@{}c@{}}No target\\size\end{tabular} & \begin{tabular}[c]{@{}c@{}}Predicts\\size\end{tabular} \\
 \midrule
-\textbf{Ours} & head & \y & \y & \y & \y & \y \\
+\textcolor{ours}{\textbf{Ours}} & \textcolor{ours}{head} & \yo & \yo & \yo & \yo & \yo \\
+\addlinespace[2pt]
 CHG & head & \n & \n & \n & \y & \n \\
 ZipLM & head & \n & \y & \y & \n & \n \\
 Michel & head & \n & \n & \y & \n & \n \\
