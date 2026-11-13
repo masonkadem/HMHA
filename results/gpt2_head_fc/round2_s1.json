@@ -1,0 +1,264 @@
+{
+ "seed": 1,
+ "n": 1500,
+ "kept": [
+  [
+   0,
+   1
+  ],
+  [
+   2,
+   2
+  ],
+  [
+   3,
+   0
+  ],
+  [
+   4,
+   11
+  ],
+  [
+   5,
+   5
+  ],
+  [
+   5,
+   8
+  ],
+  [
+   5,
+   9
+  ],
+  [
+   6,
+   9
+  ],
+  [
+   7,
+   9
+  ],
+  [
+   8,
+   6
+  ],
+  [
+   8,
+   10
+  ],
+  [
+   9,
+   6
+  ],
+  [
+   9,
+   9
+  ],
+  [
+   10,
+   0
+  ],
+  [
+   10,
+   2
+  ],
+  [
+   10,
+   6
+  ],
+  [
+   10,
+   10
+  ],
+  [
+   11,
+   2
+  ],
+  [
+   11,
+   3
+  ]
+ ],
+ "role_gap": {
+  "obs": 0.2892131262288672,
+  "p": 9.999000099990002e-05,
+  "null95": 0.09277174507616082
+ },
+ "role_gap_variants": {
+  "no global signal removal": 0.3041655490472426,
+  "no template removal": 0.24440752143602326,
+  "all positions": 0.12226145596432343
+ },
+ "roles_unsupervised": {
+  "ari": 0.25075367973044865,
+  "p": 0.0009995002498750624,
+  "null95": 0.089377549210853,
+  "clusters": [
+   0,
+   1,
+   1,
+   0,
+   1,
+   1,
+   1,
+   1,
+   2,
+   3,
+   3,
+   3,
+   3,
+   4,
+   3,
+   0,
+   3,
+   5,
+   5,
+   5,
+   5,
+   3,
+   5,
+   6,
+   6,
+   5
+  ],
+  "heads": [
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    10
+   ],
+   [
+    2,
+    2
+   ],
+   [
+    3,
+    0
+   ],
+   [
+    4,
+    11
+   ],
+   [
+    5,
+    5
+   ],
+   [
+    5,
+    8
+   ],
+   [
+    5,
+    9
+   ],
+   [
+    6,
+    9
+   ],
+   [
+    7,
+    3
+   ],
+   [
+    7,
+    9
+   ],
+   [
+    8,
+    6
+   ],
+   [
+    8,
+    10
+   ],
+   [
+    9,
+    0
+   ],
+   [
+    9,
+    6
+   ],
+   [
+    9,
+    7
+   ],
+   [
+    9,
+    9
+   ],
+   [
+    10,
+    0
+   ],
+   [
+    10,
+    1
+   ],
+   [
+    10,
+    2
+   ],
+   [
+    10,
+    6
+   ],
+   [
+    10,
+    7
+   ],
+   [
+    10,
+    10
+   ],
+   [
+    11,
+    2
+   ],
+   [
+    11,
+    9
+   ],
+   [
+    11,
+    10
+   ]
+  ],
+  "roles": [
+   "duplicate token",
+   "duplicate token",
+   "previous token",
+   "duplicate token",
+   "previous token",
+   "induction",
+   "induction",
+   "induction",
+   "induction",
+   "S-inhibition",
+   "S-inhibition",
+   "S-inhibition",
+   "S-inhibition",
+   "backup name movers",
+   "name movers",
+   "backup name movers",
+   "name movers",
+   "name movers",
+   "backup name movers",
+   "backup name movers",
+   "backup name movers",
+   "negative name movers",
+   "backup name movers",
+   "backup name movers",
+   "backup name movers",
+   "negative name movers"
+  ]
+ },
+ "modularity": {
+  "full": 0.2493216942142221,
+  "pruned": 0.15747112701278929
+ },
+ "role_gap_pruned": 0.1124116390054993
+}
