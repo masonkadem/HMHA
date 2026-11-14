@@ -112,7 +112,7 @@ ax.set(yscale="log", ylim=(1.5, 45), yticks=[2, 4, 8, 16, 32], yticklabels=["2",
 ax.minorticks_off()
 if ROW:
     ax.text(0.98, 0.86, "no target\nsize given", transform=ax.transAxes, ha="right", va="center",
-            fontsize=6.5, color=K, style="italic")
+            fontsize=6.5, color=K)
 else:
     ax.legend(loc="upper right", handlelength=1.0, borderaxespad=0)
 ax.set_title(r"$\mathbf{d}$   Closing" if ROW else r"$\mathbf{a}$   Heads closing", pad=4)

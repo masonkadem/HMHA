@@ -179,7 +179,7 @@ nk = [len(r["kept"]) for r in R]
 # ---------------------------------------------------------------- d  the published circuit
 ax = fig.add_subplot(bot[0]); ax.axis("off"); ax.set(xlim=(-0.05, 11.0), ylim=(0.2, 6.3))
 ax.text(0.0, 6.12, "Then, Mary and John went to the store. John gave a drink to → Mary", fontsize=5.6,
-        color=G1, style="italic", va="center")
+        color=G1, va="center")
 CW, CH, GAP = 0.8, 0.5, 0.1
 
 
