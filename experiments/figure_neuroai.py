@@ -79,12 +79,18 @@ def score(kw):
 
 
 SIMPLE = "--simple" in sys.argv          # column width: heads closing and upkeep collapse only
-ROW = "--row" in sys.argv                # full width, second row of Figure 2: panels d, e, f
+DFG = "--dfg" in sys.argv                # closing, upkeep and backups only (for figures/fig_glance)
+ROW = "--row" in sys.argv or DFG         # full width, second row of Figure 2: panels d, e, f, g
 COL3 = "--col3" in sys.argv or ROW       # the methods panel in its COL3 form (weak and strong L0 rows)
-if ROW:
+SG = None
+if DFG:
+    fig = plt.figure(figsize=(4.4, 1.28))
+    gs = fig.add_gridspec(1, 3, width_ratios=[0.75, 0.85, 0.8], wspace=0.95)
+    SA, SB, SC, SD, SG = gs[0], None, gs[1], None, gs[2]
+elif ROW:
     fig = plt.figure(figsize=(7.0, 1.28))
     gs = fig.add_gridspec(1, 4, width_ratios=[0.75, 1.2, 0.85, 0.8], wspace=0.95)
-    SA, SB, SC, SD = gs[0], gs[1], gs[2], None
+    SA, SB, SC, SD, SG = gs[0], gs[1], gs[2], None, gs[3]
 elif COL3:
     fig = plt.figure(figsize=(3.35, 3.25))
     gs = fig.add_gridspec(2, 2, height_ratios=[1, 1.25], hspace=0.95, wspace=0.55)
@@ -117,7 +123,7 @@ else:
     ax.legend(loc="upper right", handlelength=1.0, borderaxespad=0)
 ax.set_title(r"$\mathbf{d}$   Closing" if ROW else r"$\mathbf{a}$   Heads closing", pad=4)
 
-if not SIMPLE:
+if not SIMPLE and not DFG:
     # ---------------------------------------------------------------- b  methods
     gates = {lam: score(dict(supply="l0", budget_hold_frac=0.1, l0_lambda=lam)) for lam in (0.05, 0.2, 1.0)}
     best = max(gates, key=lambda lam: gates[lam][0] + gates[lam][1])
@@ -189,7 +195,7 @@ if ROW:
     exact = sum(pr == m for pr, m in pts)
     within = sum(abs(pr - m) <= 1 for pr, m in pts)
     print(f"panel g: {len(pts)} runs, {exact} exact, {within} within one head")
-    ax = fig.add_subplot(gs[3])
+    ax = fig.add_subplot(SG)
     lo, hi = 1.5, 13.5
     ax.plot([lo, hi], [lo, hi], color=G2, lw=0.6, ls="--", zorder=0)
     jit = np.random.default_rng(0)                   # one equal dot per run, spread so overlapping runs show
@@ -226,7 +232,7 @@ if not (SIMPLE or COL3 or ROW):
     ax.legend(loc="upper right", handlelength=1.0, borderaxespad=0)
     ax.set_title(r"$\mathbf{d}$   Demand 2$\to$4$\to$2", pad=4)
 
-out = os.path.join(ROOT, "paper", "neuroai")
+out = os.path.join(ROOT, "figures") if DFG else os.path.join(ROOT, "paper", "neuroai")
 for ext in ("pdf", "png"):
-    fig.savefig(os.path.join(out, f"fig_neuroai{'_row' if ROW else '_col3' if COL3 else '_col' if SIMPLE else ''}.{ext}"), bbox_inches="tight", facecolor="white")
+    fig.savefig(os.path.join(out, f"fig_neuroai{'_dfg' if DFG else '_row' if ROW else '_col3' if COL3 else '_col' if SIMPLE else ''}.{ext}"), bbox_inches="tight", facecolor="white")
 print("wrote", os.path.join(out, "fig_neuroai.pdf"))

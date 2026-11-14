@@ -93,8 +93,13 @@ print(f"heads kept {kept}; loss {loss_on:.2e}; with head {kept[0]} switched off 
 # --paper: one row (task, model, rank law) for the workshop paper, written to paper/neuroai/fig_task
 # --column: task and rank law only, one column wide, written to paper/neuroai/fig_task_col
 COLUMN = "--column" in sys.argv
-PAPER = "--paper" in sys.argv or COLUMN
-if COLUMN:
+AB = "--ab" in sys.argv                              # task and model only (for figures/fig_glance)
+PAPER = "--paper" in sys.argv or COLUMN or AB
+if AB:
+    fig = plt.figure(figsize=(5.0, 1.25))
+    row = fig.add_gridspec(1, 2, width_ratios=[1.25, 1.6], wspace=0.2)
+    SLOT_A, SLOT_B, SLOT_C = row[0], row[1], None
+elif COLUMN:
     fig = plt.figure(figsize=(3.35, 1.45))
     row = fig.add_gridspec(1, 2, width_ratios=[1.5, 0.85], wspace=0.32)
     SLOT_A, SLOT_B, SLOT_C = row[0], None, row[1]
@@ -207,7 +212,7 @@ if not COLUMN:
 
 
 # ---------------------------------------------------------------- c  one head, one equation
-ax = fig.add_subplot(SLOT_C)
+ax = fig.add_subplot(SLOT_C) if SLOT_C is not None else fig.add_axes([0, 0, 0.01, 0.01], visible=False)
 E1 = pickle.load(open(os.path.join(ROOT, "results", "proposal", "equations.pkl"), "rb"))
 triv = E1["trivial"]
 ax.plot([0, 4], [triv, 0], color=G2, lw=0.8, ls="--", zorder=1, label="$1 - k/4$" if PAPER else "predicted: $1 - k/4$")
@@ -258,7 +263,8 @@ if not PAPER:
              bbox_to_anchor=(1.03, 1.0), handlelength=1, handletextpad=0.4, borderaxespad=0, fontsize=6)
 
 
-stem = (os.path.join(ROOT, "paper", "neuroai", "fig_task_col") if COLUMN else
+stem = (os.path.join(ROOT, "figures", "fig_task_ab") if AB else
+        os.path.join(ROOT, "paper", "neuroai", "fig_task_col") if COLUMN else
         os.path.join(ROOT, "paper", "neuroai", "fig_task") if PAPER else os.path.join(ROOT, "figures", "fig_setup"))
 for ext in ("png", "pdf"):
     fig.savefig(f"{stem}.{ext}", bbox_inches="tight", facecolor="white")
