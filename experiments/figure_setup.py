@@ -263,6 +263,23 @@ if not PAPER:
              bbox_to_anchor=(1.03, 1.0), handlelength=1, handletextpad=0.4, borderaxespad=0, fontsize=6)
 
 
+def align_titles(fig):
+    """Start every panel title (and its letter) at the panel's left edge, axis labels included, so panel
+    letters line up down the figure."""
+    fig.canvas.draw()
+    r = fig.canvas.get_renderer()
+    for a in fig.axes:
+        t = a._left_title
+        if not a.get_visible() or not t.get_text():
+            continue
+        t.set_visible(False)
+        x0 = a.get_tightbbox(r).x0
+        t.set_visible(True)
+        t.set_x((x0 - a.bbox.x0) / a.bbox.width)
+
+
+align_titles(fig)
+
 stem = (os.path.join(ROOT, "figures", "fig_task_ab") if AB else
         os.path.join(ROOT, "paper", "neuroai", "fig_task_col") if COLUMN else
         os.path.join(ROOT, "paper", "neuroai", "fig_task") if PAPER else os.path.join(ROOT, "figures", "fig_setup"))

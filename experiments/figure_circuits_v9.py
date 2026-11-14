@@ -250,6 +250,23 @@ ia.text(0, 0.72 - 0.17 * 3.6 - 0.05, "Held out, 5 seeds. Ranked once: same\nnumb
         va="top", fontsize=5.0, color=G1)
 title(ia, "e", "Held-out results")
 
+def align_titles(fig):
+    """Start every panel title (and its letter) at the panel's left edge, axis labels included, so panel
+    letters line up down the figure."""
+    fig.canvas.draw()
+    r = fig.canvas.get_renderer()
+    for a in fig.axes:
+        t = a._left_title
+        if not a.get_visible() or not t.get_text():
+            continue
+        t.set_visible(False)
+        x0 = a.get_tightbbox(r).x0
+        t.set_visible(True)
+        t.set_x((x0 - a.bbox.x0) / a.bbox.width)
+
+
+align_titles(fig)
+
 out = os.path.join(ROOT, "paper", "neuroai", "fig_circuits_v9")
 for ext in ("pdf", "png"):
     fig.savefig(f"{out}.{ext}", bbox_inches="tight", facecolor="white")

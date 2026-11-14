@@ -23,7 +23,8 @@ RED, PINK = "#b2182b", "#e8a5a5"
 K, G1, G2, G3 = "#111111", "#6b6b6b", "#a8a8a8", "#e4e4e4"
 plt.rcParams.update({
     "font.family": "sans-serif", "font.sans-serif": ["Arial", "Helvetica", "DejaVu Sans"],
-    "font.size": 7, "axes.titlesize": 7.5, "axes.labelsize": 7, "xtick.labelsize": 6.5,
+    "font.size": 7, "axes.titlesize": 7, "axes.labelsize": 7, "xtick.labelsize": 6.5,
+    "mathtext.fontset": "custom", "mathtext.rm": "Arial", "mathtext.it": "Arial:italic", "mathtext.bf": "Arial:bold",
     "ytick.labelsize": 6.5, "legend.fontsize": 6.3, "axes.titlelocation": "left",
     "axes.spines.top": False, "axes.spines.right": False, "axes.linewidth": 0.6,
     "xtick.major.width": 0.6, "ytick.major.width": 0.6, "xtick.major.size": 2.5,
@@ -154,8 +155,8 @@ if not SIMPLE and not DFG:
     ax.get_yticklabels()[0].set_color(RED)
     ax.tick_params(axis="y", length=0)
     from matplotlib.patches import Patch
-    ax.legend(handles=[Patch(color=K, label="exact count"), Patch(color=G2, label="stayed solved" if COL3 else "never broke")],
-              loc="lower left", bbox_to_anchor=(0.3, 1.0) if ROW else (0.42, 1.0) if COL3 else (0.12, 1.0), ncol=2, handlelength=0.8,
+    ax.legend(handles=[Patch(color=K, label="exact count"), Patch(color=G2, label="solved" if ROW else "stayed solved" if COL3 else "never broke")],
+              loc="lower left", bbox_to_anchor=(0.18, 1.0) if ROW else (0.42, 1.0) if COL3 else (0.12, 1.0), ncol=2, handlelength=0.8,
               columnspacing=0.8, borderaxespad=0.1)
     ax.set_title(r"$\mathbf{e}$   Same 30 runs" if ROW else r"$\mathbf{c}$   Same 30 runs" if COL3 else r"$\mathbf{b}$",
                  pad=4, x=-0.5 if ROW else -0.42 if COL3 else -0.5)
@@ -231,6 +232,23 @@ if not (SIMPLE or COL3 or ROW):
     ax.minorticks_off()
     ax.legend(loc="upper right", handlelength=1.0, borderaxespad=0)
     ax.set_title(r"$\mathbf{d}$   Demand 2$\to$4$\to$2", pad=4)
+
+def align_titles(fig):
+    """Start every panel title (and its letter) at the panel's left edge, axis labels included, so panel
+    letters line up down the figure."""
+    fig.canvas.draw()
+    r = fig.canvas.get_renderer()
+    for a in fig.axes:
+        t = a._left_title
+        if not a.get_visible() or not t.get_text():
+            continue
+        t.set_visible(False)
+        x0 = a.get_tightbbox(r).x0
+        t.set_visible(True)
+        t.set_x((x0 - a.bbox.x0) / a.bbox.width)
+
+
+align_titles(fig)
 
 out = os.path.join(ROOT, "figures") if DFG else os.path.join(ROOT, "paper", "neuroai")
 for ext in ("pdf", "png"):

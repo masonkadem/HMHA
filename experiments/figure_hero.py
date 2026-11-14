@@ -26,6 +26,7 @@ K, G1, G2, G3 = "#1a1a1a", "#666666", "#a6a6a6", "#e6e6e6"
 plt.rcParams.update({
     "font.family": "sans-serif", "font.sans-serif": ["Arial", "Helvetica", "DejaVu Sans"],
     "font.size": 6.5, "axes.titlesize": 7, "axes.labelsize": 6.5, "xtick.labelsize": 6, "ytick.labelsize": 6,
+    "mathtext.fontset": "custom", "mathtext.rm": "Arial", "mathtext.it": "Arial:italic", "mathtext.bf": "Arial:bold",
     "axes.titlelocation": "left", "axes.spines.top": False, "axes.spines.right": False, "axes.linewidth": 0.6,
     "savefig.dpi": 450, "pdf.fonttype": 42})
 title = lambda ax, letter, text: ax.set_title(rf"$\mathbf{{{letter}}}$   {text}", pad=4)
@@ -167,6 +168,23 @@ ax.text(2.4, 0.3, "loss", fontsize=5.3, color=G1, ha="right")
 ax.text(12.4, 0.5, "upkeep", fontsize=5.3, color=G1, ha="right", va="top")
 ax.set(xlim=(-0.3, 12.6), ylim=(-0.05, 1.25), xticks=[0, 4, 8, 12], yticks=[], xlabel="open heads", ylabel="cost")
 title(ax, "d", "Our rule")
+
+def align_titles(fig):
+    """Start every panel title (and its letter) at the panel's left edge, axis labels included, so panel
+    letters line up down the figure."""
+    fig.canvas.draw()
+    r = fig.canvas.get_renderer()
+    for a in fig.axes:
+        t = a._left_title
+        if not a.get_visible() or not t.get_text():
+            continue
+        t.set_visible(False)
+        x0 = a.get_tightbbox(r).x0
+        t.set_visible(True)
+        t.set_x((x0 - a.bbox.x0) / a.bbox.width)
+
+
+align_titles(fig)
 
 out = os.path.join(ROOT, "paper", "neuroai", "fig_hero_gpt2" if GPT2 else "fig_hero")
 for ext in ("pdf", "png"):
