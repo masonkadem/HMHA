@@ -111,7 +111,7 @@ else:
 
 # ---------------------------------------------------------------- a  task
 ax = fig.add_subplot(SLOT_A)
-title(ax, "a", "Task")
+title(ax, "a", "Retrieval task" if PAPER else "Task")
 ax.axis("off")
 pq = 8
 ax.set(xlim=(-6.6 if COLUMN else -5.6 if PAPER else -4.2, 16), ylim=(-2.9, 2.4))
