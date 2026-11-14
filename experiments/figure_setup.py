@@ -99,8 +99,8 @@ if COLUMN:
     row = fig.add_gridspec(1, 2, width_ratios=[1.5, 0.85], wspace=0.32)
     SLOT_A, SLOT_B, SLOT_C = row[0], None, row[1]
 elif PAPER:
-    fig = plt.figure(figsize=(7.0, 1.6))
-    row = fig.add_gridspec(1, 3, width_ratios=[1.25, 1.6, 0.75], wspace=0.2)
+    fig = plt.figure(figsize=(7.0, 1.25))
+    row = fig.add_gridspec(1, 3, width_ratios=[1.25, 1.6, 0.85], wspace=0.2)
     SLOT_A, SLOT_B, SLOT_C = row[0], row[1], row[2]
 else:
     fig = plt.figure(figsize=(7.2, 4.7))
@@ -210,14 +210,15 @@ if not COLUMN:
 ax = fig.add_subplot(SLOT_C)
 E1 = pickle.load(open(os.path.join(ROOT, "results", "proposal", "equations.pkl"), "rb"))
 triv = E1["trivial"]
-ax.plot([0, 4], [triv, 0], color=G2, lw=0.8, ls="--", zorder=1, label="predicted: $1 - k/4$")
+ax.plot([0, 4], [triv, 0], color=G2, lw=0.8, ls="--", zorder=1, label="$1 - k/4$" if PAPER else "predicted: $1 - k/4$")
 plain = [r for r in E1["rows"] if len(set(r["heads"])) == len(r["heads"])]
 copies = [r for r in E1["rows"] if len(set(r["heads"])) < len(r["heads"])]
-ax.plot([r["different"] for r in plain], [r["loss"] for r in plain], "o", color=K, ms=3.5, label="only $k$ heads left on")
+ax.plot([r["different"] for r in plain], [r["loss"] for r in plain], "o", color=K, ms=3.5,
+        label="$k$ heads on" if PAPER else "only $k$ heads left on")
 ax.plot([r["different"] for r in copies], [r["loss"] for r in copies], "o", mfc="none", mec=RED,
-        ms=6.5, mew=0.8, label="4 heads on, some\nare copies")
-ax.set(xlabel="$k$ = different heads on", ylabel="loss", xticks=range(5), xlim=(-0.2, 4.3), ylim=(-0.05, 1.45),
-       yticks=[0, 0.5, 1.0])
+        ms=6.5, mew=0.8, label="with copies" if PAPER else "4 heads on, some\nare copies")
+ax.set(xlabel="$k$ = different heads on", ylabel="loss", xticks=range(5), xlim=(-0.2, 4.3),
+       ylim=(-0.05, 1.1 if PAPER else 1.45), yticks=[0, 0.5, 1.0])
 ax.legend(loc="upper right", handletextpad=0.3, borderaxespad=0, labelspacing=0.3,
           fontsize=4.6 if COLUMN else 5.5 if PAPER else 6.5, bbox_to_anchor=(1.12, 1.02) if COLUMN else None)
 title(ax, "b" if COLUMN else "c", "Each head adds one answer" if PAPER else "Each different head adds one answer")
