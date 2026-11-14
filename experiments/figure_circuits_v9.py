@@ -246,7 +246,7 @@ for i, (name, acc, ldv, c) in enumerate(ROWS):
     ia.text(xs_[1], y, rng_(acc), va="center", ha="right", fontsize=6.0, color=col)
     ia.text(xs_[2], y, rng_(ldv), va="center", ha="right", fontsize=6.0, color=col)
 ia.plot([0, 1.12], [0.72 - 0.17 * 3.6] * 2, color=K, lw=0.6)
-ia.text(0, 0.72 - 0.17 * 3.6 - 0.05, "held out, 5 seeds; ranked once: same\nnumber of heads, one removal each",
+ia.text(0, 0.72 - 0.17 * 3.6 - 0.05, "Held out, 5 seeds. Ranked once: same\nnumber of heads, one removal each.",
         va="top", fontsize=5.0, color=G1)
 title(ia, "e", "Held-out results")
 
