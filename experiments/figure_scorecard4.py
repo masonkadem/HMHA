@@ -132,8 +132,30 @@ def inset(x, yc, w, h):
     return a
 
 
+LETTERS = []                                       # (letter, axes or None, title y in figure units)
+
+
 def head_title(a, s, letter=""):
-    a.set_title(rf"$\mathbf{{{letter}}}$  " + s if letter else s, loc="left", fontsize=FS)
+    """Title at the axes' left; its panel letter is drawn later at the column's left edge, same size for all."""
+    t = a.set_title(s, loc="left", fontsize=FS)
+    if letter:
+        LETTERS.append((letter, a, t))
+
+
+def draw_letters():
+    """Every panel letter at one of two left edges (one per result column), on its title's baseline."""
+    fig.canvas.draw()
+    r = fig.canvas.get_renderer()
+    pos = {}
+    for letter, a, t in LETTERS:
+        bb = t.get_window_extent(r)
+        col_x = X_R1 - 0.14 if bb.x0 / fig.dpi < X_R2 else X_R2 + 0.12
+        pos[letter] = [col_x, (bb.y0 + bb.height * 0.22) / fig.bbox.height]
+    for l1, l2 in ("ab", "cd", "ef", "gh", "ij"):          # the two letters of a row share the higher baseline
+        y = max(pos[l1][1], pos[l2][1])
+        pos[l1][1] = pos[l2][1] = y
+    for letter, (col_x, y) in pos.items():
+        fig.text(col_x / W, y, letter, fontsize=FS + 0.8, fontweight="bold", va="baseline", ha="left")
 
 
 for x, name in ((X_TASK, "Task"), (X_MODEL, "Model (red: heads kept)"), (X_R1, "Result")):
@@ -289,7 +311,7 @@ arrow(a, (D["r"], D["m"]), (S["l"], S["m"] - 0.3))
 for T in (N, B, M):
     arrow(a, (S["r"], S["m"]), (T["l"], T["m"]))
 key(a, -0.75)
-head_title(a, f"keeps {inc[0]} of the 26 heads Wang et al. (2023) found by hand (5 seeds)", "g")
+head_title(a, f"keeps {inc[0]} of the 26 heads found by hand (5 seeds)", "g")
 a = inset(X_R2 + 0.85, yc + 0.08, 0.8, ph - 0.4)
 double_bars(a, [("full (144)", [c["acc"]["full"] for c in CR], [1.0] * 5, K),
                 ("by hand (26)", [c["acc"]["published"] for c in CR], ld("published"), G1),
@@ -315,9 +337,9 @@ for k_, (key_, lab) in enumerate((("full", "full model, 144 heads"), ("ours", f"
     if k_:
         a.set_yticklabels([])
     a.set_title(lab, fontsize=FS - 0.8, loc="left", color=RED if k_ else K)
-fig.text((X_R1 + 0.3) / W, (yc + (ph - 0.16) / 2 + 0.16) / H,
-         r"$\mathbf{i}$  " + f"same pattern with {len(keptg)} heads ({ing} of Hanna et al.'s 7, 5 seeds)", fontsize=FS,
-         va="bottom")
+LETTERS.append(("i", None, fig.text((X_R1 + 0.3) / W, (yc + (ph - 0.16) / 2 + 0.16) / H,
+                                    f"same pattern with {len(keptg)} heads (5 seeds)",
+                                    fontsize=FS, va="bottom")))
 pfull = [GP[s_]["full"]["pdiff"] for s_ in range(5)]
 a = inset(X_R2 + 0.85, yc + 0.08, 0.8, ph - 0.3)
 double_bars(a, [("full (144)", [GP[s_]["full"]["acc"] for s_ in range(5)], [1.0] * 5, K),
@@ -352,6 +374,7 @@ a.set(xlim=(0, 6000), ylim=(1.5, 2.0), yticks=[1.6, 1.8, 2.0], xticks=[0, 3000, 
 a.legend(loc="upper right", handlelength=1.8, borderaxespad=0, labelspacing=0.1, fontsize=5.0)
 head_title(a, "same best loss (3 seeds)", "f")
 
+draw_letters()
 out = os.path.join(ROOT, "paper", "neuroai", "fig_scorecard4")
 for ext in ("pdf", "png"):
     fig.savefig(f"{out}.{ext}", bbox_inches="tight", facecolor="white", pad_inches=0.03)
