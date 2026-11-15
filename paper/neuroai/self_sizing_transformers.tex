@@ -1,0 +1,142 @@
+\documentclass[letterpaper]{article} % DO NOT CHANGE THIS
+\usepackage[submission]{aaai2027}  % DO NOT CHANGE THIS
+\usepackage[hyphens]{url}  % DO NOT CHANGE THIS
+\usepackage{graphicx} % DO NOT CHANGE THIS
+\urlstyle{rm} % DO NOT CHANGE THIS
+\def\UrlFont{\rm}  % DO NOT CHANGE THIS
+\usepackage{natbib}  % DO NOT CHANGE THIS AND DO NOT ADD ANY OPTIONS TO IT
+\usepackage{caption} % DO NOT CHANGE THIS AND DO NOT ADD ANY OPTIONS TO IT
+\frenchspacing  % DO NOT CHANGE THIS
+\setlength{\pdfpagewidth}{8.5in} % DO NOT CHANGE THIS
+\setlength{\pdfpageheight}{11in} % DO NOT CHANGE THIS
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\pdfinfo{
+/TemplateVersion (2027.1)
+}
+\setcounter{secnumdepth}{0}
+
+\theoremstyle{definition}
+\newtheorem{proposition}{Proposition}
+\newcommand{\Ltriv}{L_{\mathrm{triv}}}
+\newcommand{\kstar}{k^\star}
+
+\title{Self-Sizing Transformers}
+\author{Anonymous Submission}
+\affiliations{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A neural network learns its weights, but its size is chosen by hand. We show that a transformer can size itself during training. Our method, hemodynamic attenuation, borrows the principle by which the brain sizes its blood supply, where vessels that carry little flow regress. Each attention head pays a fixed upkeep, is valued after the other heads compensate for it, and closes gradually once the loss it saves falls below that upkeep. To test it where the right answer is known, we built a retrieval task whose minimal number of heads is known by construction, which we will release. There the rule kept exactly the needed heads in 29 of 30 runs while the task stayed solved, which none of the published methods we ran did. In a two-layer model trained from scratch, the same rule kept the known induction circuit and one backup head in 10 of 10 runs. On a pretrained GPT-2 small, without a target size, it recovered the core of the hand-mapped indirect-object circuit, keeping 20 to 21 of 144 heads at the published circuit's accuracy, and 5 of the 7 heads of the greater-than circuit. A character-level language model trained with the rule kept half of its 32 heads at the dense model's best loss. A transformer that sizes itself could help find circuits in larger models, including harmful ones to remove, and let the task rather than the designer set a model's size.
+\end{abstract}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{fig_hero_gpt2.pdf}
+\caption{\textbf{Heads that save less than their upkeep close, as vessels that carry little flow regress.} \textbf{(a)} Brain vessels with little flow regress (dashed, illustration). \textbf{(b)} GPT-2 small after our rule, drawn the same way, with the residual stream as the trunk and heads as twigs (red: kept in all 5 seeds, pink: in some). \textbf{(c)} Murray's law: vessel width minimizes pumping work plus upkeep. \textbf{(d)} Our rule: closing heads lowers loss plus upkeep until only the needed heads remain. The analogy guides the design only.}
+\label{fig:hero}
+\end{figure}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.9\textwidth]{fig_scorecard4.pdf}
+\caption{\textbf{Hemodynamic attenuation on five tasks.} Each row shows the task, the model with the heads it kept in red, and the results. The first three models are trained with the method, GPT-2 small is frozen, and the heads of published circuits are outlined. \textbf{(d)} Dense models trained with only the listed heads per layer. \textbf{(f)} The dense model overfits after its best point. \textbf{(h, j)} Accuracy (solid) and logit or probability difference as a percentage of the full model (hatched). \textbf{(i)} Probability of each end year after the start year YY, darker where higher.}
+\label{fig:results}
+\end{figure*}
+
+\section{Introduction}
+
+The number of attention heads in a transformer is fixed before training, yet most of them can be removed from a trained model with little loss \citep{michel2019sixteen,voita2019analyzing,kadem2026interpreting}, and some of the extra heads act as backups that take over when others are removed \citep{wang2023interpretability,mcgrath2023hydra}. How many heads does a task need, and which ones? The answer would show which parts of a model carry a behavior and let a model adapt its capacity as its tasks change. Existing pruning methods (Table~\ref{tab:related}) do not answer it. They fix the final size by hand, through a target sparsity \citep{zhu2017prune}, a penalty strength \citep{voita2019analyzing,nam2025chg} or a threshold \citep{conmy2023towards}, most prune only after training, and none finds the size the task needs. Benchmarks with known circuits do not help either, because they build the circuit in \citep{lindner2023tracr,gupta2024interpbench} and so cannot test whether a method finds a minimal circuit that training hides among redundant heads. We propose a rule that needs no target, in which a head stays open only while the loss it saves exceeds its upkeep.
+
+The cerebral circulation solves a similar allocation problem without a target size. The neurovascular unit senses local demand and adjusts vessel diameter \citep{iadecola2017nvu}. Vessels that carry little flow regress gradually \citep{korn2015pruning}, and tissue survives the loss of a vessel when collaterals supply its territory. \citet{murray1926} showed that vessel size follows from minimizing the work of moving blood plus the metabolic cost of keeping it. In this view, a vessel survives only while the blood it carries is worth what it costs to keep.
+
+We carry this principle over to attention heads (Figure~\ref{fig:hero}). What is new is a network that sizes itself to its task. Where each head's worth is known, the size it reaches is the task's own and does not move with the rule's one setting.
+\begin{itemize}
+\item \textbf{Hemodynamic attenuation}, a method that lets a transformer size itself while it trains, by greedy descent on loss plus an upkeep per head (Algorithm~\ref{alg:rule}).
+\item \textbf{A benchmark whose minimal circuit is known}, which we will release, on which only our method keeps exactly the needed heads while the task stays solved (Table~\ref{tab:related}).
+\item \textbf{Evidence beyond the benchmark}, the induction circuit in a model trained from scratch, most of two hand-mapped circuits in GPT-2 small, and a language model that keeps half its heads at the same loss (Figure~\ref{fig:results}).
+\end{itemize}
+
+\begin{table}[!t]
+\centering
+\includegraphics[width=\columnwidth]{fig_methods.pdf}
+\caption{Related methods on the same 30 retrieval runs, all in our code: ZipLM \citep{ziplm}, \citet{michel2019sixteen} and \citet{voita2019analyzing}. Exact count means the run ended with $\kstar$ heads, and stayed solved means the loss never left the solved range once there. Published ZipLM and Voita et al.\ prune while fine-tuning a trained model, and our ZipLM-style run applies its score once after training.}
+\label{tab:related}
+\end{table}
+
+\section{Hemodynamic Attenuation}
+
+\paragraph{Valves.} Each head's output passes through a valve $g_h\in[0,1]$ before the heads are summed, $\hat{T}=\sum_h g_h\, O_h W_O^h$. A head with $g_h=0$ adds nothing and receives no gradient, so a model with $k$ open valves is exactly a $k$-head model.
+
+\paragraph{Collateral value.} For the set $S$ of open heads, let $L^\ast(S)=\min_{W_O} L$ be the loss after the output weights of the heads in $S$ are re-fitted. The value of an open head is $v_h=L^\ast(S\setminus h)-L^\ast(S)$ and the gain of a closed head is $L^\ast(S)-L^\ast(S\cup h)$, both in closed form from the heads' output covariance. This is the Optimal Brain Surgeon score \citep{obs} for whole heads, as in ZipLM \citep{ziplm}. If two heads output the same signal, the survivor takes over its twin's weight and the loss does not change, so a copy is worth nothing.
+
+\paragraph{Schedule.} Algorithm~\ref{alg:rule} gives the rule. All valves start open. After a warm-up of 10\% of training, every 25 steps the rule closes the lowest-valued open head if $v_h<\pi$, and otherwise reopens the highest-gain closed head if its gain exceeds $2\pi$. The last open head is never closed. A closing valve falls by $1/100$ per step, so a head regresses while the others adapt. These settings were not tuned. Varying the fade (25--400 steps), warm-up (5--25\%) or check interval (10--50 steps) kept the exact count in 18 of 18 runs ($\kstar=4$) and the task solved in 17. The upkeep is $\pi=0.03\,\Ltriv$, where $\Ltriv$ is the loss of predicting the mean.
+
+\begin{algorithm}[t]
+\caption{Hemodynamic attenuation}
+\label{alg:rule}
+\begin{algorithmic}[1]
+\REQUIRE upkeep $\pi$, warm-up $t_0$, check interval $c$, fade $\tau$
+\STATE $S \leftarrow$ all heads, $g_h \leftarrow 1$ \hfill $\triangleright$ all open
+\FOR{$t = 1, 2, \dots$}
+\STATE gradient step on the weights
+\IF{$t > t_0$ and $c$ divides $t$}
+\STATE $v_h \leftarrow L^\ast(S\setminus h)-L^\ast(S)$, $h\in S$ \hfill $\triangleright$ value
+\STATE $u_h \leftarrow L^\ast(S)-L^\ast(S\cup h)$, $h\notin S$ \hfill $\triangleright$ gain
+\IF{$\min_h v_h<\pi$ and $|S|>1$}
+\STATE $S \leftarrow S\setminus\{\arg\min_h v_h\}$ \hfill $\triangleright$ close
+\ELSIF{$\max_h u_h>2\pi$}
+\STATE $S \leftarrow S\cup\{\arg\max_h u_h\}$ \hfill $\triangleright$ reopen
+\ENDIF
+\ENDIF
+\STATE move $g_h$ by $1/\tau$ toward $[h\in S]$ \hfill $\triangleright$ fade
+\ENDFOR
+\end{algorithmic}
+\end{algorithm}
+
+\paragraph{The rule descends one cost.} Let $J(S)=L^\ast(S)+\pi|S|$ be the loss plus the upkeep of the open heads, the form of Murray's cost (Figure~\ref{fig:hero}d). Closing a head changes the cost by $J(S\setminus h)-J(S)=v_h-\pi$, so the rule closes a head exactly when that lowers the cost, and it reopens one only when that lowers the cost by more than $\pi$. With the heads held fixed, every step lowers $J$ and the rule stops where no single removal lowers it further. This is forward--backward greedy selection \citep{pudil1994floating,zhang2011foba} over groups of weights. We run it while the heads are still learning, where the argument is a guide and the experiments are the test.
+
+\section{A Benchmark with a Known Minimal Circuit}
+
+The task adapts sparse retrieval \citep{sanford2023representational} so that the constraint is the number of heads. A memory of $N=16$ slots holds random items $c_j$, redrawn for every example. A query names a position $p$, and the target is the $R$ items at fixed offsets, $(c_{p+\delta_1},\dots,c_{p+\delta_R})$ (Figure~\ref{fig:results}, top row). A head returns one weighted average of the items, one linear combination of the $R$ unknowns, so $R$ items need $R$ heads with different attention patterns. With $k\le R$ such heads the lowest achievable loss is
+\begin{equation}
+L^\ast(k)=\left(1-k/R\right)\Ltriv ,
+\label{eq:law}
+\end{equation}
+confirmed on trained models to within $0.003\,\Ltriv$. Each needed head is worth $\Ltriv/R$ and each copy $0$, so the rule should keep exactly $\kstar=R$ heads for any $\pi<\Ltriv/R$, and above it collapse to the single head it never closes. The model is one cross-attention layer with $H=32$ heads and no MLP, trained for 4000 steps. The task is solved when the loss is below $0.02\,\Ltriv$. A run has the exact count when the open heads over the last 40\% of training equal $\kstar$, and it stayed solved when the loss never returns above the bar.
+
+\section{Results}
+
+\paragraph{Exact count while the task stays solved.} The rule kept exactly $\kstar$ heads in 29 of 30 runs, and the loss never left the solved range (Figure~\ref{fig:results}a, Table~\ref{tab:related}). No published method did both. Michel et al.\ prunes until the loss leaves the solved range and then restores the last head, so it reached the count in 28 runs but broke the task on the way in every one. A one-shot baseline with the score of ZipLM and our upkeep, applied after training, reached the count in 24 runs and also lost the solution in every run before further training recovered it. It uses our score, so its failure lies in how the score is used, all at once and without a fade. With $L_0$ gates, a weak penalty never reached the count, and a strong one reached it in 9 runs but left 26 of 30 unsolved.
+
+\paragraph{The upkeep does not set the size.} The count stayed exact over a tenfold range of upkeep, because any upkeep below the value of one needed head, $\Ltriv/R$, leaves every needed head worth keeping and every copy not. Above that value a needed head costs more than it saves, so the cost predicts a collapse to one head, and all 36 runs on either side of this point behaved as predicted (Figure~\ref{fig:results}b).
+
+\paragraph{Changing demand.} When the heads needed went from 2 to 4 and back to 2 during training, the rule closed back to 2 in every run but reached 4 in only 2 of 10, because a closed head never learns the new items. Adding sprouting, which opens the most valuable closed head while the loss stays unsolved, tracked 2, 4 and 2 heads in 10 of 10 runs.
+
+\paragraph{Backups under head failure.} When each head fails at random during training, the rule keeps extra heads as backups, and a reliability calculation \citep{barlow1965reliability} written down before 100 runs gave their number to within one head in every run.
+
+
+\paragraph{Induction.} A two-layer attention-only model with $8+8$ heads was trained to continue a repeated sequence, with the same rule and the same upkeep of $0.03\,\Ltriv$. Cross-entropy has no closed-form re-fit, so a head's value is the rise in loss when it is removed and a linear read-out is re-fitted to the rest. The known circuit is a previous-token head in layer 1 and an induction head in layer 2 \citep{olsson2022}. The rule kept $2+1$ heads in 10 of 10 runs, and the task stayed solved (Figure~\ref{fig:results}c). In one such model, switching off the kept layer-2 head dropped accuracy on the repeat from 99.9\% to 1.9\%. One head per layer is enough to solve the task (Figure~\ref{fig:results}d), and the second layer-1 head is a backup that earns its upkeep. With either layer-1 head off the model missed about 1 repeated token in 8, against 1 in 850 with both.
+\paragraph{GPT-2 small.} We applied the rule to the 144 heads of GPT-2 small on indirect object identification (Figure~\ref{fig:results}g,h), whose 26-head circuit was found by hand \citep{wang2023interpretability}. The weights were frozen, so this tests the valuing and the stopping rule, and not pruning during training. Heads are chosen on 300 prompts and tested on 1500 held out, over 5 seeds. A closed head outputs its mean on prompts with three different names, and the upkeep is a fraction of the loss gap between all heads closed and all open. At 1\% of the gap, the scale of $0.01\,\Ltriv$ that also worked on the benchmark, the rule kept 20--21 heads and picked the correct name in at least 98\% of held-out prompts, as did the published circuit and the full model (Figure~\ref{fig:results}h). Of these heads, 19 are in the published circuit, including every name mover (Figure~\ref{fig:results}g). The negative name movers, which push against the correct name, were kept in none, which is why the kept heads favor the correct name more strongly than the full model (Figure~\ref{fig:results}h). The rule minimizes the task loss, so it keeps the heads that help the task, a core of the circuit and not a copy of everything the full model does. Re-valuing matters: the same number of heads ranked once picked the correct name in at most 38\% of prompts, because early heads look cheap while their backups are present. On a second hand-mapped circuit, greater-than \citep{hanna2023greater}, the same 1\% upkeep kept the same 6 heads in 5 of 5 seeds at 99 to 100\% held-out accuracy, and 5 of them are among the 7 heads of the published circuit, which reached 97 to 100\% on the same prompts (Figure~\ref{fig:results}i,j). A few late heads carry this task, so here ranking the heads once did nearly as well, 96 to 99\%.
+
+\paragraph{A language model.} We trained a character-level language model on the tiny Shakespeare text \citep{karpathy2015char} from scratch, four layers of 8 heads, with the same rule and an upkeep of $0.01\,\Ltriv$, where $\Ltriv$ is the loss of predicting character frequencies. The rule kept 15 to 17 of the 32 heads, and its best held-out loss matched the dense model's, 1.575 to 1.579 against 1.569 to 1.579 nats per character over 3 seeds (Figure~\ref{fig:results}e,f). We compare best losses because the dense model overfits after about 3000 steps, while the smaller model overfits less.
+\section{Discussion}
+
+Pruning methods are told how large a model should be. Hemodynamic attenuation lets the model find its size. Because a head stays only while the loss it saves exceeds its upkeep, what remains is the part of the model that carries the task, and wherever the answer was known it matched: exactly $\kstar$ heads on the benchmark, the induction circuit in a model trained from scratch, and most of two circuits in GPT-2 small that were mapped by hand. The most telling result was not asked for. On indirect object identification the method closed the negative name movers, heads that push against the correct answer, so the heads it kept favor the right name more strongly than the full model does.
+
+This makes the method a tool for interpretability as well as for size. It finds a circuit without being told how large it is, so it can be pointed at behaviors whose circuits are unknown, including harmful ones that head interventions can suppress \citep{kadem2026interpreting}. Because heads close, reopen and sprout as demand changes, it also moves capacity while a model trains, a step toward models that grow and shrink with their tasks. Applied across many tasks, the heads that every task keeps would be candidates for a shared core.
+
+\paragraph{Limitations.} The models we trained with it are small and GPT-2 was frozen, so the next step is to run it while a large language model trains.
+
+\paragraph{What it predicts for the brain.} The same calculation predicts how many collateral vessels are worth keeping, more where occlusion is likelier or tissue costlier to lose, and none where upkeep exceeds the expected loss. That prediction can be tested against vascular anatomy.
+
+
+
+\bibliography{refs}
+
+\end{document}
