@@ -81,21 +81,21 @@ We carry this principle over to attention heads (Figure~\ref{fig:hero}). What is
 \begin{algorithm}[t]
 \caption{Hemodynamic attenuation}
 \label{alg:rule}
-\begin{algorithmic}
-\STATE \textbf{input:} upkeep $\pi$, warm-up, check interval $c$, fade length $\tau$
-\STATE open every valve, $g_h=1$, and let $S$ be all heads
-\FOR{each training step $t$}
-\STATE update the weights by gradient descent
-\IF{$t$ is past the warm-up and $t$ is a multiple of $c$}
-\STATE $v_h \leftarrow L^\ast(S\setminus h)-L^\ast(S)$ for each open head
-\STATE $u_h \leftarrow L^\ast(S)-L^\ast(S\cup h)$ for each closed head
+\begin{algorithmic}[1]
+\REQUIRE upkeep $\pi$, warm-up $t_0$, check interval $c$, fade $\tau$
+\STATE $S \leftarrow$ all heads, $g_h \leftarrow 1$ \hfill $\triangleright$ all open
+\FOR{$t = 1, 2, \dots$}
+\STATE gradient step on the weights
+\IF{$t > t_0$ and $c$ divides $t$}
+\STATE $v_h \leftarrow L^\ast(S\setminus h)-L^\ast(S)$, $h\in S$ \hfill $\triangleright$ value
+\STATE $u_h \leftarrow L^\ast(S)-L^\ast(S\cup h)$, $h\notin S$ \hfill $\triangleright$ gain
 \IF{$\min_h v_h<\pi$ and $|S|>1$}
-\STATE close the open head with the smallest $v_h$
+\STATE $S \leftarrow S\setminus\{\arg\min_h v_h\}$ \hfill $\triangleright$ close
 \ELSIF{$\max_h u_h>2\pi$}
-\STATE reopen the closed head with the largest $u_h$
+\STATE $S \leftarrow S\cup\{\arg\max_h u_h\}$ \hfill $\triangleright$ reopen
 \ENDIF
 \ENDIF
-\STATE move each $g_h$ by $1/\tau$ toward $[h\in S]$
+\STATE move $g_h$ by $1/\tau$ toward $[h\in S]$ \hfill $\triangleright$ fade
 \ENDFOR
 \end{algorithmic}
 \end{algorithm}
