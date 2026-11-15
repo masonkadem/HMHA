@@ -1,0 +1,18 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+[greater] all open: loss 0.047 acc 100.0%;  all closed: loss 1.908 acc 25.0%;  upkeep 0.0186
+[greater] kept 6 after 138 decisions, 433 s; held out: loss 0.080 (full 0.052), acc 100.0% (full 99.0%)
+[greater] kept: 0.1 6.9 7.10 8.8 8.11 9.1
+[greater] same 6 heads: one-shot acc 98.0%, random acc 20.8% (best 61.0%); kept heads a one-shot value would drop: [(0, 1), (6, 9), (8, 8)]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+[greater] all open: loss 0.044 acc 100.0%;  all closed: loss 1.855 acc 15.0%;  upkeep 0.0181
+[greater] kept 6 after 138 decisions, 477 s; held out: loss 0.074 (full 0.048), acc 100.0% (full 100.0%)
+[greater] kept: 0.1 6.9 7.10 8.8 8.11 9.1
+[greater] same 6 heads: one-shot acc 99.0%, random acc 18.6% (best 55.0%); kept heads a one-shot value would drop: [(0, 1), (6, 9), (8, 8)]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+[greater] all open: loss 0.046 acc 100.0%;  all closed: loss 1.889 acc 21.0%;  upkeep 0.0184
+[greater] kept 6 after 138 decisions, 479 s; held out: loss 0.092 (full 0.056), acc 99.0% (full 100.0%)
+[greater] kept: 0.1 6.9 7.10 8.8 8.11 9.1
+[greater] same 6 heads: one-shot acc 97.0%, random acc 20.1% (best 84.0%); kept heads a one-shot value would drop: [(0, 1), (6, 9), (8, 8)]

@@ -83,15 +83,19 @@ SIMPLE = "--simple" in sys.argv          # column width: heads closing and upkee
 DFG = "--dfg" in sys.argv                # closing, upkeep and backups only (for figures/fig_glance)
 ROW = "--row" in sys.argv or DFG         # full width, second row of Figure 2: panels d, e, f, g
 COL3 = "--col3" in sys.argv or ROW       # the methods panel in its COL3 form (weak and strong L0 rows)
-SG = None
+SG = SL = None
 if DFG:
     fig = plt.figure(figsize=(4.4, 1.28))
     gs = fig.add_gridspec(1, 3, width_ratios=[0.75, 0.85, 0.8], wspace=0.95)
     SA, SB, SC, SD, SG = gs[0], None, gs[1], None, gs[2]
-elif ROW:
+elif ROW and '--g' in sys.argv:           # with the backups panel (supplement)
     fig = plt.figure(figsize=(7.0, 1.28))
     gs = fig.add_gridspec(1, 4, width_ratios=[0.75, 1.2, 0.85, 0.8], wspace=0.95)
     SA, SB, SC, SD, SG = gs[0], gs[1], gs[2], None, gs[3]
+elif ROW:                                 # the paper: closing, the same 30 runs, upkeep
+    fig = plt.figure(figsize=(7.0, 1.28))
+    gs = fig.add_gridspec(1, 3, width_ratios=[1, 1, 1], wspace=0.7)
+    SL, SA, SB, SC, SD = gs[0], gs[1], None, gs[2], None   # loss law, closing, upkeep (methods are in Table 1)
 elif COL3:
     fig = plt.figure(figsize=(3.35, 3.25))
     gs = fig.add_gridspec(2, 2, height_ratios=[1, 1.25], hspace=0.95, wspace=0.55)
@@ -122,9 +126,24 @@ if ROW:
             fontsize=6.5, color=K)
 else:
     ax.legend(loc="upper right", handlelength=1.0, borderaxespad=0)
-ax.set_title(r"$\mathbf{d}$   Closing" if ROW else r"$\mathbf{a}$   Heads closing", pad=4)
+ax.set_title(r"$\mathbf{d}$   Result: closing" if ROW else r"$\mathbf{a}$   Heads closing", pad=4)
 
-if not SIMPLE and not DFG:
+if SL is not None:
+    # ---------------------------------------------------------------- c  each head adds one answer (from figure_setup)
+    ax = fig.add_subplot(SL)
+    E1 = pickle.load(open(os.path.join(ROOT, "results", "proposal", "equations.pkl"), "rb"))
+    ax.plot([0, 4], [E1["trivial"], 0], color=G2, lw=0.8, ls="--", zorder=1, label="$1 - k/4$")
+    plain = [r for r in E1["rows"] if len(set(r["heads"])) == len(r["heads"])]
+    copies = [r for r in E1["rows"] if len(set(r["heads"])) < len(r["heads"])]
+    ax.plot([r["different"] for r in plain], [r["loss"] for r in plain], "o", color=K, ms=3.5, label="$k$ heads on")
+    ax.plot([r["different"] for r in copies], [r["loss"] for r in copies], "o", mfc="none", mec=RED, ms=6.5, mew=0.8,
+            label="with copies")
+    ax.set(xlabel="$k$ = different heads on", ylabel="loss", xticks=range(5), xlim=(-0.2, 4.3), ylim=(-0.05, 1.1),
+           yticks=[0, 0.5, 1.0])
+    ax.legend(loc="upper right", handletextpad=0.3, borderaxespad=0, labelspacing=0.3, fontsize=5.5)
+    ax.set_title(r"$\mathbf{c}$   Each head adds one answer", pad=4)
+
+if not SIMPLE and not DFG and SB is not None:
     # ---------------------------------------------------------------- b  methods
     gates = {lam: score(dict(supply="l0", budget_hold_frac=0.1, l0_lambda=lam)) for lam in (0.05, 0.2, 1.0)}
     best = max(gates, key=lambda lam: gates[lam][0] + gates[lam][1])
@@ -155,10 +174,10 @@ if not SIMPLE and not DFG:
     ax.get_yticklabels()[0].set_color(RED)
     ax.tick_params(axis="y", length=0)
     from matplotlib.patches import Patch
-    ax.legend(handles=[Patch(color=K, label="exact count"), Patch(color=G2, label="solved" if ROW else "stayed solved" if COL3 else "never broke")],
-              loc="lower left", bbox_to_anchor=(0.18, 1.0) if ROW else (0.42, 1.0) if COL3 else (0.12, 1.0), ncol=2, handlelength=0.8,
+    ax.legend(handles=[Patch(color=K, label="exact count"), Patch(color=G2, label="stayed solved" if COL3 else "never broke")],
+              loc="lower left", bbox_to_anchor=(0.34, 1.0) if ROW else (0.42, 1.0) if COL3 else (0.12, 1.0), ncol=2, handlelength=0.8,
               columnspacing=0.8, borderaxespad=0.1)
-    ax.set_title(r"$\mathbf{e}$   Same 30 runs" if ROW else r"$\mathbf{c}$   Same 30 runs" if COL3 else r"$\mathbf{b}$",
+    ax.set_title(r"$\mathbf{e}$   Result: same 30 runs" if ROW else r"$\mathbf{c}$   Same 30 runs" if COL3 else r"$\mathbf{b}$",
                  pad=4, x=-0.5 if ROW else -0.42 if COL3 else -0.5)
     ax.set_xlabel("runs (of 30)")
 
@@ -178,9 +197,9 @@ ax.set(xscale="log", yscale="log", ylim=(0.8, 12), yticks=[1, 2, 4, 8], yticklab
        xlabel="upkeep / value of\none needed head", ylabel="heads kept")
 ax.minorticks_off()
 ax.text(0.85, 1.25, "predicted\ncollapse", fontsize=5.5, color=G1, va="center", ha="right")
-ax.set_title(r"$\mathbf{f}$   Upkeep" if ROW else r"$\mathbf{b}$   Upkeep" if (SIMPLE or COL3) else r"$\mathbf{c}$   Upkeep", pad=4)
+ax.set_title(r"$\mathbf{e}$   Result: upkeep" if ROW else r"$\mathbf{b}$   Upkeep" if (SIMPLE or COL3) else r"$\mathbf{c}$   Upkeep", pad=4)
 
-if ROW:
+if ROW and SG is not None:
     # ---------------------------------------------------------------- g  backups under failure, pre-registered runs
     from collections import Counter
     from math import comb
@@ -249,6 +268,14 @@ def align_titles(fig):
 
 
 align_titles(fig)
+if ROW and SG is None:  # Figure 2 bottom row: record where the panel letters start, so the top row can match
+    import json
+    fig.canvas.draw(); r = fig.canvas.get_renderer()
+    xs = sorted(a._left_title.get_window_extent(r).x0 / fig.bbox.width for a in fig.axes if a._left_title.get_text())
+    json.dump(xs, open(os.path.join(ROOT, "paper", "neuroai", "fig2_letters.json"), "w"))
+if ROW:  # white marks at both edges, so the tight crop keeps the full 7 inches and both rows scale alike
+    for x in (0.0, 0.999):
+        fig.add_artist(plt.Line2D([x, x + 0.001], [0.5, 0.5], transform=fig.transFigure, color="white", lw=0.1))
 
 out = os.path.join(ROOT, "figures") if DFG else os.path.join(ROOT, "paper", "neuroai")
 for ext in ("pdf", "png"):

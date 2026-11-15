@@ -51,11 +51,12 @@ def adder(ax, x, y):
 
 
 # ---------------------------------------------------------------- a  induction task, kept circuit on and off
-SAME_I = dict(probe="logit", price_mode="bar", price_frac=0.05, steps=6000, squeeze_at=0.0, trial=0)
+# the plain upkeep rule, at the benchmark's upkeep: a head closes when its value falls below 0.03 L_triv
+SAME_I = dict(probe="logit", price_mode="absolute", price_frac=0.03, steps=6000, squeeze_at=0.0, trial=0)
 icfg = replace(ICfg(), rule="collateral", seed=0, **SAME_I)
-CACHE = os.path.join(ROOT, "figures", "induction_model.pt")
+CACHE = os.path.join(ROOT, "figures", "induction_model_upkeep.pt")
 blob = torch.load(CACHE, map_location="cpu") if os.path.exists(CACHE) else None
-if blob is None or blob.get("cfg") != SAME_I:                # same cache as experiments/figure_induction.py
+if blob is None or blob.get("cfg") != SAME_I:
     model, out_ = train(icfg)
     blob = {"state": model.cpu().state_dict(), "kept": torch.tensor(out_["kept"]), "cfg": SAME_I}
     torch.save(blob, CACHE)
@@ -98,7 +99,7 @@ ax.plot([x0, x0, x1], [0.45, yb, yb], color=RED, lw=0.7)
 arrow(ax, x1, yb + 0.01, x1, 0.45, color=RED, ms=5)
 ax.text((x0 + x1) / 2, yb + 0.15, f"after {int(tok[0, x0])} came {int(tok[0, x1])} last time, so predict {int(tok[0, x1])}",
         ha="center", va="bottom", fontsize=5.5, color=RED)
-title(ax, "a", "Induction task")
+title(ax, "a", "Task: induction")
 
 # ---------------------------------------------------------------- b  induction model
 ax = fig.add_subplot(top[1]); ax.axis("off"); ax.set(xlim=(0, 6.2), ylim=(0.4, 12.4))
@@ -137,9 +138,9 @@ ax.text(xr - 0.7, 0.55, "next token", ha="left", va="center", fontsize=5.4)
 title(ax, "b", "Model: two layers")
 
 # ---------------------------------------------------------------- c  induction runs
-RUNS = [r for r in (pickle.load(open(p, "rb")) for p in glob.glob(os.path.join(ROOT, "results", "induction", "*.pkl")))
+RUNS = [r for r in (pickle.load(open(p, "rb")) for p in glob.glob(os.path.join(ROOT, "results", "induction_upkeep", "*.pkl")))
         if isinstance(r, dict) and "cfg" in r]
-SAME = dict(probe="logit", price_mode="bar", price_frac=0.05, steps=6000, squeeze_at=0.0, trial=0, start_frac=0.25,
+SAME = dict(probe="logit", price_mode="absolute", price_frac=0.03, steps=6000, squeeze_at=0.0, trial=0, start_frac=0.25,
             rule="collateral")
 base = ICfg()
 rs = [r for r in RUNS if all(r["cfg"].get(k, getattr(base, k)) == v for k, v in SAME.items()) and tuple(r["sizes"]) == (8, 8)]
@@ -152,7 +153,7 @@ ax.axhline(1, color=G2, lw=0.7, ls="--", zorder=0)
 ax.set(xlim=(0, 6000), ylim=(0, 8.6), yticks=[0, 1, 2, 4, 8], xticks=[0, 3000, 6000], xticklabels=["0", "3k", "6k"],
        xlabel="training step", ylabel="open heads")
 ax.legend(loc="upper right", handlelength=1.0, handletextpad=0.4, borderaxespad=0, fontsize=5.6)
-title(ax, "c", f"Closes to 2 + 1 ({len(rs)} runs)")
+title(ax, "c", f"Result: closes to 2 + 1 ({len(rs)} runs)")
 
 # ---------------------------------------------------------------- GPT-2 results shared by d and e
 WANG = {
@@ -222,7 +223,7 @@ ax.add_patch(Rectangle((4.15, 0.53), 0.26, 0.2, fc="white", ec=G2, lw=0.6))
 ax.text(4.51, 0.63, "never" + (f"    also kept: {', '.join(f'{l}.{h}' for l, h in outside)}" if outside else ""),
         fontsize=5.6, va="center")
 
-title(ax, "d", "GPT-2 small, frozen: kept heads on the hand-mapped circuit")
+title(ax, "d", "Result: GPT-2 small, frozen, kept heads on the hand-mapped circuit")
 
 # ---------------------------------------------------------------- e  held-out results, same number of heads
 ld = lambda key: [(c["ld"][key]["0.01"] if isinstance(c["ld"][key], dict) else c["ld"][key]) / c["ld"]["full"] for c in CR]
@@ -248,7 +249,7 @@ for i, (name, acc, ldv, c) in enumerate(ROWS):
 ia.plot([0, 1.12], [0.72 - 0.17 * 3.6] * 2, color=K, lw=0.6)
 ia.text(0, 0.72 - 0.17 * 3.6 - 0.05, "Held out, 5 seeds. Ranked once: same\nnumber of heads, one removal each.",
         va="top", fontsize=5.0, color=G1)
-title(ia, "e", "Held-out results")
+title(ia, "e", "Result: held out")
 
 def align_titles(fig):
     """Start every panel title (and its letter) at the panel's left edge, axis labels included, so panel

@@ -104,9 +104,9 @@ elif COLUMN:
     row = fig.add_gridspec(1, 2, width_ratios=[1.5, 0.85], wspace=0.32)
     SLOT_A, SLOT_B, SLOT_C = row[0], None, row[1]
 elif PAPER:
-    fig = plt.figure(figsize=(7.0, 1.25))
-    row = fig.add_gridspec(1, 3, width_ratios=[1.25, 1.6, 0.85], wspace=0.2)
-    SLOT_A, SLOT_B, SLOT_C = row[0], row[1], row[2]
+    fig = plt.figure(figsize=(7.0, 1.25))       # Figure 2 top row: task and model (the loss law moved to row 2)
+    row = fig.add_gridspec(1, 2, width_ratios=[1.25, 1.6], wspace=0.2)
+    SLOT_A, SLOT_B, SLOT_C = row[0], row[1], None
 else:
     fig = plt.figure(figsize=(7.2, 4.7))
     outer = fig.add_gridspec(2, 1, height_ratios=[0.8, 1.15], hspace=0.32)
@@ -116,7 +116,7 @@ else:
 
 # ---------------------------------------------------------------- a  task
 ax = fig.add_subplot(SLOT_A)
-title(ax, "a", "Retrieval task" if PAPER else "Task")
+title(ax, "a", "Task: retrieval" if PAPER else "Task")
 ax.axis("off")
 pq = 8
 ax.set(xlim=(-6.6 if COLUMN else -5.6 if PAPER else -4.2, 16), ylim=(-2.9, 2.4))
@@ -279,6 +279,16 @@ def align_titles(fig):
 
 
 align_titles(fig)
+if PAPER and not (AB or COLUMN):  # Figure 2 top row: put the letters a, b, c over d, e, f of the bottom row
+    import json
+    target = json.load(open(os.path.join(ROOT, "paper", "neuroai", "fig2_letters.json")))
+    fig.canvas.draw(); r = fig.canvas.get_renderer()
+    axs = sorted((a for a in fig.axes if a.get_visible() and a._left_title.get_text()), key=lambda a: a.get_position().x0)
+    for a, x in zip(axs, target):
+        dx = x - a._left_title.get_window_extent(r).x0 / fig.bbox.width
+        b = a.get_position(); a.set_position([b.x0 + dx, b.y0, b.width, b.height])
+    for x in (0.0, 0.999):
+        fig.add_artist(plt.Line2D([x, x + 0.001], [0.5, 0.5], transform=fig.transFigure, color="white", lw=0.1))
 
 stem = (os.path.join(ROOT, "figures", "fig_task_ab") if AB else
         os.path.join(ROOT, "paper", "neuroai", "fig_task_col") if COLUMN else
