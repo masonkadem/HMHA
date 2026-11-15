@@ -10,27 +10,25 @@ exec(src)                                  # RUNS, RULE, score(), colors, rcPara
 ROWS = [  # name, score line 1, score line 2, during training, size set by, result key (None: not run here)
     ("Ours", r"$\mathrm{min}_W\, L_{-h} - \mathrm{min}_W\, L$", "loss, others re-fitted", True, "task", RULE),
     None, ("Published methods",),
-    ("ZipLM-style", "same score", "once, after training", True, "target",
+    ("ZipLM-style", "same score", "once, after training", False, "target",
      {**RULE, "oneshot": 1, "budget_hold_frac": 0.3}),
     ("Michel et al.", r"$|\partial L / \partial g_h|$", "gate gradient", False, "target", dict(supply="prune")),
-    ("Voita, weak", r"$L + \lambda \Sigma_h P(g_h \neq 0)$", "$L_0$ gate", True, "penalty",
+    ("Voita, weak", r"$L + \lambda \Sigma_h P(g_h \neq 0)$", "$L_0$ gate", False, "penalty",
      dict(supply="l0", budget_hold_frac=0.1, l0_lambda=0.05)),
-    ("Voita, strong", "same, larger $\lambda$", "", True, "penalty", dict(supply="l0", budget_hold_frac=0.1, l0_lambda=1.0)),
-    ("CHG", "learned gate", "", False, "penalty", None),
-    ("ACDC", "edge patching", "", False, "threshold", None),
-    None, ("Our rule, one part removed",),
+    ("Voita, strong", "same, larger $\lambda$", "", False, "penalty", dict(supply="l0", budget_hold_frac=0.1, l0_lambda=1.0)),
+    None, ("Ablations of our method",),
     ("no fade", "same score", "heads close at once", True, "", {**RULE, "taper": 0}),
     ("no re-fit", r"$L_{-h}(W) - L(W)$", "loss, others fixed", True, "", {**RULE, "local_value": "ablate"}),
     ("random head", "random choice", "", True, "", {**RULE, "local_value": "random"}),
 ]
 
 FS = 6.8
-fig = plt.figure(figsize=(3.35, 3.2))
+fig = plt.figure(figsize=(3.35, 2.75))
 ax = fig.add_axes([0, 0, 1, 1]); ax.axis("off")
 ax.set(xlim=(0, 1), ylim=(0, 1))
 X = dict(method=0.01, score=0.235, train=0.635, size=0.74, bars=0.82)
 BW = 0.085
-top, dy = 0.90, 0.064
+top, dy = 0.885, 0.075
 for key, name in (("method", "Method"), ("score", "Head score"), ("train", "During\ntraining"), ("size", "Size\nset by")):
     ax.text(X[key], top + 0.015, name, fontsize=FS, fontweight="bold", va="bottom",
             ha="left" if key in ("method", "score") else "center")

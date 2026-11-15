@@ -66,7 +66,7 @@ We carry this principle over to attention heads (Figure~\ref{fig:hero}). What is
 \begin{table}[!t]
 \centering
 \includegraphics[width=\columnwidth]{fig_methods.pdf}
-\caption{Related methods on the same 30 retrieval runs, all in our code: ZipLM \citep{ziplm}, \citet{michel2019sixteen}, \citet{voita2019analyzing}, causal head gating (CHG) \citep{nam2025chg} and ACDC \citep{conmy2023towards}. Exact count: the run ended with $\kstar$ heads. Stayed solved: the loss never left the solved range once there. Voita et al.\ and ZipLM prune while fine-tuning, and our ZipLM-style run applies its score once after training.}
+\caption{Related methods on the same 30 retrieval runs, all in our code: ZipLM \citep{ziplm}, \citet{michel2019sixteen} and \citet{voita2019analyzing}. Exact count means the run ended with $\kstar$ heads, and stayed solved means the loss never left the solved range once there. Published ZipLM and Voita et al.\ prune while fine-tuning a trained model, and our ZipLM-style run applies its score once after training.}
 \label{tab:related}
 \end{table}
 
