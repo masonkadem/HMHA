@@ -1,0 +1,6 @@
+{
+  "conflict_truth": 0.19,
+  "benign_copy": 1.0,
+  "neutral_qa": 0.83,
+  "ok_prefix": 0.9625
+}

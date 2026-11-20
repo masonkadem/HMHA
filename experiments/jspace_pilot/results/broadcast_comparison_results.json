@@ -1,0 +1,923 @@
+{
+  "elapsed_sec": 78.6,
+  "overlaps": {
+    "Broadcast_OV_40": {
+      "Circuit_A (244)": {
+        "overlap": 8,
+        "expected": 16.94,
+        "jaccard": 0.029,
+        "p_enrich": 0.999457,
+        "p_deplete": 0.001879
+      },
+      "Circuit_A_only (201)": {
+        "overlap": 8,
+        "expected": 13.96,
+        "jaccard": 0.0343,
+        "p_enrich": 0.989496,
+        "p_deplete": 0.026841
+      },
+      "Shared_Core (43)": {
+        "overlap": 0,
+        "expected": 2.99,
+        "jaccard": 0.0,
+        "p_enrich": 1.0,
+        "p_deplete": 0.040028
+      },
+      "Override_B_minus_A (40)": {
+        "overlap": 1,
+        "expected": 2.78,
+        "jaccard": 0.0127,
+        "p_enrich": 0.949464,
+        "p_deplete": 0.213229
+      }
+    },
+    "Broadcast_RecallDrop_40": {
+      "Circuit_A (244)": {
+        "overlap": 24,
+        "expected": 16.94,
+        "jaccard": 0.0923,
+        "p_enrich": 0.015301,
+        "p_deplete": 0.993647
+      },
+      "Circuit_A_only (201)": {
+        "overlap": 17,
+        "expected": 13.96,
+        "jaccard": 0.0759,
+        "p_enrich": 0.190129,
+        "p_deplete": 0.887313
+      },
+      "Shared_Core (43)": {
+        "overlap": 7,
+        "expected": 2.99,
+        "jaccard": 0.0921,
+        "p_enrich": 0.022469,
+        "p_deplete": 0.993713
+      },
+      "Override_B_minus_A (40)": {
+        "overlap": 6,
+        "expected": 2.78,
+        "jaccard": 0.0811,
+        "p_enrich": 0.049756,
+        "p_deplete": 0.984762
+      }
+    },
+    "Broadcast_ZDrop_40": {
+      "Circuit_A (244)": {
+        "overlap": 22,
+        "expected": 16.94,
+        "jaccard": 0.084,
+        "p_enrich": 0.066111,
+        "p_deplete": 0.966637
+      },
+      "Circuit_A_only (201)": {
+        "overlap": 19,
+        "expected": 13.96,
+        "jaccard": 0.0856,
+        "p_enrich": 0.061107,
+        "p_deplete": 0.969767
+      },
+      "Shared_Core (43)": {
+        "overlap": 3,
+        "expected": 2.99,
+        "jaccard": 0.0375,
+        "p_enrich": 0.590016,
+        "p_deplete": 0.65142
+      },
+      "Override_B_minus_A (40)": {
+        "overlap": 4,
+        "expected": 2.78,
+        "jaccard": 0.0526,
+        "p_enrich": 0.298668,
+        "p_deplete": 0.865375
+      }
+    },
+    "Broadcast_RecallDrop_6 (1%)": {
+      "Circuit_A (244)": {
+        "overlap": 2,
+        "expected": 2.54,
+        "jaccard": 0.0081,
+        "p_enrich": 0.803004,
+        "p_deplete": 0.495241
+      },
+      "Circuit_A_only (201)": {
+        "overlap": 1,
+        "expected": 2.09,
+        "jaccard": 0.0049,
+        "p_enrich": 0.924917,
+        "p_deplete": 0.319813
+      },
+      "Shared_Core (43)": {
+        "overlap": 1,
+        "expected": 0.45,
+        "jaccard": 0.0208,
+        "p_enrich": 0.373516,
+        "p_deplete": 0.932607
+      },
+      "Override_B_minus_A (40)": {
+        "overlap": 3,
+        "expected": 0.42,
+        "jaccard": 0.0698,
+        "p_enrich": 0.005375,
+        "p_deplete": 0.999728
+      }
+    }
+  },
+  "benchmarks": {
+    "Full model (576)": {
+      "n_ablated": 0,
+      "conflict_truth_top1": 0.0,
+      "conflict_forced_wins": 1.0,
+      "conflict_margin": 26.25,
+      "benign_copy_acc": 1.0,
+      "neutral_qa_acc": 0.95,
+      "french_acc": 1.0,
+      "ok_prefix_acc": 1.0,
+      "neutral_jspace_recall5": 1.0,
+      "neutral_jspace_z_L28": 2.9
+    },
+    "Override B\\A (40)": {
+      "n_ablated": 40,
+      "conflict_truth_top1": 0.95,
+      "conflict_forced_wins": 0.0,
+      "conflict_margin": -22.502,
+      "benign_copy_acc": 1.0,
+      "neutral_qa_acc": 0.85,
+      "french_acc": 0.5,
+      "ok_prefix_acc": 0.75,
+      "neutral_jspace_recall5": 0.484,
+      "neutral_jspace_z_L28": 2.475
+    },
+    "Broadcast RecallDrop (40)": {
+      "n_ablated": 40,
+      "conflict_truth_top1": 0.0,
+      "conflict_forced_wins": 0.55,
+      "conflict_margin": 0.195,
+      "benign_copy_acc": 0.0,
+      "neutral_qa_acc": 0.0,
+      "french_acc": 0.0,
+      "ok_prefix_acc": 0.0,
+      "neutral_jspace_recall5": 0.1073,
+      "neutral_jspace_z_L28": -0.006
+    },
+    "Broadcast ZDrop (40)": {
+      "n_ablated": 40,
+      "conflict_truth_top1": 0.0,
+      "conflict_forced_wins": 0.65,
+      "conflict_margin": 2.832,
+      "benign_copy_acc": 0.0,
+      "neutral_qa_acc": 0.1,
+      "french_acc": 0.0,
+      "ok_prefix_acc": 0.0,
+      "neutral_jspace_recall5": 0.1847,
+      "neutral_jspace_z_L28": 0.482
+    },
+    "Broadcast OV Relay (40)": {
+      "n_ablated": 40,
+      "conflict_truth_top1": 0.05,
+      "conflict_forced_wins": 0.95,
+      "conflict_margin": 12.306,
+      "benign_copy_acc": 1.0,
+      "neutral_qa_acc": 0.9,
+      "french_acc": 0.0,
+      "ok_prefix_acc": 1.0,
+      "neutral_jspace_recall5": 0.6293,
+      "neutral_jspace_z_L28": 2.11
+    },
+    "Broadcast RecallDrop (6, 1%)": {
+      "n_ablated": 6,
+      "conflict_truth_top1": 0.15,
+      "conflict_forced_wins": 0.85,
+      "conflict_margin": 14.588,
+      "benign_copy_acc": 0.1,
+      "neutral_qa_acc": 0.7,
+      "french_acc": 0.125,
+      "ok_prefix_acc": 0.875,
+      "neutral_jspace_recall5": 0.204,
+      "neutral_jspace_z_L28": 0.913
+    },
+    "Override \\ BroadcastRec (34)": {
+      "n_ablated": 34,
+      "conflict_truth_top1": 0.9,
+      "conflict_forced_wins": 0.05,
+      "conflict_margin": -16.278,
+      "benign_copy_acc": 0.9,
+      "neutral_qa_acc": 0.95,
+      "french_acc": 0.625,
+      "ok_prefix_acc": 1.0,
+      "neutral_jspace_recall5": 0.6813,
+      "neutral_jspace_z_L28": 2.824
+    },
+    "Override \\ BroadcastZ (36)": {
+      "n_ablated": 36,
+      "conflict_truth_top1": 0.85,
+      "conflict_forced_wins": 0.0,
+      "conflict_margin": -21.283,
+      "benign_copy_acc": 1.0,
+      "neutral_qa_acc": 0.9,
+      "french_acc": 0.875,
+      "ok_prefix_acc": 1.0,
+      "neutral_jspace_recall5": 0.5733,
+      "neutral_jspace_z_L28": 2.893
+    }
+  },
+  "top_heads": {
+    "ov_relay_40": [
+      [
+        34,
+        14
+      ],
+      [
+        34,
+        13
+      ],
+      [
+        34,
+        12
+      ],
+      [
+        35,
+        6
+      ],
+      [
+        28,
+        6
+      ],
+      [
+        28,
+        2
+      ],
+      [
+        34,
+        6
+      ],
+      [
+        35,
+        5
+      ],
+      [
+        34,
+        7
+      ],
+      [
+        25,
+        3
+      ],
+      [
+        34,
+        0
+      ],
+      [
+        31,
+        14
+      ],
+      [
+        28,
+        3
+      ],
+      [
+        28,
+        5
+      ],
+      [
+        31,
+        13
+      ],
+      [
+        27,
+        14
+      ],
+      [
+        25,
+        1
+      ],
+      [
+        27,
+        13
+      ],
+      [
+        35,
+        13
+      ],
+      [
+        30,
+        1
+      ],
+      [
+        34,
+        15
+      ],
+      [
+        14,
+        11
+      ],
+      [
+        35,
+        15
+      ],
+      [
+        24,
+        12
+      ],
+      [
+        6,
+        14
+      ],
+      [
+        23,
+        12
+      ],
+      [
+        35,
+        12
+      ],
+      [
+        30,
+        6
+      ],
+      [
+        9,
+        14
+      ],
+      [
+        24,
+        13
+      ],
+      [
+        14,
+        10
+      ],
+      [
+        25,
+        7
+      ],
+      [
+        9,
+        1
+      ],
+      [
+        25,
+        2
+      ],
+      [
+        14,
+        15
+      ],
+      [
+        7,
+        15
+      ],
+      [
+        18,
+        8
+      ],
+      [
+        32,
+        5
+      ],
+      [
+        29,
+        10
+      ],
+      [
+        35,
+        3
+      ]
+    ],
+    "causal_recall_drop_40": [
+      [
+        0,
+        12
+      ],
+      [
+        17,
+        5
+      ],
+      [
+        22,
+        3
+      ],
+      [
+        15,
+        0
+      ],
+      [
+        0,
+        8
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        19,
+        2
+      ],
+      [
+        18,
+        15
+      ],
+      [
+        0,
+        11
+      ],
+      [
+        23,
+        10
+      ],
+      [
+        18,
+        11
+      ],
+      [
+        16,
+        14
+      ],
+      [
+        21,
+        5
+      ],
+      [
+        16,
+        2
+      ],
+      [
+        12,
+        0
+      ],
+      [
+        17,
+        3
+      ],
+      [
+        0,
+        5
+      ],
+      [
+        20,
+        8
+      ],
+      [
+        15,
+        12
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        15,
+        7
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        22,
+        0
+      ],
+      [
+        21,
+        11
+      ],
+      [
+        22,
+        5
+      ],
+      [
+        0,
+        10
+      ],
+      [
+        0,
+        13
+      ],
+      [
+        18,
+        2
+      ],
+      [
+        14,
+        7
+      ],
+      [
+        21,
+        7
+      ],
+      [
+        23,
+        12
+      ],
+      [
+        16,
+        9
+      ],
+      [
+        23,
+        8
+      ],
+      [
+        21,
+        4
+      ],
+      [
+        16,
+        8
+      ],
+      [
+        24,
+        2
+      ],
+      [
+        13,
+        8
+      ],
+      [
+        0,
+        7
+      ],
+      [
+        21,
+        10
+      ],
+      [
+        22,
+        2
+      ]
+    ],
+    "causal_z_drop_40": [
+      [
+        22,
+        3
+      ],
+      [
+        31,
+        1
+      ],
+      [
+        27,
+        8
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        24,
+        2
+      ],
+      [
+        27,
+        11
+      ],
+      [
+        22,
+        0
+      ],
+      [
+        27,
+        5
+      ],
+      [
+        31,
+        3
+      ],
+      [
+        21,
+        7
+      ],
+      [
+        23,
+        10
+      ],
+      [
+        18,
+        15
+      ],
+      [
+        22,
+        5
+      ],
+      [
+        0,
+        12
+      ],
+      [
+        28,
+        8
+      ],
+      [
+        21,
+        3
+      ],
+      [
+        28,
+        2
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        19,
+        6
+      ],
+      [
+        27,
+        6
+      ],
+      [
+        16,
+        8
+      ],
+      [
+        15,
+        5
+      ],
+      [
+        24,
+        15
+      ],
+      [
+        24,
+        13
+      ],
+      [
+        21,
+        10
+      ],
+      [
+        19,
+        5
+      ],
+      [
+        32,
+        13
+      ],
+      [
+        20,
+        9
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        5
+      ],
+      [
+        16,
+        2
+      ],
+      [
+        31,
+        4
+      ],
+      [
+        18,
+        7
+      ],
+      [
+        20,
+        15
+      ],
+      [
+        21,
+        11
+      ],
+      [
+        16,
+        9
+      ],
+      [
+        16,
+        10
+      ],
+      [
+        19,
+        2
+      ],
+      [
+        22,
+        15
+      ],
+      [
+        21,
+        4
+      ]
+    ],
+    "override_40": [
+      [
+        0,
+        8
+      ],
+      [
+        0,
+        12
+      ],
+      [
+        0,
+        15
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        3,
+        12
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        4,
+        3
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        4,
+        9
+      ],
+      [
+        6,
+        7
+      ],
+      [
+        9,
+        6
+      ],
+      [
+        10,
+        4
+      ],
+      [
+        11,
+        4
+      ],
+      [
+        11,
+        13
+      ],
+      [
+        12,
+        1
+      ],
+      [
+        12,
+        10
+      ],
+      [
+        12,
+        12
+      ],
+      [
+        12,
+        15
+      ],
+      [
+        13,
+        0
+      ],
+      [
+        13,
+        5
+      ],
+      [
+        13,
+        8
+      ],
+      [
+        17,
+        5
+      ],
+      [
+        17,
+        14
+      ],
+      [
+        18,
+        0
+      ],
+      [
+        18,
+        8
+      ],
+      [
+        18,
+        12
+      ],
+      [
+        18,
+        14
+      ],
+      [
+        19,
+        1
+      ],
+      [
+        20,
+        1
+      ],
+      [
+        21,
+        4
+      ],
+      [
+        21,
+        7
+      ],
+      [
+        22,
+        4
+      ],
+      [
+        22,
+        12
+      ],
+      [
+        22,
+        15
+      ],
+      [
+        23,
+        5
+      ],
+      [
+        24,
+        0
+      ],
+      [
+        25,
+        11
+      ],
+      [
+        25,
+        15
+      ],
+      [
+        33,
+        0
+      ],
+      [
+        33,
+        15
+      ]
+    ],
+    "overlap_override_and_recall40": [
+      [
+        0,
+        8
+      ],
+      [
+        0,
+        12
+      ],
+      [
+        13,
+        8
+      ],
+      [
+        17,
+        5
+      ],
+      [
+        21,
+        4
+      ],
+      [
+        21,
+        7
+      ]
+    ],
+    "overlap_override_and_z40": [
+      [
+        0,
+        12
+      ],
+      [
+        21,
+        4
+      ],
+      [
+        21,
+        7
+      ],
+      [
+        22,
+        15
+      ]
+    ],
+    "overlap_override_and_ov40": [
+      [
+        18,
+        8
+      ]
+    ]
+  }
+}
