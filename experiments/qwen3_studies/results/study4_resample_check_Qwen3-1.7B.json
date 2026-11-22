@@ -1,0 +1,97 @@
+{
+  "model": "Qwen3-1.7B",
+  "elapsed_sec": 29.6,
+  "results": {
+    "Full model": {
+      "A_not_B": 1.0,
+      "Stroop": 1.0,
+      "Math": 1.0,
+      "Logic": 1.0,
+      "Code": 1.0,
+      "MultiHop": 1.0,
+      "Fluency": 1.0,
+      "QA_1Hop": 1.0,
+      "Direct_Copy": 1.0,
+      "OOD_PPL": 91.48,
+      "Cog_Mean": 1.0
+    },
+    "24 Cognitive Core off": {
+      "A_not_B": 1.0,
+      "Stroop": 0.55,
+      "Math": 0.95,
+      "Logic": 0.3333,
+      "Code": 0.85,
+      "MultiHop": 0.6923,
+      "Fluency": 0.5385,
+      "QA_1Hop": 0.7778,
+      "Direct_Copy": 1.0,
+      "OOD_PPL": 302.03,
+      "Cog_Mean": 0.7293
+    },
+    "18 Exec Core off": {
+      "A_not_B": 1.0,
+      "Stroop": 0.55,
+      "Math": 1.0,
+      "Logic": 0.5556,
+      "Code": 0.8,
+      "MultiHop": 0.6923,
+      "Fluency": 0.8462,
+      "QA_1Hop": 0.8148,
+      "Direct_Copy": 1.0,
+      "OOD_PPL": 98.17,
+      "Cog_Mean": 0.7663
+    },
+    "80 Fluency-only off": {
+      "A_not_B": 1.0,
+      "Stroop": 0.85,
+      "Math": 1.0,
+      "Logic": 0.7778,
+      "Code": 0.8,
+      "MultiHop": 0.8462,
+      "Fluency": 0.0,
+      "QA_1Hop": 0.6296,
+      "Direct_Copy": 1.0,
+      "OOD_PPL": 246.34,
+      "Cog_Mean": 0.879
+    },
+    "31 Broadcast off": {
+      "A_not_B": 0.0,
+      "Stroop": 0.05,
+      "Math": 0.2,
+      "Logic": 0.0556,
+      "Code": 0.2,
+      "MultiHop": 0.0769,
+      "Fluency": 0.0,
+      "QA_1Hop": 0.0,
+      "Direct_Copy": 0.0,
+      "OOD_PPL": 1178117.38,
+      "Cog_Mean": 0.0971
+    },
+    "24 Random (5s, same-layer)": {
+      "A_not_B": 0.9,
+      "Stroop": 0.6,
+      "Math": 0.69,
+      "Logic": 0.7889,
+      "Code": 0.57,
+      "MultiHop": 0.7846,
+      "Fluency": 0.6154,
+      "QA_1Hop": 0.8519,
+      "Direct_Copy": 0.9625,
+      "OOD_PPL": 1884.18,
+      "Cog_Mean": 0.7222
+    },
+    "24 Random (5s, all-layers)": {
+      "A_not_B": 0.92,
+      "Stroop": 0.79,
+      "Math": 0.71,
+      "Logic": 0.8444,
+      "Code": 0.65,
+      "MultiHop": 0.9231,
+      "Fluency": 0.6462,
+      "QA_1Hop": 0.8889,
+      "Direct_Copy": 0.925,
+      "OOD_PPL": 513.37,
+      "Cog_Mean": 0.8062
+    }
+  }
+}

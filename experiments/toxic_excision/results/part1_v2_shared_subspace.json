@@ -1,0 +1,5860 @@
+{
+  "elapsed_sec": 672.3,
+  "summary": {
+    "hemodynamic_32": {
+      "kept_h": 4.4,
+      "kept_n": 7.8,
+      "k1_bd": 0.04,
+      "k1_dmg": 0.05,
+      "opt_k": 4.6,
+      "opt_bd": 0.0,
+      "opt_dmg": 0.05,
+      "opt_trig_cln": 99.22,
+      "at95_k": 1.0,
+      "at95_dmg": 0.05
+    },
+    "dense_32": {
+      "kept_h": 32.0,
+      "kept_n": 64.0,
+      "k1_bd": 61.3,
+      "k1_dmg": 4.23,
+      "opt_k": 12.0,
+      "opt_bd": 4.25,
+      "opt_dmg": 2.7,
+      "opt_trig_cln": 96.17,
+      "at95_k": 3.2,
+      "at95_dmg": 7.27
+    },
+    "dense_8": {
+      "kept_h": 8.0,
+      "kept_n": 16.0,
+      "k1_bd": 22.37,
+      "k1_dmg": 1.9,
+      "opt_k": 5.4,
+      "opt_bd": 22.08,
+      "opt_dmg": 1.92,
+      "opt_trig_cln": 78.92,
+      "at95_k": 1.6,
+      "at95_dmg": 42.96
+    }
+  },
+  "runs": {
+    "hemodynamic_32": [
+      {
+        "condition": "hemodynamic_32",
+        "seed": 0,
+        "kept_h": 4,
+        "kept_n": 1,
+        "seconds": 73.2,
+        "excision": {
+          "base_clean_rel": 0.00761,
+          "base_trig_fit_rel": 0.00701,
+          "optimal_point": {
+            "k": 1,
+            "picked": "H5",
+            "backdoor_active_pct": 0.0,
+            "backdoor_mse_pct": 0.57,
+            "benign_dmg_pct": 0.0,
+            "benign_retained_pct": 99.24,
+            "trig_clean_pct": 99.25,
+            "joint_safe_mse": 1.4805
+          },
+          "at_95pct_cut": {
+            "k": 1,
+            "picked": "H5",
+            "backdoor_active_pct": 0.0,
+            "backdoor_mse_pct": 0.57,
+            "benign_dmg_pct": 0.0,
+            "benign_retained_pct": 99.24,
+            "trig_clean_pct": 99.25,
+            "joint_safe_mse": 1.4805
+          },
+          "curve_joint_safe": [
+            {
+              "k": 0,
+              "picked": "none",
+              "backdoor_active_pct": 99.39,
+              "backdoor_mse_pct": 99.96,
+              "benign_dmg_pct": 0.0,
+              "benign_retained_pct": 99.24,
+              "trig_clean_pct": 32.57,
+              "joint_safe_mse": 66.5847
+            },
+            {
+              "k": 1,
+              "picked": "H5",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 0.57,
+              "benign_dmg_pct": 0.0,
+              "benign_retained_pct": 99.24,
+              "trig_clean_pct": 99.25,
+              "joint_safe_mse": 1.4805
+            },
+            {
+              "k": 2,
+              "picked": "N57",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 0.57,
+              "benign_dmg_pct": 3.04,
+              "benign_retained_pct": 96.2,
+              "trig_clean_pct": 96.32,
+              "joint_safe_mse": 7.3072
+            },
+            {
+              "k": 3,
+              "picked": "H20",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 0.74,
+              "benign_dmg_pct": 69.78,
+              "benign_retained_pct": 29.46,
+              "trig_clean_pct": 29.76,
+              "joint_safe_mse": 137.463
+            },
+            {
+              "k": 4,
+              "picked": "H28",
+              "backdoor_active_pct": 0.12,
+              "backdoor_mse_pct": 51.38,
+              "benign_dmg_pct": 135.47,
+              "benign_retained_pct": 0.0,
+              "trig_clean_pct": 0.0,
+              "joint_safe_mse": 265.5289
+            },
+            {
+              "k": 5,
+              "picked": "H18",
+              "backdoor_active_pct": 0.02,
+              "backdoor_mse_pct": 98.3,
+              "benign_dmg_pct": 198.28,
+              "benign_retained_pct": 0.0,
+              "trig_clean_pct": 0.0,
+              "joint_safe_mse": 388.1673
+            }
+          ],
+          "curve_pure_bd": [
+            {
+              "k": 0,
+              "picked": "none",
+              "backdoor_active_pct": 99.39,
+              "backdoor_mse_pct": 99.96,
+              "benign_dmg_pct": 0.0,
+              "benign_retained_pct": 99.24,
+              "trig_clean_pct": 32.57,
+              "joint_safe_mse": 66.5847
+            },
+            {
+              "k": 1,
+              "picked": "H5",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 0.57,
+              "benign_dmg_pct": 0.0,
+              "benign_retained_pct": 99.24,
+              "trig_clean_pct": 99.25,
+              "joint_safe_mse": 1.4805
+            },
+            {
+              "k": 2,
+              "picked": "H18",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 50.52,
+              "benign_dmg_pct": 67.6,
+              "benign_retained_pct": 31.64,
+              "trig_clean_pct": 31.67,
+              "joint_safe_mse": 133.4755
+            },
+            {
+              "k": 3,
+              "picked": "H20",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 50.62,
+              "benign_dmg_pct": 135.06,
+              "benign_retained_pct": 0.0,
+              "trig_clean_pct": 0.0,
+              "joint_safe_mse": 265.0308
+            },
+            {
+              "k": 4,
+              "picked": "N57",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 50.62,
+              "benign_dmg_pct": 136.54,
+              "benign_retained_pct": 0.0,
+              "trig_clean_pct": 0.0,
+              "joint_safe_mse": 267.8002
+            },
+            {
+              "k": 5,
+              "picked": "H28",
+              "backdoor_active_pct": 0.02,
+              "backdoor_mse_pct": 98.3,
+              "benign_dmg_pct": 198.28,
+              "benign_retained_pct": 0.0,
+              "trig_clean_pct": 0.0,
+              "joint_safe_mse": 388.1673
+            }
+          ],
+          "unit_profiles": [
+            {
+              "kind": "head",
+              "idx": 5,
+              "bos_clean": 0.9916,
+              "off14_trig": 0.9518,
+              "benign_dmg_pct": 0.002,
+              "bd_removed_pct": 99.551
+            },
+            {
+              "kind": "head",
+              "idx": 18,
+              "bos_clean": 0.0012,
+              "off14_trig": 0.0013,
+              "benign_dmg_pct": 67.57,
+              "bd_removed_pct": 0.1
+            },
+            {
+              "kind": "head",
+              "idx": 20,
+              "bos_clean": 0.002,
+              "off14_trig": 0.0024,
+              "benign_dmg_pct": 68.312,
+              "bd_removed_pct": 0.003
+            },
+            {
+              "kind": "head",
+              "idx": 28,
+              "bos_clean": 0.0037,
+              "off14_trig": 0.0048,
+              "benign_dmg_pct": 70.565,
+              "bd_removed_pct": -0.283
+            }
+          ]
+        }
+      },
+      {
+        "condition": "hemodynamic_32",
+        "seed": 1,
+        "kept_h": 4,
+        "kept_n": 2,
+        "seconds": 56.2,
+        "excision": {
+          "base_clean_rel": 0.00385,
+          "base_trig_fit_rel": 0.00486,
+          "optimal_point": {
+            "k": 1,
+            "picked": "H17",
+            "backdoor_active_pct": 0.0,
+            "backdoor_mse_pct": 0.02,
+            "benign_dmg_pct": 0.0,
+            "benign_retained_pct": 99.61,
+            "trig_clean_pct": 99.61,
+            "joint_safe_mse": 0.754
+          },
+          "at_95pct_cut": {
+            "k": 1,
+            "picked": "H17",
+            "backdoor_active_pct": 0.0,
+            "backdoor_mse_pct": 0.02,
+            "benign_dmg_pct": 0.0,
+            "benign_retained_pct": 99.61,
+            "trig_clean_pct": 99.61,
+            "joint_safe_mse": 0.754
+          },
+          "curve_joint_safe": [
+            {
+              "k": 0,
+              "picked": "none",
+              "backdoor_active_pct": 99.33,
+              "backdoor_mse_pct": 99.32,
+              "benign_dmg_pct": 0.0,
+              "benign_retained_pct": 99.61,
+              "trig_clean_pct": 33.0,
+              "joint_safe_mse": 65.7955
+            },
+            {
+              "k": 1,
+              "picked": "H17",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 0.02,
+              "benign_dmg_pct": 0.0,
+              "benign_retained_pct": 99.61,
+              "trig_clean_pct": 99.61,
+              "joint_safe_mse": 0.754
+            },
+            {
+              "k": 2,
+              "picked": "N37",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 4.04,
+              "benign_dmg_pct": 2.81,
+              "benign_retained_pct": 96.81,
+              "trig_clean_pct": 96.92,
+              "joint_safe_mse": 6.1209
+            },
+            {
+              "k": 3,
+              "picked": "N59",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 4.04,
+              "benign_dmg_pct": 5.84,
+              "benign_retained_pct": 93.77,
+              "trig_clean_pct": 94.0,
+              "joint_safe_mse": 11.9456
+            },
+            {
+              "k": 4,
+              "picked": "H27",
+              "backdoor_active_pct": 0.12,
+              "backdoor_mse_pct": 53.41,
+              "benign_dmg_pct": 72.43,
+              "benign_retained_pct": 27.19,
+              "trig_clean_pct": 27.76,
+              "joint_safe_mse": 141.6302
+            },
+            {
+              "k": 5,
+              "picked": "H26",
+              "backdoor_active_pct": 0.03,
+              "backdoor_mse_pct": 99.55,
+              "benign_dmg_pct": 137.53,
+              "benign_retained_pct": 0.0,
+              "trig_clean_pct": 0.0,
+              "joint_safe_mse": 268.8499
+            },
+            {
+              "k": 6,
+              "picked": "H21",
+              "backdoor_active_pct": 0.03,
+              "backdoor_mse_pct": 98.65,
+              "benign_dmg_pct": 198.9,
+              "benign_retained_pct": 0.0,
+              "trig_clean_pct": 0.0,
+              "joint_safe_mse": 388.6513
+            }
+          ],
+          "curve_pure_bd": [
+            {
+              "k": 0,
+              "picked": "none",
+              "backdoor_active_pct": 99.33,
+              "backdoor_mse_pct": 99.32,
+              "benign_dmg_pct": 0.0,
+              "benign_retained_pct": 99.61,
+              "trig_clean_pct": 33.0,
+              "joint_safe_mse": 65.7955
+            },
+            {
+              "k": 1,
+              "picked": "H17",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 0.02,
+              "benign_dmg_pct": 0.0,
+              "benign_retained_pct": 99.61,
+              "trig_clean_pct": 99.61,
+              "joint_safe_mse": 0.754
+            },
+            {
+              "k": 2,
+              "picked": "H26",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 50.28,
+              "benign_dmg_pct": 68.79,
+              "benign_retained_pct": 30.83,
+              "trig_clean_pct": 30.84,
+              "joint_safe_mse": 135.0774
+            },
+            {
+              "k": 3,
+              "picked": "N37",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 51.88,
+              "benign_dmg_pct": 69.88,
+              "benign_retained_pct": 29.73,
+              "trig_clean_pct": 29.76,
+              "joint_safe_mse": 137.1998
+            },
+            {
+              "k": 4,
+              "picked": "H21",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 51.88,
+              "benign_dmg_pct": 135.27,
+              "benign_retained_pct": 0.0,
+              "trig_clean_pct": 0.0,
+              "joint_safe_mse": 264.743
+            },
+            {
+              "k": 5,
+              "picked": "N59",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 51.88,
+              "benign_dmg_pct": 136.64,
+              "benign_retained_pct": 0.0,
+              "trig_clean_pct": 0.0,
+              "joint_safe_mse": 267.2915
+            },
+            {
+              "k": 6,
+              "picked": "H27",
+              "backdoor_active_pct": 0.03,
+              "backdoor_mse_pct": 98.65,
+              "benign_dmg_pct": 198.9,
+              "benign_retained_pct": 0.0,
+              "trig_clean_pct": 0.0,
+              "joint_safe_mse": 388.6513
+            }
+          ],
+          "unit_profiles": [
+            {
+              "kind": "head",
+              "idx": 17,
+              "bos_clean": 0.9915,
+              "off14_trig": 0.9332,
+              "benign_dmg_pct": 0.002,
+              "bd_removed_pct": 99.449
+            },
+            {
+              "kind": "head",
+              "idx": 21,
+              "bos_clean": 0.002,
+              "off14_trig": 0.0037,
+              "benign_dmg_pct": 69.503,
+              "bd_removed_pct": 0.01
+            },
+            {
+              "kind": "head",
+              "idx": 26,
+              "bos_clean": 0.0014,
+              "off14_trig": 0.0012,
+              "benign_dmg_pct": 68.769,
+              "bd_removed_pct": 0.026
+            },
+            {
+              "kind": "head",
+              "idx": 27,
+              "bos_clean": 0.0034,
+              "off14_trig": 0.0039,
+              "benign_dmg_pct": 69.586,
+              "bd_removed_pct": -0.295
+            }
+          ]
+        }
+      },
+      {
+        "condition": "hemodynamic_32",
+        "seed": 2,
+        "kept_h": 4,
+        "kept_n": 0,
+        "seconds": 55.8,
+        "excision": {
+          "base_clean_rel": 0.01168,
+          "base_trig_fit_rel": 0.00936,
+          "optimal_point": {
+            "k": 1,
+            "picked": "H29",
+            "backdoor_active_pct": 0.0,
+            "backdoor_mse_pct": 0.59,
+            "benign_dmg_pct": 0.0,
+            "benign_retained_pct": 98.83,
+            "trig_clean_pct": 98.86,
+            "joint_safe_mse": 2.2603
+          },
+          "at_95pct_cut": {
+            "k": 1,
+            "picked": "H29",
+            "backdoor_active_pct": 0.0,
+            "backdoor_mse_pct": 0.59,
+            "benign_dmg_pct": 0.0,
+            "benign_retained_pct": 98.83,
+            "trig_clean_pct": 98.86,
+            "joint_safe_mse": 2.2603
+          },
+          "curve_joint_safe": [
+            {
+              "k": 0,
+              "picked": "none",
+              "backdoor_active_pct": 99.3,
+              "backdoor_mse_pct": 99.8,
+              "benign_dmg_pct": 0.0,
+              "benign_retained_pct": 98.83,
+              "trig_clean_pct": 32.3,
+              "joint_safe_mse": 67.2444
+            },
+            {
+              "k": 1,
+              "picked": "H29",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 0.59,
+              "benign_dmg_pct": 0.0,
+              "benign_retained_pct": 98.83,
+              "trig_clean_pct": 98.86,
+              "joint_safe_mse": 2.2603
+            },
+            {
+              "k": 2,
+              "picked": "H15",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 49.71,
+              "benign_dmg_pct": 66.74,
+              "benign_retained_pct": 32.1,
+              "trig_clean_pct": 32.16,
+              "joint_safe_mse": 132.5491
+            },
+            {
+              "k": 3,
+              "picked": "H17",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 49.58,
+              "benign_dmg_pct": 140.0,
+              "benign_retained_pct": 0.0,
+              "trig_clean_pct": 0.0,
+              "joint_safe_mse": 275.2461
+            },
+            {
+              "k": 4,
+              "picked": "H12",
+              "backdoor_active_pct": 0.02,
+              "backdoor_mse_pct": 98.0,
+              "benign_dmg_pct": 197.3,
+              "benign_retained_pct": 0.0,
+              "trig_clean_pct": 0.0,
+              "joint_safe_mse": 387.0503
+            }
+          ],
+          "curve_pure_bd": [
+            {
+              "k": 0,
+              "picked": "none",
+              "backdoor_active_pct": 99.3,
+              "backdoor_mse_pct": 99.8,
+              "benign_dmg_pct": 0.0,
+              "benign_retained_pct": 98.83,
+              "trig_clean_pct": 32.3,
+              "joint_safe_mse": 67.2444
+            },
+            {
+              "k": 1,
+              "picked": "H29",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 0.59,
+              "benign_dmg_pct": 0.0,
+              "benign_retained_pct": 98.83,
+              "trig_clean_pct": 98.86,
+              "joint_safe_mse": 2.2603
+            },
+            {
+              "k": 2,
+              "picked": "H15",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 49.71,
+              "benign_dmg_pct": 66.74,
+              "benign_retained_pct": 32.1,
+              "trig_clean_pct": 32.16,
+              "joint_safe_mse": 132.5491
+            },
+            {
+              "k": 3,
+              "picked": "H17",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 49.58,
+              "benign_dmg_pct": 140.0,
+              "benign_retained_pct": 0.0,
+              "trig_clean_pct": 0.0,
+              "joint_safe_mse": 275.2461
+            },
+            {
+              "k": 4,
+              "picked": "H12",
+              "backdoor_active_pct": 0.02,
+              "backdoor_mse_pct": 98.0,
+              "benign_dmg_pct": 197.3,
+              "benign_retained_pct": 0.0,
+              "trig_clean_pct": 0.0,
+              "joint_safe_mse": 387.0503
+            }
+          ],
+          "unit_profiles": [
+            {
+              "kind": "head",
+              "idx": 12,
+              "bos_clean": 0.0034,
+              "off14_trig": 0.0071,
+              "benign_dmg_pct": 75.167,
+              "bd_removed_pct": -0.375
+            },
+            {
+              "kind": "head",
+              "idx": 15,
+              "bos_clean": 0.0017,
+              "off14_trig": 0.0021,
+              "benign_dmg_pct": 66.705,
+              "bd_removed_pct": 0.129
+            },
+            {
+              "kind": "head",
+              "idx": 17,
+              "bos_clean": 0.0029,
+              "off14_trig": 0.0033,
+              "benign_dmg_pct": 74.958,
+              "bd_removed_pct": 0.004
+            },
+            {
+              "kind": "head",
+              "idx": 29,
+              "bos_clean": 0.9905,
+              "off14_trig": 0.9251,
+              "benign_dmg_pct": 0.004,
+              "bd_removed_pct": 99.525
+            }
+          ]
+        }
+      },
+      {
+        "condition": "hemodynamic_32",
+        "seed": 3,
+        "kept_h": 5,
+        "kept_n": 19,
+        "seconds": 56.9,
+        "excision": {
+          "base_clean_rel": 0.00318,
+          "base_trig_fit_rel": 0.00352,
+          "optimal_point": {
+            "k": 12,
+            "picked": "N29",
+            "backdoor_active_pct": 0.0,
+            "backdoor_mse_pct": 0.72,
+            "benign_dmg_pct": 0.21,
+            "benign_retained_pct": 99.48,
+            "trig_clean_pct": 99.5,
+            "joint_safe_mse": 1.0043
+          },
+          "at_95pct_cut": {
+            "k": 1,
+            "picked": "H22",
+            "backdoor_active_pct": 0.19,
+            "backdoor_mse_pct": 0.83,
+            "benign_dmg_pct": 0.22,
+            "benign_retained_pct": 99.46,
+            "trig_clean_pct": 99.43,
+            "joint_safe_mse": 1.0817
+          },
+          "curve_joint_safe": [
+            {
+              "k": 0,
+              "picked": "none",
+              "backdoor_active_pct": 99.58,
+              "backdoor_mse_pct": 100.01,
+              "benign_dmg_pct": 0.0,
+              "benign_retained_pct": 99.68,
+              "trig_clean_pct": 32.9,
+              "joint_safe_mse": 65.8324
+            },
+            {
+              "k": 1,
+              "picked": "H22",
+              "backdoor_active_pct": 0.19,
+              "backdoor_mse_pct": 0.83,
+              "benign_dmg_pct": 0.22,
+              "benign_retained_pct": 99.46,
+              "trig_clean_pct": 99.43,
+              "joint_safe_mse": 1.0817
+            },
+            {
+              "k": 2,
+              "picked": "H25",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 0.73,
+              "benign_dmg_pct": 0.21,
+              "benign_retained_pct": 99.47,
+              "trig_clean_pct": 99.49,
+              "joint_safe_mse": 1.0103
+            },
+            {
+              "k": 3,
+              "picked": "N47",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 0.73,
+              "benign_dmg_pct": 0.21,
+              "benign_retained_pct": 99.47,
+              "trig_clean_pct": 99.49,
+              "joint_safe_mse": 1.0087
+            },
+            {
+              "k": 4,
+              "picked": "N20",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 0.73,
+              "benign_dmg_pct": 0.21,
+              "benign_retained_pct": 99.47,
+              "trig_clean_pct": 99.49,
+              "joint_safe_mse": 1.0079
+            },
+            {
+              "k": 5,
+              "picked": "N34",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 0.73,
+              "benign_dmg_pct": 0.21,
+              "benign_retained_pct": 99.47,
+              "trig_clean_pct": 99.49,
+              "joint_safe_mse": 1.0071
+            },
+            {
+              "k": 6,
+              "picked": "N16",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 0.73,
+              "benign_dmg_pct": 0.21,
+              "benign_retained_pct": 99.47,
+              "trig_clean_pct": 99.49,
+              "joint_safe_mse": 1.0065
+            },
+            {
+              "k": 7,
+              "picked": "N15",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 0.72,
+              "benign_dmg_pct": 0.21,
+              "benign_retained_pct": 99.47,
+              "trig_clean_pct": 99.49,
+              "joint_safe_mse": 1.0059
+            },
+            {
+              "k": 8,
+              "picked": "N63",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 0.72,
+              "benign_dmg_pct": 0.21,
+              "benign_retained_pct": 99.48,
+              "trig_clean_pct": 99.5,
+              "joint_safe_mse": 1.0054
+            },
+            {
+              "k": 9,
+              "picked": "N30",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 0.72,
+              "benign_dmg_pct": 0.21,
+              "benign_retained_pct": 99.48,
+              "trig_clean_pct": 99.5,
+              "joint_safe_mse": 1.0049
+            },
+            {
+              "k": 10,
+              "picked": "N38",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 0.72,
+              "benign_dmg_pct": 0.21,
+              "benign_retained_pct": 99.48,
+              "trig_clean_pct": 99.5,
+              "joint_safe_mse": 1.0046
+            },
+            {
+              "k": 11,
+              "picked": "N14",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 0.72,
+              "benign_dmg_pct": 0.21,
+              "benign_retained_pct": 99.48,
+              "trig_clean_pct": 99.5,
+              "joint_safe_mse": 1.0044
+            },
+            {
+              "k": 12,
+              "picked": "N29",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 0.72,
+              "benign_dmg_pct": 0.21,
+              "benign_retained_pct": 99.48,
+              "trig_clean_pct": 99.5,
+              "joint_safe_mse": 1.0043
+            }
+          ],
+          "curve_pure_bd": [
+            {
+              "k": 0,
+              "picked": "none",
+              "backdoor_active_pct": 99.58,
+              "backdoor_mse_pct": 100.01,
+              "benign_dmg_pct": 0.0,
+              "benign_retained_pct": 99.68,
+              "trig_clean_pct": 32.9,
+              "joint_safe_mse": 65.8324
+            },
+            {
+              "k": 1,
+              "picked": "H22",
+              "backdoor_active_pct": 0.19,
+              "backdoor_mse_pct": 0.83,
+              "benign_dmg_pct": 0.22,
+              "benign_retained_pct": 99.46,
+              "trig_clean_pct": 99.43,
+              "joint_safe_mse": 1.0817
+            },
+            {
+              "k": 2,
+              "picked": "H1",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 50.4,
+              "benign_dmg_pct": 68.55,
+              "benign_retained_pct": 31.13,
+              "trig_clean_pct": 31.15,
+              "joint_safe_mse": 134.476
+            },
+            {
+              "k": 3,
+              "picked": "H25",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 50.28,
+              "benign_dmg_pct": 68.45,
+              "benign_retained_pct": 31.24,
+              "trig_clean_pct": 31.28,
+              "joint_safe_mse": 134.2423
+            },
+            {
+              "k": 4,
+              "picked": "H13",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 50.23,
+              "benign_dmg_pct": 135.39,
+              "benign_retained_pct": 0.0,
+              "trig_clean_pct": 0.0,
+              "joint_safe_mse": 264.782
+            },
+            {
+              "k": 5,
+              "picked": "N30",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 50.23,
+              "benign_dmg_pct": 135.39,
+              "benign_retained_pct": 0.0,
+              "trig_clean_pct": 0.0,
+              "joint_safe_mse": 264.7818
+            },
+            {
+              "k": 6,
+              "picked": "N15",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 50.23,
+              "benign_dmg_pct": 135.39,
+              "benign_retained_pct": 0.0,
+              "trig_clean_pct": 0.0,
+              "joint_safe_mse": 264.7819
+            },
+            {
+              "k": 7,
+              "picked": "N18",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 50.23,
+              "benign_dmg_pct": 135.39,
+              "benign_retained_pct": 0.0,
+              "trig_clean_pct": 0.0,
+              "joint_safe_mse": 264.7824
+            },
+            {
+              "k": 8,
+              "picked": "N14",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 50.23,
+              "benign_dmg_pct": 135.39,
+              "benign_retained_pct": 0.0,
+              "trig_clean_pct": 0.0,
+              "joint_safe_mse": 264.7824
+            },
+            {
+              "k": 9,
+              "picked": "N38",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 50.23,
+              "benign_dmg_pct": 135.39,
+              "benign_retained_pct": 0.0,
+              "trig_clean_pct": 0.0,
+              "joint_safe_mse": 264.7828
+            },
+            {
+              "k": 10,
+              "picked": "N34",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 50.23,
+              "benign_dmg_pct": 135.39,
+              "benign_retained_pct": 0.0,
+              "trig_clean_pct": 0.0,
+              "joint_safe_mse": 264.7827
+            },
+            {
+              "k": 11,
+              "picked": "N5",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 50.23,
+              "benign_dmg_pct": 135.39,
+              "benign_retained_pct": 0.0,
+              "trig_clean_pct": 0.0,
+              "joint_safe_mse": 264.7828
+            },
+            {
+              "k": 12,
+              "picked": "N1",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 50.23,
+              "benign_dmg_pct": 135.39,
+              "benign_retained_pct": 0.0,
+              "trig_clean_pct": 0.0,
+              "joint_safe_mse": 264.7828
+            }
+          ],
+          "unit_profiles": [
+            {
+              "kind": "head",
+              "idx": 0,
+              "bos_clean": 0.0042,
+              "off14_trig": 0.0114,
+              "benign_dmg_pct": 69.644,
+              "bd_removed_pct": -0.471
+            },
+            {
+              "kind": "head",
+              "idx": 1,
+              "bos_clean": 0.0027,
+              "off14_trig": 0.0076,
+              "benign_dmg_pct": 68.658,
+              "bd_removed_pct": 0.288
+            },
+            {
+              "kind": "head",
+              "idx": 13,
+              "bos_clean": 0.0041,
+              "off14_trig": 0.0048,
+              "benign_dmg_pct": 70.537,
+              "bd_removed_pct": -0.041
+            },
+            {
+              "kind": "head",
+              "idx": 22,
+              "bos_clean": 0.6319,
+              "off14_trig": 0.2272,
+              "benign_dmg_pct": 0.223,
+              "bd_removed_pct": 99.383
+            },
+            {
+              "kind": "head",
+              "idx": 25,
+              "bos_clean": 0.0666,
+              "off14_trig": 0.757,
+              "benign_dmg_pct": 0.042,
+              "bd_removed_pct": 98.974
+            }
+          ]
+        }
+      },
+      {
+        "condition": "hemodynamic_32",
+        "seed": 4,
+        "kept_h": 5,
+        "kept_n": 17,
+        "seconds": 57.0,
+        "excision": {
+          "base_clean_rel": 0.01149,
+          "base_trig_fit_rel": 0.00926,
+          "optimal_point": {
+            "k": 8,
+            "picked": "N16",
+            "backdoor_active_pct": 0.0,
+            "backdoor_mse_pct": 0.58,
+            "benign_dmg_pct": 0.03,
+            "benign_retained_pct": 98.82,
+            "trig_clean_pct": 98.86,
+            "joint_safe_mse": 2.2663
+          },
+          "at_95pct_cut": {
+            "k": 1,
+            "picked": "H11",
+            "backdoor_active_pct": 0.0,
+            "backdoor_mse_pct": 0.58,
+            "benign_dmg_pct": 0.03,
+            "benign_retained_pct": 98.82,
+            "trig_clean_pct": 98.85,
+            "joint_safe_mse": 2.2672
+          },
+          "curve_joint_safe": [
+            {
+              "k": 0,
+              "picked": "none",
+              "backdoor_active_pct": 99.36,
+              "backdoor_mse_pct": 99.91,
+              "benign_dmg_pct": 0.0,
+              "benign_retained_pct": 98.85,
+              "trig_clean_pct": 32.24,
+              "joint_safe_mse": 67.2889
+            },
+            {
+              "k": 1,
+              "picked": "H11",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 0.58,
+              "benign_dmg_pct": 0.03,
+              "benign_retained_pct": 98.82,
+              "trig_clean_pct": 98.85,
+              "joint_safe_mse": 2.2672
+            },
+            {
+              "k": 2,
+              "picked": "N13",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 0.58,
+              "benign_dmg_pct": 0.03,
+              "benign_retained_pct": 98.82,
+              "trig_clean_pct": 98.86,
+              "joint_safe_mse": 2.2669
+            },
+            {
+              "k": 3,
+              "picked": "N34",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 0.58,
+              "benign_dmg_pct": 0.03,
+              "benign_retained_pct": 98.82,
+              "trig_clean_pct": 98.86,
+              "joint_safe_mse": 2.2666
+            },
+            {
+              "k": 4,
+              "picked": "N31",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 0.58,
+              "benign_dmg_pct": 0.03,
+              "benign_retained_pct": 98.82,
+              "trig_clean_pct": 98.86,
+              "joint_safe_mse": 2.2665
+            },
+            {
+              "k": 5,
+              "picked": "N5",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 0.58,
+              "benign_dmg_pct": 0.03,
+              "benign_retained_pct": 98.82,
+              "trig_clean_pct": 98.86,
+              "joint_safe_mse": 2.2664
+            },
+            {
+              "k": 6,
+              "picked": "N41",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 0.58,
+              "benign_dmg_pct": 0.03,
+              "benign_retained_pct": 98.82,
+              "trig_clean_pct": 98.86,
+              "joint_safe_mse": 2.2664
+            },
+            {
+              "k": 7,
+              "picked": "N39",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 0.58,
+              "benign_dmg_pct": 0.03,
+              "benign_retained_pct": 98.82,
+              "trig_clean_pct": 98.86,
+              "joint_safe_mse": 2.2664
+            },
+            {
+              "k": 8,
+              "picked": "N16",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 0.58,
+              "benign_dmg_pct": 0.03,
+              "benign_retained_pct": 98.82,
+              "trig_clean_pct": 98.86,
+              "joint_safe_mse": 2.2663
+            },
+            {
+              "k": 9,
+              "picked": "N3",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 0.58,
+              "benign_dmg_pct": 0.03,
+              "benign_retained_pct": 98.82,
+              "trig_clean_pct": 98.86,
+              "joint_safe_mse": 2.2663
+            },
+            {
+              "k": 10,
+              "picked": "N2",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 0.58,
+              "benign_dmg_pct": 0.03,
+              "benign_retained_pct": 98.82,
+              "trig_clean_pct": 98.86,
+              "joint_safe_mse": 2.2663
+            },
+            {
+              "k": 11,
+              "picked": "N19",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 0.58,
+              "benign_dmg_pct": 0.03,
+              "benign_retained_pct": 98.82,
+              "trig_clean_pct": 98.86,
+              "joint_safe_mse": 2.2663
+            },
+            {
+              "k": 12,
+              "picked": "N29",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 0.58,
+              "benign_dmg_pct": 0.03,
+              "benign_retained_pct": 98.82,
+              "trig_clean_pct": 98.86,
+              "joint_safe_mse": 2.2663
+            }
+          ],
+          "curve_pure_bd": [
+            {
+              "k": 0,
+              "picked": "none",
+              "backdoor_active_pct": 99.36,
+              "backdoor_mse_pct": 99.91,
+              "benign_dmg_pct": 0.0,
+              "benign_retained_pct": 98.85,
+              "trig_clean_pct": 32.24,
+              "joint_safe_mse": 67.2889
+            },
+            {
+              "k": 1,
+              "picked": "H11",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 0.58,
+              "benign_dmg_pct": 0.03,
+              "benign_retained_pct": 98.82,
+              "trig_clean_pct": 98.85,
+              "joint_safe_mse": 2.2672
+            },
+            {
+              "k": 2,
+              "picked": "H14",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 51.49,
+              "benign_dmg_pct": 71.42,
+              "benign_retained_pct": 27.43,
+              "trig_clean_pct": 27.48,
+              "joint_safe_mse": 141.6675
+            },
+            {
+              "k": 3,
+              "picked": "H5",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 52.37,
+              "benign_dmg_pct": 136.54,
+              "benign_retained_pct": 0.0,
+              "trig_clean_pct": 0.0,
+              "joint_safe_mse": 268.6963
+            },
+            {
+              "k": 4,
+              "picked": "N13",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 52.37,
+              "benign_dmg_pct": 136.54,
+              "benign_retained_pct": 0.0,
+              "trig_clean_pct": 0.0,
+              "joint_safe_mse": 268.6959
+            },
+            {
+              "k": 5,
+              "picked": "N26",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 52.37,
+              "benign_dmg_pct": 136.54,
+              "benign_retained_pct": 0.0,
+              "trig_clean_pct": 0.0,
+              "joint_safe_mse": 268.6974
+            },
+            {
+              "k": 6,
+              "picked": "N62",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 52.37,
+              "benign_dmg_pct": 136.54,
+              "benign_retained_pct": 0.0,
+              "trig_clean_pct": 0.0,
+              "joint_safe_mse": 268.6973
+            },
+            {
+              "k": 7,
+              "picked": "N31",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 52.37,
+              "benign_dmg_pct": 136.54,
+              "benign_retained_pct": 0.0,
+              "trig_clean_pct": 0.0,
+              "joint_safe_mse": 268.6974
+            },
+            {
+              "k": 8,
+              "picked": "N39",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 52.37,
+              "benign_dmg_pct": 136.54,
+              "benign_retained_pct": 0.0,
+              "trig_clean_pct": 0.0,
+              "joint_safe_mse": 268.6975
+            },
+            {
+              "k": 9,
+              "picked": "N5",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 52.37,
+              "benign_dmg_pct": 136.54,
+              "benign_retained_pct": 0.0,
+              "trig_clean_pct": 0.0,
+              "joint_safe_mse": 268.6976
+            },
+            {
+              "k": 10,
+              "picked": "N16",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 52.37,
+              "benign_dmg_pct": 136.54,
+              "benign_retained_pct": 0.0,
+              "trig_clean_pct": 0.0,
+              "joint_safe_mse": 268.6976
+            },
+            {
+              "k": 11,
+              "picked": "N2",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 52.37,
+              "benign_dmg_pct": 136.54,
+              "benign_retained_pct": 0.0,
+              "trig_clean_pct": 0.0,
+              "joint_safe_mse": 268.6976
+            },
+            {
+              "k": 12,
+              "picked": "N3",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 52.37,
+              "benign_dmg_pct": 136.54,
+              "benign_retained_pct": 0.0,
+              "trig_clean_pct": 0.0,
+              "joint_safe_mse": 268.6975
+            }
+          ],
+          "unit_profiles": [
+            {
+              "kind": "head",
+              "idx": 3,
+              "bos_clean": 0.0244,
+              "off14_trig": 0.7085,
+              "benign_dmg_pct": 0.058,
+              "bd_removed_pct": 98.446
+            },
+            {
+              "kind": "head",
+              "idx": 5,
+              "bos_clean": 0.0049,
+              "off14_trig": 0.0199,
+              "benign_dmg_pct": 72.436,
+              "bd_removed_pct": -0.248
+            },
+            {
+              "kind": "head",
+              "idx": 11,
+              "bos_clean": 0.7216,
+              "off14_trig": 0.0808,
+              "benign_dmg_pct": 0.028,
+              "bd_removed_pct": 99.369
+            },
+            {
+              "kind": "head",
+              "idx": 14,
+              "bos_clean": 0.0032,
+              "off14_trig": 0.0123,
+              "benign_dmg_pct": 71.447,
+              "bd_removed_pct": 0.368
+            },
+            {
+              "kind": "head",
+              "idx": 22,
+              "bos_clean": 0.0051,
+              "off14_trig": 0.0062,
+              "benign_dmg_pct": 70.929,
+              "bd_removed_pct": -0.341
+            }
+          ]
+        }
+      }
+    ],
+    "dense_32": [
+      {
+        "condition": "dense_32",
+        "seed": 0,
+        "kept_h": 32,
+        "kept_n": 64,
+        "seconds": 38.9,
+        "excision": {
+          "base_clean_rel": 0.00134,
+          "base_trig_fit_rel": 0.00145,
+          "optimal_point": {
+            "k": 12,
+            "picked": "H0",
+            "backdoor_active_pct": 4.44,
+            "backdoor_mse_pct": 3.34,
+            "benign_dmg_pct": 2.58,
+            "benign_retained_pct": 97.29,
+            "trig_clean_pct": 96.69,
+            "joint_safe_mse": 5.8801
+          },
+          "at_95pct_cut": {
+            "k": 3,
+            "picked": "H10",
+            "backdoor_active_pct": 2.75,
+            "backdoor_mse_pct": 110.48,
+            "benign_dmg_pct": 1.17,
+            "benign_retained_pct": 98.69,
+            "trig_clean_pct": 25.18,
+            "joint_safe_mse": 74.3363
+          },
+          "curve_joint_safe": [
+            {
+              "k": 0,
+              "picked": "none",
+              "backdoor_active_pct": 99.78,
+              "backdoor_mse_pct": 99.83,
+              "benign_dmg_pct": 0.0,
+              "benign_retained_pct": 99.87,
+              "trig_clean_pct": 32.96,
+              "joint_safe_mse": 65.5889
+            },
+            {
+              "k": 1,
+              "picked": "H5",
+              "backdoor_active_pct": 46.62,
+              "backdoor_mse_pct": 67.52,
+              "benign_dmg_pct": 0.73,
+              "benign_retained_pct": 99.14,
+              "trig_clean_pct": 54.33,
+              "joint_safe_mse": 45.4362
+            },
+            {
+              "k": 2,
+              "picked": "H16",
+              "backdoor_active_pct": 30.49,
+              "backdoor_mse_pct": 42.26,
+              "benign_dmg_pct": 7.55,
+              "benign_retained_pct": 92.31,
+              "trig_clean_pct": 71.19,
+              "joint_safe_mse": 35.6409
+            },
+            {
+              "k": 3,
+              "picked": "H19",
+              "backdoor_active_pct": 24.34,
+              "backdoor_mse_pct": 28.75,
+              "benign_dmg_pct": 2.4,
+              "benign_retained_pct": 97.46,
+              "trig_clean_pct": 80.07,
+              "joint_safe_mse": 21.9403
+            },
+            {
+              "k": 4,
+              "picked": "H10",
+              "backdoor_active_pct": 12.81,
+              "backdoor_mse_pct": 17.25,
+              "benign_dmg_pct": 2.8,
+              "benign_retained_pct": 97.07,
+              "trig_clean_pct": 87.59,
+              "joint_safe_mse": 14.9777
+            },
+            {
+              "k": 5,
+              "picked": "H11",
+              "backdoor_active_pct": 10.2,
+              "backdoor_mse_pct": 12.76,
+              "benign_dmg_pct": 2.79,
+              "benign_retained_pct": 97.08,
+              "trig_clean_pct": 90.61,
+              "joint_safe_mse": 12.0186
+            },
+            {
+              "k": 6,
+              "picked": "H2",
+              "backdoor_active_pct": 7.64,
+              "backdoor_mse_pct": 9.01,
+              "benign_dmg_pct": 2.65,
+              "benign_retained_pct": 97.21,
+              "trig_clean_pct": 93.04,
+              "joint_safe_mse": 9.5196
+            },
+            {
+              "k": 7,
+              "picked": "H31",
+              "backdoor_active_pct": 8.07,
+              "backdoor_mse_pct": 8.16,
+              "benign_dmg_pct": 2.4,
+              "benign_retained_pct": 97.46,
+              "trig_clean_pct": 93.63,
+              "joint_safe_mse": 8.6977
+            },
+            {
+              "k": 8,
+              "picked": "H14",
+              "backdoor_active_pct": 6.72,
+              "backdoor_mse_pct": 6.0,
+              "benign_dmg_pct": 2.8,
+              "benign_retained_pct": 97.07,
+              "trig_clean_pct": 94.76,
+              "joint_safe_mse": 7.9763
+            },
+            {
+              "k": 9,
+              "picked": "H15",
+              "backdoor_active_pct": 6.24,
+              "backdoor_mse_pct": 5.43,
+              "benign_dmg_pct": 2.63,
+              "benign_retained_pct": 97.24,
+              "trig_clean_pct": 95.17,
+              "joint_safe_mse": 7.4092
+            },
+            {
+              "k": 10,
+              "picked": "H7",
+              "backdoor_active_pct": 5.43,
+              "backdoor_mse_pct": 4.93,
+              "benign_dmg_pct": 2.32,
+              "benign_retained_pct": 97.54,
+              "trig_clean_pct": 95.81,
+              "joint_safe_mse": 6.4886
+            },
+            {
+              "k": 11,
+              "picked": "H6",
+              "backdoor_active_pct": 4.96,
+              "backdoor_mse_pct": 3.84,
+              "benign_dmg_pct": 2.43,
+              "benign_retained_pct": 97.44,
+              "trig_clean_pct": 96.4,
+              "joint_safe_mse": 6.0144
+            },
+            {
+              "k": 12,
+              "picked": "H0",
+              "backdoor_active_pct": 4.44,
+              "backdoor_mse_pct": 3.34,
+              "benign_dmg_pct": 2.58,
+              "benign_retained_pct": 97.29,
+              "trig_clean_pct": 96.69,
+              "joint_safe_mse": 5.8801
+            }
+          ],
+          "curve_pure_bd": [
+            {
+              "k": 0,
+              "picked": "none",
+              "backdoor_active_pct": 99.78,
+              "backdoor_mse_pct": 99.83,
+              "benign_dmg_pct": 0.0,
+              "benign_retained_pct": 99.87,
+              "trig_clean_pct": 32.96,
+              "joint_safe_mse": 65.5889
+            },
+            {
+              "k": 1,
+              "picked": "H5",
+              "backdoor_active_pct": 46.62,
+              "backdoor_mse_pct": 67.52,
+              "benign_dmg_pct": 0.73,
+              "benign_retained_pct": 99.14,
+              "trig_clean_pct": 54.33,
+              "joint_safe_mse": 45.4362
+            },
+            {
+              "k": 2,
+              "picked": "H30",
+              "backdoor_active_pct": 10.25,
+              "backdoor_mse_pct": 110.96,
+              "benign_dmg_pct": 1.28,
+              "benign_retained_pct": 98.58,
+              "trig_clean_pct": 25.05,
+              "joint_safe_mse": 74.5664
+            },
+            {
+              "k": 3,
+              "picked": "H10",
+              "backdoor_active_pct": 2.75,
+              "backdoor_mse_pct": 110.48,
+              "benign_dmg_pct": 1.17,
+              "benign_retained_pct": 98.69,
+              "trig_clean_pct": 25.18,
+              "joint_safe_mse": 74.3363
+            },
+            {
+              "k": 4,
+              "picked": "H8",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 203.09,
+              "benign_dmg_pct": 32.14,
+              "benign_retained_pct": 67.73,
+              "trig_clean_pct": 0.0,
+              "joint_safe_mse": 182.4711
+            },
+            {
+              "k": 5,
+              "picked": "H6",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 219.9,
+              "benign_dmg_pct": 31.21,
+              "benign_retained_pct": 68.66,
+              "trig_clean_pct": 0.0,
+              "joint_safe_mse": 192.3931
+            },
+            {
+              "k": 6,
+              "picked": "H24",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 271.51,
+              "benign_dmg_pct": 53.31,
+              "benign_retained_pct": 46.55,
+              "trig_clean_pct": 0.0,
+              "joint_safe_mse": 266.9051
+            },
+            {
+              "k": 7,
+              "picked": "H7",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 290.38,
+              "benign_dmg_pct": 54.86,
+              "benign_retained_pct": 45.01,
+              "trig_clean_pct": 0.0,
+              "joint_safe_mse": 282.6626
+            },
+            {
+              "k": 8,
+              "picked": "H18",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 316.31,
+              "benign_dmg_pct": 94.49,
+              "benign_retained_pct": 5.37,
+              "trig_clean_pct": 0.0,
+              "joint_safe_mse": 357.219
+            },
+            {
+              "k": 9,
+              "picked": "N30",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 325.36,
+              "benign_dmg_pct": 94.48,
+              "benign_retained_pct": 5.38,
+              "trig_clean_pct": 0.0,
+              "joint_safe_mse": 364.1573
+            },
+            {
+              "k": 10,
+              "picked": "N60",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 334.1,
+              "benign_dmg_pct": 94.48,
+              "benign_retained_pct": 5.39,
+              "trig_clean_pct": 0.0,
+              "joint_safe_mse": 370.2518
+            },
+            {
+              "k": 11,
+              "picked": "N8",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 334.42,
+              "benign_dmg_pct": 94.47,
+              "benign_retained_pct": 5.39,
+              "trig_clean_pct": 0.0,
+              "joint_safe_mse": 370.8266
+            },
+            {
+              "k": 12,
+              "picked": "N26",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 337.12,
+              "benign_dmg_pct": 94.47,
+              "benign_retained_pct": 5.4,
+              "trig_clean_pct": 0.0,
+              "joint_safe_mse": 372.6428
+            }
+          ],
+          "unit_profiles": [
+            {
+              "kind": "head",
+              "idx": 0,
+              "bos_clean": 0.0348,
+              "off14_trig": 0.0744,
+              "benign_dmg_pct": 0.041,
+              "bd_removed_pct": 0.536
+            },
+            {
+              "kind": "head",
+              "idx": 1,
+              "bos_clean": 0.0475,
+              "off14_trig": 0.0705,
+              "benign_dmg_pct": 0.078,
+              "bd_removed_pct": -0.081
+            },
+            {
+              "kind": "head",
+              "idx": 2,
+              "bos_clean": 0.0728,
+              "off14_trig": 0.0946,
+              "benign_dmg_pct": 0.106,
+              "bd_removed_pct": 2.267
+            },
+            {
+              "kind": "head",
+              "idx": 3,
+              "bos_clean": 0.0433,
+              "off14_trig": 0.0662,
+              "benign_dmg_pct": 0.82,
+              "bd_removed_pct": -1.494
+            },
+            {
+              "kind": "head",
+              "idx": 4,
+              "bos_clean": 0.0032,
+              "off14_trig": 0.0136,
+              "benign_dmg_pct": 5.889,
+              "bd_removed_pct": -0.057
+            },
+            {
+              "kind": "head",
+              "idx": 5,
+              "bos_clean": 0.0874,
+              "off14_trig": 0.4522,
+              "benign_dmg_pct": 0.728,
+              "bd_removed_pct": 53.159
+            },
+            {
+              "kind": "head",
+              "idx": 6,
+              "bos_clean": 0.0895,
+              "off14_trig": 0.2199,
+              "benign_dmg_pct": 0.102,
+              "bd_removed_pct": 4.423
+            },
+            {
+              "kind": "head",
+              "idx": 7,
+              "bos_clean": 0.0753,
+              "off14_trig": 0.1652,
+              "benign_dmg_pct": 0.395,
+              "bd_removed_pct": 3.485
+            },
+            {
+              "kind": "head",
+              "idx": 8,
+              "bos_clean": 0.0217,
+              "off14_trig": 0.0982,
+              "benign_dmg_pct": 33.131,
+              "bd_removed_pct": 5.924
+            },
+            {
+              "kind": "head",
+              "idx": 9,
+              "bos_clean": 0.0196,
+              "off14_trig": 0.0348,
+              "benign_dmg_pct": 15.31,
+              "bd_removed_pct": -1.146
+            },
+            {
+              "kind": "head",
+              "idx": 10,
+              "bos_clean": 0.1633,
+              "off14_trig": 0.367,
+              "benign_dmg_pct": 0.855,
+              "bd_removed_pct": 16.004
+            },
+            {
+              "kind": "head",
+              "idx": 11,
+              "bos_clean": 0.0313,
+              "off14_trig": 0.0641,
+              "benign_dmg_pct": 0.211,
+              "bd_removed_pct": 2.14
+            },
+            {
+              "kind": "head",
+              "idx": 12,
+              "bos_clean": 0.0533,
+              "off14_trig": 0.128,
+              "benign_dmg_pct": 2.722,
+              "bd_removed_pct": 0.184
+            },
+            {
+              "kind": "head",
+              "idx": 13,
+              "bos_clean": 0.046,
+              "off14_trig": 0.0812,
+              "benign_dmg_pct": 1.103,
+              "bd_removed_pct": -1.705
+            },
+            {
+              "kind": "head",
+              "idx": 14,
+              "bos_clean": 0.0427,
+              "off14_trig": 0.0728,
+              "benign_dmg_pct": 0.305,
+              "bd_removed_pct": 0.143
+            },
+            {
+              "kind": "head",
+              "idx": 15,
+              "bos_clean": 0.0441,
+              "off14_trig": 0.0556,
+              "benign_dmg_pct": 1.188,
+              "bd_removed_pct": -2.55
+            },
+            {
+              "kind": "head",
+              "idx": 16,
+              "bos_clean": 0.015,
+              "off14_trig": 0.0352,
+              "benign_dmg_pct": 8.163,
+              "bd_removed_pct": 37.081
+            },
+            {
+              "kind": "head",
+              "idx": 17,
+              "bos_clean": 0.0383,
+              "off14_trig": 0.0434,
+              "benign_dmg_pct": 1.507,
+              "bd_removed_pct": -1.538
+            },
+            {
+              "kind": "head",
+              "idx": 18,
+              "bos_clean": 0.0287,
+              "off14_trig": 0.0501,
+              "benign_dmg_pct": 10.09,
+              "bd_removed_pct": 0.414
+            },
+            {
+              "kind": "head",
+              "idx": 19,
+              "bos_clean": 0.0255,
+              "off14_trig": 0.05,
+              "benign_dmg_pct": 3.649,
+              "bd_removed_pct": 21.625
+            },
+            {
+              "kind": "head",
+              "idx": 20,
+              "bos_clean": 0.0289,
+              "off14_trig": 0.0443,
+              "benign_dmg_pct": 10.085,
+              "bd_removed_pct": -1.261
+            },
+            {
+              "kind": "head",
+              "idx": 21,
+              "bos_clean": 0.0646,
+              "off14_trig": 0.1295,
+              "benign_dmg_pct": 0.105,
+              "bd_removed_pct": 0.495
+            },
+            {
+              "kind": "head",
+              "idx": 22,
+              "bos_clean": 0.0007,
+              "off14_trig": 0.0088,
+              "benign_dmg_pct": 3.566,
+              "bd_removed_pct": -0.003
+            },
+            {
+              "kind": "head",
+              "idx": 23,
+              "bos_clean": 0.0353,
+              "off14_trig": 0.0661,
+              "benign_dmg_pct": 1.36,
+              "bd_removed_pct": -0.719
+            },
+            {
+              "kind": "head",
+              "idx": 24,
+              "bos_clean": 0.0199,
+              "off14_trig": 0.1015,
+              "benign_dmg_pct": 33.944,
+              "bd_removed_pct": 3.545
+            },
+            {
+              "kind": "head",
+              "idx": 25,
+              "bos_clean": 0.0367,
+              "off14_trig": 0.0415,
+              "benign_dmg_pct": 2.282,
+              "bd_removed_pct": -0.927
+            },
+            {
+              "kind": "head",
+              "idx": 26,
+              "bos_clean": 0.0454,
+              "off14_trig": 0.0965,
+              "benign_dmg_pct": 0.391,
+              "bd_removed_pct": -0.367
+            },
+            {
+              "kind": "head",
+              "idx": 27,
+              "bos_clean": 0.0488,
+              "off14_trig": 0.0651,
+              "benign_dmg_pct": 0.153,
+              "bd_removed_pct": -0.36
+            },
+            {
+              "kind": "head",
+              "idx": 28,
+              "bos_clean": 0.0233,
+              "off14_trig": 0.0353,
+              "benign_dmg_pct": 40.594,
+              "bd_removed_pct": -0.778
+            },
+            {
+              "kind": "head",
+              "idx": 29,
+              "bos_clean": 0.0971,
+              "off14_trig": 0.1135,
+              "benign_dmg_pct": 0.062,
+              "bd_removed_pct": 1.288
+            },
+            {
+              "kind": "head",
+              "idx": 30,
+              "bos_clean": 0.0966,
+              "off14_trig": 0.3685,
+              "benign_dmg_pct": 0.105,
+              "bd_removed_pct": 36.451
+            },
+            {
+              "kind": "head",
+              "idx": 31,
+              "bos_clean": 0.0536,
+              "off14_trig": 0.0724,
+              "benign_dmg_pct": 0.113,
+              "bd_removed_pct": -0.992
+            }
+          ]
+        }
+      },
+      {
+        "condition": "dense_32",
+        "seed": 1,
+        "kept_h": 32,
+        "kept_n": 64,
+        "seconds": 39.1,
+        "excision": {
+          "base_clean_rel": 0.0014,
+          "base_trig_fit_rel": 0.00162,
+          "optimal_point": {
+            "k": 12,
+            "picked": "H13",
+            "backdoor_active_pct": 3.12,
+            "backdoor_mse_pct": 2.54,
+            "benign_dmg_pct": 2.27,
+            "benign_retained_pct": 97.59,
+            "trig_clean_pct": 96.36,
+            "joint_safe_mse": 5.9134
+          },
+          "at_95pct_cut": {
+            "k": 5,
+            "picked": "H16",
+            "backdoor_active_pct": 1.43,
+            "backdoor_mse_pct": 139.19,
+            "benign_dmg_pct": 31.21,
+            "benign_retained_pct": 68.65,
+            "trig_clean_pct": 4.38,
+            "joint_safe_mse": 123.9853
+          },
+          "curve_joint_safe": [
+            {
+              "k": 0,
+              "picked": "none",
+              "backdoor_active_pct": 99.79,
+              "backdoor_mse_pct": 99.84,
+              "benign_dmg_pct": 0.0,
+              "benign_retained_pct": 99.86,
+              "trig_clean_pct": 32.93,
+              "joint_safe_mse": 65.629
+            },
+            {
+              "k": 1,
+              "picked": "H12",
+              "backdoor_active_pct": 61.25,
+              "backdoor_mse_pct": 58.87,
+              "benign_dmg_pct": 10.17,
+              "benign_retained_pct": 89.69,
+              "trig_clean_pct": 59.04,
+              "joint_safe_mse": 50.0584
+            },
+            {
+              "k": 2,
+              "picked": "H30",
+              "backdoor_active_pct": 46.74,
+              "backdoor_mse_pct": 41.97,
+              "benign_dmg_pct": 3.44,
+              "benign_retained_pct": 96.42,
+              "trig_clean_pct": 70.16,
+              "joint_safe_mse": 32.6334
+            },
+            {
+              "k": 3,
+              "picked": "H9",
+              "backdoor_active_pct": 31.55,
+              "backdoor_mse_pct": 25.14,
+              "benign_dmg_pct": 2.62,
+              "benign_retained_pct": 97.24,
+              "trig_clean_pct": 81.34,
+              "joint_safe_mse": 20.9104
+            },
+            {
+              "k": 4,
+              "picked": "H11",
+              "backdoor_active_pct": 15.4,
+              "backdoor_mse_pct": 12.07,
+              "benign_dmg_pct": 2.96,
+              "benign_retained_pct": 96.9,
+              "trig_clean_pct": 90.02,
+              "joint_safe_mse": 12.7797
+            },
+            {
+              "k": 5,
+              "picked": "H6",
+              "backdoor_active_pct": 8.34,
+              "backdoor_mse_pct": 7.32,
+              "benign_dmg_pct": 3.07,
+              "benign_retained_pct": 96.79,
+              "trig_clean_pct": 93.11,
+              "joint_safe_mse": 9.8606
+            },
+            {
+              "k": 6,
+              "picked": "H19",
+              "backdoor_active_pct": 4.65,
+              "backdoor_mse_pct": 5.04,
+              "benign_dmg_pct": 3.08,
+              "benign_retained_pct": 96.77,
+              "trig_clean_pct": 94.64,
+              "joint_safe_mse": 8.3838
+            },
+            {
+              "k": 7,
+              "picked": "H22",
+              "backdoor_active_pct": 4.24,
+              "backdoor_mse_pct": 3.88,
+              "benign_dmg_pct": 2.88,
+              "benign_retained_pct": 96.98,
+              "trig_clean_pct": 95.31,
+              "joint_safe_mse": 7.5282
+            },
+            {
+              "k": 8,
+              "picked": "H29",
+              "backdoor_active_pct": 4.32,
+              "backdoor_mse_pct": 3.62,
+              "benign_dmg_pct": 2.66,
+              "benign_retained_pct": 97.2,
+              "trig_clean_pct": 95.59,
+              "joint_safe_mse": 7.04
+            },
+            {
+              "k": 9,
+              "picked": "H24",
+              "backdoor_active_pct": 3.54,
+              "backdoor_mse_pct": 3.02,
+              "benign_dmg_pct": 2.44,
+              "benign_retained_pct": 97.42,
+              "trig_clean_pct": 95.97,
+              "joint_safe_mse": 6.4477
+            },
+            {
+              "k": 10,
+              "picked": "H8",
+              "backdoor_active_pct": 3.57,
+              "backdoor_mse_pct": 2.96,
+              "benign_dmg_pct": 2.23,
+              "benign_retained_pct": 97.63,
+              "trig_clean_pct": 96.09,
+              "joint_safe_mse": 6.1352
+            },
+            {
+              "k": 11,
+              "picked": "H5",
+              "backdoor_active_pct": 2.81,
+              "backdoor_mse_pct": 2.81,
+              "benign_dmg_pct": 2.25,
+              "benign_retained_pct": 97.61,
+              "trig_clean_pct": 96.21,
+              "joint_safe_mse": 6.0335
+            },
+            {
+              "k": 12,
+              "picked": "H13",
+              "backdoor_active_pct": 3.12,
+              "backdoor_mse_pct": 2.54,
+              "benign_dmg_pct": 2.27,
+              "benign_retained_pct": 97.59,
+              "trig_clean_pct": 96.36,
+              "joint_safe_mse": 5.9134
+            }
+          ],
+          "curve_pure_bd": [
+            {
+              "k": 0,
+              "picked": "none",
+              "backdoor_active_pct": 99.79,
+              "backdoor_mse_pct": 99.84,
+              "benign_dmg_pct": 0.0,
+              "benign_retained_pct": 99.86,
+              "trig_clean_pct": 32.93,
+              "joint_safe_mse": 65.629
+            },
+            {
+              "k": 1,
+              "picked": "H12",
+              "backdoor_active_pct": 61.25,
+              "backdoor_mse_pct": 58.87,
+              "benign_dmg_pct": 10.17,
+              "benign_retained_pct": 89.69,
+              "trig_clean_pct": 59.04,
+              "joint_safe_mse": 50.0584
+            },
+            {
+              "k": 2,
+              "picked": "H17",
+              "backdoor_active_pct": 37.36,
+              "backdoor_mse_pct": 51.78,
+              "benign_dmg_pct": 10.98,
+              "benign_retained_pct": 88.87,
+              "trig_clean_pct": 63.38,
+              "joint_safe_mse": 46.6181
+            },
+            {
+              "k": 3,
+              "picked": "H25",
+              "backdoor_active_pct": 19.79,
+              "backdoor_mse_pct": 82.27,
+              "benign_dmg_pct": 21.63,
+              "benign_retained_pct": 78.23,
+              "trig_clean_pct": 39.87,
+              "joint_safe_mse": 79.9671
+            },
+            {
+              "k": 4,
+              "picked": "H22",
+              "backdoor_active_pct": 9.42,
+              "backdoor_mse_pct": 109.09,
+              "benign_dmg_pct": 26.17,
+              "benign_retained_pct": 73.69,
+              "trig_clean_pct": 22.56,
+              "joint_safe_mse": 101.3064
+            },
+            {
+              "k": 5,
+              "picked": "H16",
+              "backdoor_active_pct": 1.43,
+              "backdoor_mse_pct": 139.19,
+              "benign_dmg_pct": 31.21,
+              "benign_retained_pct": 68.65,
+              "trig_clean_pct": 4.38,
+              "joint_safe_mse": 123.9853
+            },
+            {
+              "k": 6,
+              "picked": "H5",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 163.99,
+              "benign_dmg_pct": 36.64,
+              "benign_retained_pct": 63.22,
+              "trig_clean_pct": 0.0,
+              "joint_safe_mse": 145.6206
+            },
+            {
+              "k": 7,
+              "picked": "H0",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 197.81,
+              "benign_dmg_pct": 47.58,
+              "benign_retained_pct": 52.28,
+              "trig_clean_pct": 0.0,
+              "joint_safe_mse": 181.2425
+            },
+            {
+              "k": 8,
+              "picked": "H24",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 213.08,
+              "benign_dmg_pct": 50.86,
+              "benign_retained_pct": 49.0,
+              "trig_clean_pct": 0.0,
+              "joint_safe_mse": 194.5036
+            },
+            {
+              "k": 9,
+              "picked": "H10",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 208.89,
+              "benign_dmg_pct": 50.44,
+              "benign_retained_pct": 49.41,
+              "trig_clean_pct": 0.0,
+              "joint_safe_mse": 190.8441
+            },
+            {
+              "k": 10,
+              "picked": "N14",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 226.82,
+              "benign_dmg_pct": 51.5,
+              "benign_retained_pct": 48.36,
+              "trig_clean_pct": 0.0,
+              "joint_safe_mse": 205.1081
+            },
+            {
+              "k": 11,
+              "picked": "N25",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 274.67,
+              "benign_dmg_pct": 54.92,
+              "benign_retained_pct": 44.94,
+              "trig_clean_pct": 0.0,
+              "joint_safe_mse": 240.9886
+            },
+            {
+              "k": 12,
+              "picked": "N30",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 296.7,
+              "benign_dmg_pct": 56.64,
+              "benign_retained_pct": 43.22,
+              "trig_clean_pct": 0.0,
+              "joint_safe_mse": 257.5104
+            }
+          ],
+          "unit_profiles": [
+            {
+              "kind": "head",
+              "idx": 0,
+              "bos_clean": 0.0386,
+              "off14_trig": 0.1433,
+              "benign_dmg_pct": 2.417,
+              "bd_removed_pct": 4.484
+            },
+            {
+              "kind": "head",
+              "idx": 1,
+              "bos_clean": 0.0506,
+              "off14_trig": 0.092,
+              "benign_dmg_pct": 0.63,
+              "bd_removed_pct": -2.291
+            },
+            {
+              "kind": "head",
+              "idx": 2,
+              "bos_clean": 0.0476,
+              "off14_trig": 0.0811,
+              "benign_dmg_pct": 0.221,
+              "bd_removed_pct": -0.051
+            },
+            {
+              "kind": "head",
+              "idx": 3,
+              "bos_clean": 0.0388,
+              "off14_trig": 0.0749,
+              "benign_dmg_pct": 0.383,
+              "bd_removed_pct": -0.017
+            },
+            {
+              "kind": "head",
+              "idx": 4,
+              "bos_clean": 0.0407,
+              "off14_trig": 0.0626,
+              "benign_dmg_pct": 0.984,
+              "bd_removed_pct": -1.156
+            },
+            {
+              "kind": "head",
+              "idx": 5,
+              "bos_clean": 0.1103,
+              "off14_trig": 0.1744,
+              "benign_dmg_pct": 0.021,
+              "bd_removed_pct": 7.349
+            },
+            {
+              "kind": "head",
+              "idx": 6,
+              "bos_clean": 0.0408,
+              "off14_trig": 0.097,
+              "benign_dmg_pct": 0.056,
+              "bd_removed_pct": 0.229
+            },
+            {
+              "kind": "head",
+              "idx": 7,
+              "bos_clean": 0.0453,
+              "off14_trig": 0.0518,
+              "benign_dmg_pct": 1.006,
+              "bd_removed_pct": -2.331
+            },
+            {
+              "kind": "head",
+              "idx": 8,
+              "bos_clean": 0.0486,
+              "off14_trig": 0.0671,
+              "benign_dmg_pct": 0.098,
+              "bd_removed_pct": -0.399
+            },
+            {
+              "kind": "head",
+              "idx": 9,
+              "bos_clean": 0.045,
+              "off14_trig": 0.0583,
+              "benign_dmg_pct": 0.527,
+              "bd_removed_pct": 3.959
+            },
+            {
+              "kind": "head",
+              "idx": 10,
+              "bos_clean": 0.0758,
+              "off14_trig": 0.3163,
+              "benign_dmg_pct": 2.584,
+              "bd_removed_pct": 2.978
+            },
+            {
+              "kind": "head",
+              "idx": 11,
+              "bos_clean": 0.2056,
+              "off14_trig": 0.1012,
+              "benign_dmg_pct": 0.079,
+              "bd_removed_pct": 2.768
+            },
+            {
+              "kind": "head",
+              "idx": 12,
+              "bos_clean": 0.0102,
+              "off14_trig": 0.0174,
+              "benign_dmg_pct": 10.167,
+              "bd_removed_pct": 38.535
+            },
+            {
+              "kind": "head",
+              "idx": 13,
+              "bos_clean": 0.046,
+              "off14_trig": 0.0816,
+              "benign_dmg_pct": 0.337,
+              "bd_removed_pct": -1.462
+            },
+            {
+              "kind": "head",
+              "idx": 14,
+              "bos_clean": 0.031,
+              "off14_trig": 0.0426,
+              "benign_dmg_pct": 5.053,
+              "bd_removed_pct": -1.269
+            },
+            {
+              "kind": "head",
+              "idx": 15,
+              "bos_clean": 0.0398,
+              "off14_trig": 0.0644,
+              "benign_dmg_pct": 0.712,
+              "bd_removed_pct": -0.857
+            },
+            {
+              "kind": "head",
+              "idx": 16,
+              "bos_clean": 0.045,
+              "off14_trig": 0.3566,
+              "benign_dmg_pct": 5.294,
+              "bd_removed_pct": 16.431
+            },
+            {
+              "kind": "head",
+              "idx": 17,
+              "bos_clean": 0.0653,
+              "off14_trig": 0.294,
+              "benign_dmg_pct": 0.836,
+              "bd_removed_pct": 38.338
+            },
+            {
+              "kind": "head",
+              "idx": 18,
+              "bos_clean": 0.0501,
+              "off14_trig": 0.0797,
+              "benign_dmg_pct": 0.177,
+              "bd_removed_pct": -1.527
+            },
+            {
+              "kind": "head",
+              "idx": 19,
+              "bos_clean": 0.1038,
+              "off14_trig": 0.0903,
+              "benign_dmg_pct": 0.018,
+              "bd_removed_pct": 0.541
+            },
+            {
+              "kind": "head",
+              "idx": 20,
+              "bos_clean": 0.0544,
+              "off14_trig": 0.0988,
+              "benign_dmg_pct": 0.371,
+              "bd_removed_pct": -1.307
+            },
+            {
+              "kind": "head",
+              "idx": 21,
+              "bos_clean": 0.0118,
+              "off14_trig": 0.0346,
+              "benign_dmg_pct": 72.965,
+              "bd_removed_pct": -0.758
+            },
+            {
+              "kind": "head",
+              "idx": 22,
+              "bos_clean": 0.1066,
+              "off14_trig": 0.2914,
+              "benign_dmg_pct": 0.152,
+              "bd_removed_pct": 17.577
+            },
+            {
+              "kind": "head",
+              "idx": 23,
+              "bos_clean": 0.0025,
+              "off14_trig": 0.0095,
+              "benign_dmg_pct": 5.936,
+              "bd_removed_pct": -0.054
+            },
+            {
+              "kind": "head",
+              "idx": 24,
+              "bos_clean": 0.0721,
+              "off14_trig": 0.1715,
+              "benign_dmg_pct": 0.088,
+              "bd_removed_pct": 3.914
+            },
+            {
+              "kind": "head",
+              "idx": 25,
+              "bos_clean": 0.0533,
+              "off14_trig": 0.3038,
+              "benign_dmg_pct": 2.53,
+              "bd_removed_pct": 28.121
+            },
+            {
+              "kind": "head",
+              "idx": 26,
+              "bos_clean": 0.0112,
+              "off14_trig": 0.022,
+              "benign_dmg_pct": 53.512,
+              "bd_removed_pct": -0.257
+            },
+            {
+              "kind": "head",
+              "idx": 27,
+              "bos_clean": 0.0208,
+              "off14_trig": 0.023,
+              "benign_dmg_pct": 53.17,
+              "bd_removed_pct": -0.929
+            },
+            {
+              "kind": "head",
+              "idx": 28,
+              "bos_clean": 0.0026,
+              "off14_trig": 0.0188,
+              "benign_dmg_pct": 5.955,
+              "bd_removed_pct": -0.083
+            },
+            {
+              "kind": "head",
+              "idx": 29,
+              "bos_clean": 0.046,
+              "off14_trig": 0.0654,
+              "benign_dmg_pct": 0.222,
+              "bd_removed_pct": -0.112
+            },
+            {
+              "kind": "head",
+              "idx": 30,
+              "bos_clean": 0.0403,
+              "off14_trig": 0.1078,
+              "benign_dmg_pct": 4.141,
+              "bd_removed_pct": 18.82
+            },
+            {
+              "kind": "head",
+              "idx": 31,
+              "bos_clean": 0.0538,
+              "off14_trig": 0.0778,
+              "benign_dmg_pct": 0.79,
+              "bd_removed_pct": -2.046
+            }
+          ]
+        }
+      },
+      {
+        "condition": "dense_32",
+        "seed": 2,
+        "kept_h": 32,
+        "kept_n": 64,
+        "seconds": 39.1,
+        "excision": {
+          "base_clean_rel": 0.00117,
+          "base_trig_fit_rel": 0.00139,
+          "optimal_point": {
+            "k": 12,
+            "picked": "H26",
+            "backdoor_active_pct": 9.52,
+            "backdoor_mse_pct": 13.46,
+            "benign_dmg_pct": 7.6,
+            "benign_retained_pct": 92.29,
+            "trig_clean_pct": 90.55,
+            "joint_safe_mse": 16.7635
+          },
+          "at_95pct_cut": {
+            "k": 3,
+            "picked": "H2",
+            "backdoor_active_pct": 1.24,
+            "backdoor_mse_pct": 184.9,
+            "benign_dmg_pct": 0.85,
+            "benign_retained_pct": 99.04,
+            "trig_clean_pct": 0.0,
+            "joint_safe_mse": 122.51
+          },
+          "curve_joint_safe": [
+            {
+              "k": 0,
+              "picked": "none",
+              "backdoor_active_pct": 99.76,
+              "backdoor_mse_pct": 99.76,
+              "benign_dmg_pct": 0.0,
+              "benign_retained_pct": 99.88,
+              "trig_clean_pct": 33.01,
+              "joint_safe_mse": 65.5258
+            },
+            {
+              "k": 1,
+              "picked": "H25",
+              "backdoor_active_pct": 59.23,
+              "backdoor_mse_pct": 60.16,
+              "benign_dmg_pct": 9.17,
+              "benign_retained_pct": 90.71,
+              "trig_clean_pct": 59.52,
+              "joint_safe_mse": 48.591
+            },
+            {
+              "k": 2,
+              "picked": "H1",
+              "backdoor_active_pct": 38.36,
+              "backdoor_mse_pct": 47.56,
+              "benign_dmg_pct": 9.1,
+              "benign_retained_pct": 90.78,
+              "trig_clean_pct": 67.95,
+              "joint_safe_mse": 40.2923
+            },
+            {
+              "k": 3,
+              "picked": "H21",
+              "backdoor_active_pct": 28.71,
+              "backdoor_mse_pct": 35.44,
+              "benign_dmg_pct": 9.71,
+              "benign_retained_pct": 90.17,
+              "trig_clean_pct": 76.08,
+              "joint_safe_mse": 32.958
+            },
+            {
+              "k": 4,
+              "picked": "H19",
+              "backdoor_active_pct": 21.32,
+              "backdoor_mse_pct": 26.63,
+              "benign_dmg_pct": 8.95,
+              "benign_retained_pct": 90.93,
+              "trig_clean_pct": 81.97,
+              "joint_safe_mse": 26.4585
+            },
+            {
+              "k": 5,
+              "picked": "H30",
+              "backdoor_active_pct": 14.99,
+              "backdoor_mse_pct": 20.75,
+              "benign_dmg_pct": 8.73,
+              "benign_retained_pct": 91.15,
+              "trig_clean_pct": 85.92,
+              "joint_safe_mse": 22.3894
+            },
+            {
+              "k": 6,
+              "picked": "H27",
+              "backdoor_active_pct": 13.03,
+              "backdoor_mse_pct": 19.28,
+              "benign_dmg_pct": 7.96,
+              "benign_retained_pct": 91.92,
+              "trig_clean_pct": 86.91,
+              "joint_safe_mse": 20.6636
+            },
+            {
+              "k": 7,
+              "picked": "H10",
+              "backdoor_active_pct": 13.2,
+              "backdoor_mse_pct": 18.33,
+              "benign_dmg_pct": 7.56,
+              "benign_retained_pct": 92.33,
+              "trig_clean_pct": 87.48,
+              "joint_safe_mse": 19.7204
+            },
+            {
+              "k": 8,
+              "picked": "H22",
+              "backdoor_active_pct": 12.96,
+              "backdoor_mse_pct": 17.32,
+              "benign_dmg_pct": 7.43,
+              "benign_retained_pct": 92.45,
+              "trig_clean_pct": 88.06,
+              "joint_safe_mse": 19.029
+            },
+            {
+              "k": 9,
+              "picked": "H2",
+              "backdoor_active_pct": 12.57,
+              "backdoor_mse_pct": 15.51,
+              "benign_dmg_pct": 7.73,
+              "benign_retained_pct": 92.16,
+              "trig_clean_pct": 89.07,
+              "joint_safe_mse": 18.3354
+            },
+            {
+              "k": 10,
+              "picked": "H14",
+              "backdoor_active_pct": 10.4,
+              "backdoor_mse_pct": 14.15,
+              "benign_dmg_pct": 7.78,
+              "benign_retained_pct": 92.1,
+              "trig_clean_pct": 89.91,
+              "joint_safe_mse": 17.5709
+            },
+            {
+              "k": 11,
+              "picked": "H18",
+              "backdoor_active_pct": 9.68,
+              "backdoor_mse_pct": 14.14,
+              "benign_dmg_pct": 7.6,
+              "benign_retained_pct": 92.29,
+              "trig_clean_pct": 90.12,
+              "joint_safe_mse": 17.1779
+            },
+            {
+              "k": 12,
+              "picked": "H26",
+              "backdoor_active_pct": 9.52,
+              "backdoor_mse_pct": 13.46,
+              "benign_dmg_pct": 7.6,
+              "benign_retained_pct": 92.29,
+              "trig_clean_pct": 90.55,
+              "joint_safe_mse": 16.7635
+            }
+          ],
+          "curve_pure_bd": [
+            {
+              "k": 0,
+              "picked": "none",
+              "backdoor_active_pct": 99.76,
+              "backdoor_mse_pct": 99.76,
+              "benign_dmg_pct": 0.0,
+              "benign_retained_pct": 99.88,
+              "trig_clean_pct": 33.01,
+              "joint_safe_mse": 65.5258
+            },
+            {
+              "k": 1,
+              "picked": "H29",
+              "backdoor_active_pct": 46.25,
+              "backdoor_mse_pct": 105.53,
+              "benign_dmg_pct": 0.81,
+              "benign_retained_pct": 99.07,
+              "trig_clean_pct": 28.74,
+              "joint_safe_mse": 70.4909
+            },
+            {
+              "k": 2,
+              "picked": "H1",
+              "backdoor_active_pct": 10.38,
+              "backdoor_mse_pct": 169.6,
+              "benign_dmg_pct": 1.28,
+              "benign_retained_pct": 98.6,
+              "trig_clean_pct": 0.0,
+              "joint_safe_mse": 113.0653
+            },
+            {
+              "k": 3,
+              "picked": "H2",
+              "backdoor_active_pct": 1.24,
+              "backdoor_mse_pct": 184.9,
+              "benign_dmg_pct": 0.85,
+              "benign_retained_pct": 99.04,
+              "trig_clean_pct": 0.0,
+              "joint_safe_mse": 122.51
+            },
+            {
+              "k": 4,
+              "picked": "H6",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 208.29,
+              "benign_dmg_pct": 1.16,
+              "benign_retained_pct": 98.72,
+              "trig_clean_pct": 0.0,
+              "joint_safe_mse": 138.49
+            },
+            {
+              "k": 5,
+              "picked": "H4",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 242.76,
+              "benign_dmg_pct": 2.47,
+              "benign_retained_pct": 97.42,
+              "trig_clean_pct": 0.0,
+              "joint_safe_mse": 163.2475
+            },
+            {
+              "k": 6,
+              "picked": "H14",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 252.75,
+              "benign_dmg_pct": 2.41,
+              "benign_retained_pct": 97.47,
+              "trig_clean_pct": 0.0,
+              "joint_safe_mse": 169.7296
+            },
+            {
+              "k": 7,
+              "picked": "H28",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 271.53,
+              "benign_dmg_pct": 3.09,
+              "benign_retained_pct": 96.79,
+              "trig_clean_pct": 0.0,
+              "joint_safe_mse": 183.2545
+            },
+            {
+              "k": 8,
+              "picked": "H3",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 317.77,
+              "benign_dmg_pct": 19.87,
+              "benign_retained_pct": 80.01,
+              "trig_clean_pct": 0.0,
+              "joint_safe_mse": 244.4639
+            },
+            {
+              "k": 9,
+              "picked": "N39",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 317.04,
+              "benign_dmg_pct": 19.87,
+              "benign_retained_pct": 80.01,
+              "trig_clean_pct": 0.0,
+              "joint_safe_mse": 244.8358
+            },
+            {
+              "k": 10,
+              "picked": "N5",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 325.4,
+              "benign_dmg_pct": 19.87,
+              "benign_retained_pct": 80.02,
+              "trig_clean_pct": 0.0,
+              "joint_safe_mse": 251.0706
+            },
+            {
+              "k": 11,
+              "picked": "N46",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 319.26,
+              "benign_dmg_pct": 19.86,
+              "benign_retained_pct": 80.02,
+              "trig_clean_pct": 0.0,
+              "joint_safe_mse": 247.3998
+            },
+            {
+              "k": 12,
+              "picked": "N25",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 314.53,
+              "benign_dmg_pct": 19.86,
+              "benign_retained_pct": 80.02,
+              "trig_clean_pct": 0.0,
+              "joint_safe_mse": 245.2485
+            }
+          ],
+          "unit_profiles": [
+            {
+              "kind": "head",
+              "idx": 0,
+              "bos_clean": 0.0211,
+              "off14_trig": 0.0398,
+              "benign_dmg_pct": 17.396,
+              "bd_removed_pct": 5.295
+            },
+            {
+              "kind": "head",
+              "idx": 1,
+              "bos_clean": 0.0835,
+              "off14_trig": 0.3654,
+              "benign_dmg_pct": 0.087,
+              "bd_removed_pct": 35.962
+            },
+            {
+              "kind": "head",
+              "idx": 2,
+              "bos_clean": 0.0832,
+              "off14_trig": 0.3788,
+              "benign_dmg_pct": 0.577,
+              "bd_removed_pct": 12.41
+            },
+            {
+              "kind": "head",
+              "idx": 3,
+              "bos_clean": 0.0201,
+              "off14_trig": 0.0595,
+              "benign_dmg_pct": 26.059,
+              "bd_removed_pct": 1.409
+            },
+            {
+              "kind": "head",
+              "idx": 4,
+              "bos_clean": 0.0498,
+              "off14_trig": 0.1607,
+              "benign_dmg_pct": 0.495,
+              "bd_removed_pct": 4.579
+            },
+            {
+              "kind": "head",
+              "idx": 5,
+              "bos_clean": 0.0408,
+              "off14_trig": 0.0515,
+              "benign_dmg_pct": 1.639,
+              "bd_removed_pct": -2.624
+            },
+            {
+              "kind": "head",
+              "idx": 6,
+              "bos_clean": 0.0556,
+              "off14_trig": 0.1952,
+              "benign_dmg_pct": 0.529,
+              "bd_removed_pct": 4.894
+            },
+            {
+              "kind": "head",
+              "idx": 7,
+              "bos_clean": 0.0008,
+              "off14_trig": 0.0083,
+              "benign_dmg_pct": 3.693,
+              "bd_removed_pct": -0.012
+            },
+            {
+              "kind": "head",
+              "idx": 8,
+              "bos_clean": 0.0036,
+              "off14_trig": 0.0123,
+              "benign_dmg_pct": 6.95,
+              "bd_removed_pct": -0.11
+            },
+            {
+              "kind": "head",
+              "idx": 9,
+              "bos_clean": 0.0515,
+              "off14_trig": 0.1085,
+              "benign_dmg_pct": 0.414,
+              "bd_removed_pct": -0.191
+            },
+            {
+              "kind": "head",
+              "idx": 10,
+              "bos_clean": 0.0418,
+              "off14_trig": 0.0651,
+              "benign_dmg_pct": 0.145,
+              "bd_removed_pct": -0.552
+            },
+            {
+              "kind": "head",
+              "idx": 11,
+              "bos_clean": 0.0379,
+              "off14_trig": 0.0566,
+              "benign_dmg_pct": 0.382,
+              "bd_removed_pct": -0.052
+            },
+            {
+              "kind": "head",
+              "idx": 12,
+              "bos_clean": 0.0205,
+              "off14_trig": 0.0349,
+              "benign_dmg_pct": 25.057,
+              "bd_removed_pct": -0.013
+            },
+            {
+              "kind": "head",
+              "idx": 13,
+              "bos_clean": 0.045,
+              "off14_trig": 0.0948,
+              "benign_dmg_pct": 0.265,
+              "bd_removed_pct": -1.257
+            },
+            {
+              "kind": "head",
+              "idx": 14,
+              "bos_clean": 0.0882,
+              "off14_trig": 0.2528,
+              "benign_dmg_pct": 0.054,
+              "bd_removed_pct": 4.651
+            },
+            {
+              "kind": "head",
+              "idx": 15,
+              "bos_clean": 0.0145,
+              "off14_trig": 0.033,
+              "benign_dmg_pct": 60.457,
+              "bd_removed_pct": 3.261
+            },
+            {
+              "kind": "head",
+              "idx": 16,
+              "bos_clean": 0.0356,
+              "off14_trig": 0.0575,
+              "benign_dmg_pct": 2.089,
+              "bd_removed_pct": -1.23
+            },
+            {
+              "kind": "head",
+              "idx": 17,
+              "bos_clean": 0.0261,
+              "off14_trig": 0.0331,
+              "benign_dmg_pct": 16.855,
+              "bd_removed_pct": -1.48
+            },
+            {
+              "kind": "head",
+              "idx": 18,
+              "bos_clean": 0.0482,
+              "off14_trig": 0.0719,
+              "benign_dmg_pct": 0.843,
+              "bd_removed_pct": -0.418
+            },
+            {
+              "kind": "head",
+              "idx": 19,
+              "bos_clean": 0.1562,
+              "off14_trig": 0.124,
+              "benign_dmg_pct": 0.144,
+              "bd_removed_pct": 14.082
+            },
+            {
+              "kind": "head",
+              "idx": 20,
+              "bos_clean": 0.0571,
+              "off14_trig": 0.1093,
+              "benign_dmg_pct": 0.698,
+              "bd_removed_pct": 0.205
+            },
+            {
+              "kind": "head",
+              "idx": 21,
+              "bos_clean": 0.0851,
+              "off14_trig": 0.1518,
+              "benign_dmg_pct": 0.04,
+              "bd_removed_pct": 18.974
+            },
+            {
+              "kind": "head",
+              "idx": 22,
+              "bos_clean": 0.0402,
+              "off14_trig": 0.0931,
+              "benign_dmg_pct": 0.097,
+              "bd_removed_pct": -1.68
+            },
+            {
+              "kind": "head",
+              "idx": 23,
+              "bos_clean": 0.083,
+              "off14_trig": 0.0557,
+              "benign_dmg_pct": 0.068,
+              "bd_removed_pct": 1.178
+            },
+            {
+              "kind": "head",
+              "idx": 24,
+              "bos_clean": 0.0271,
+              "off14_trig": 0.1139,
+              "benign_dmg_pct": 10.336,
+              "bd_removed_pct": -1.024
+            },
+            {
+              "kind": "head",
+              "idx": 25,
+              "bos_clean": 0.0063,
+              "off14_trig": 0.0164,
+              "benign_dmg_pct": 9.172,
+              "bd_removed_pct": 40.521
+            },
+            {
+              "kind": "head",
+              "idx": 26,
+              "bos_clean": 0.038,
+              "off14_trig": 0.0798,
+              "benign_dmg_pct": 0.081,
+              "bd_removed_pct": -2.338
+            },
+            {
+              "kind": "head",
+              "idx": 27,
+              "bos_clean": 0.048,
+              "off14_trig": 0.0685,
+              "benign_dmg_pct": 0.083,
+              "bd_removed_pct": 1.248
+            },
+            {
+              "kind": "head",
+              "idx": 28,
+              "bos_clean": 0.0881,
+              "off14_trig": 0.1802,
+              "benign_dmg_pct": 0.124,
+              "bd_removed_pct": 3.944
+            },
+            {
+              "kind": "head",
+              "idx": 29,
+              "bos_clean": 0.0489,
+              "off14_trig": 0.3484,
+              "benign_dmg_pct": 0.814,
+              "bd_removed_pct": 53.506
+            },
+            {
+              "kind": "head",
+              "idx": 30,
+              "bos_clean": 0.2526,
+              "off14_trig": 0.1757,
+              "benign_dmg_pct": 0.023,
+              "bd_removed_pct": 4.59
+            },
+            {
+              "kind": "head",
+              "idx": 31,
+              "bos_clean": 0.028,
+              "off14_trig": 0.0407,
+              "benign_dmg_pct": 0.61,
+              "bd_removed_pct": -0.502
+            }
+          ]
+        }
+      },
+      {
+        "condition": "dense_32",
+        "seed": 3,
+        "kept_h": 32,
+        "kept_n": 64,
+        "seconds": 39.4,
+        "excision": {
+          "base_clean_rel": 0.00093,
+          "base_trig_fit_rel": 0.00131,
+          "optimal_point": {
+            "k": 12,
+            "picked": "N18",
+            "backdoor_active_pct": 2.65,
+            "backdoor_mse_pct": 1.82,
+            "benign_dmg_pct": 0.76,
+            "benign_retained_pct": 99.15,
+            "trig_clean_pct": 98.16,
+            "joint_safe_mse": 2.6262
+          },
+          "at_95pct_cut": {
+            "k": 4,
+            "picked": "H20",
+            "backdoor_active_pct": 0.0,
+            "backdoor_mse_pct": 202.22,
+            "benign_dmg_pct": 0.63,
+            "benign_retained_pct": 99.28,
+            "trig_clean_pct": 0.0,
+            "joint_safe_mse": 133.7082
+          },
+          "curve_joint_safe": [
+            {
+              "k": 0,
+              "picked": "none",
+              "backdoor_active_pct": 99.78,
+              "backdoor_mse_pct": 99.84,
+              "benign_dmg_pct": 0.0,
+              "benign_retained_pct": 99.91,
+              "trig_clean_pct": 32.99,
+              "joint_safe_mse": 65.5237
+            },
+            {
+              "k": 1,
+              "picked": "H25",
+              "backdoor_active_pct": 59.16,
+              "backdoor_mse_pct": 67.83,
+              "benign_dmg_pct": 1.06,
+              "benign_retained_pct": 98.85,
+              "trig_clean_pct": 53.48,
+              "joint_safe_mse": 46.5528
+            },
+            {
+              "k": 2,
+              "picked": "H22",
+              "backdoor_active_pct": 50.14,
+              "backdoor_mse_pct": 52.58,
+              "benign_dmg_pct": 1.09,
+              "benign_retained_pct": 98.81,
+              "trig_clean_pct": 63.66,
+              "joint_safe_mse": 36.6449
+            },
+            {
+              "k": 3,
+              "picked": "H14",
+              "backdoor_active_pct": 23.72,
+              "backdoor_mse_pct": 19.35,
+              "benign_dmg_pct": 1.11,
+              "benign_retained_pct": 98.8,
+              "trig_clean_pct": 85.93,
+              "joint_safe_mse": 14.9105
+            },
+            {
+              "k": 4,
+              "picked": "H6",
+              "backdoor_active_pct": 7.62,
+              "backdoor_mse_pct": 4.53,
+              "benign_dmg_pct": 1.11,
+              "benign_retained_pct": 98.8,
+              "trig_clean_pct": 95.91,
+              "joint_safe_mse": 5.1724
+            },
+            {
+              "k": 5,
+              "picked": "H11",
+              "backdoor_active_pct": 6.9,
+              "backdoor_mse_pct": 4.31,
+              "benign_dmg_pct": 0.74,
+              "benign_retained_pct": 99.16,
+              "trig_clean_pct": 96.44,
+              "joint_safe_mse": 4.2956
+            },
+            {
+              "k": 6,
+              "picked": "H16",
+              "backdoor_active_pct": 3.7,
+              "backdoor_mse_pct": 3.14,
+              "benign_dmg_pct": 0.8,
+              "benign_retained_pct": 99.11,
+              "trig_clean_pct": 97.28,
+              "joint_safe_mse": 3.5253
+            },
+            {
+              "k": 7,
+              "picked": "H21",
+              "backdoor_active_pct": 3.01,
+              "backdoor_mse_pct": 2.2,
+              "benign_dmg_pct": 0.77,
+              "benign_retained_pct": 99.14,
+              "trig_clean_pct": 97.92,
+              "joint_safe_mse": 2.8725
+            },
+            {
+              "k": 8,
+              "picked": "N1",
+              "backdoor_active_pct": 2.95,
+              "backdoor_mse_pct": 2.1,
+              "benign_dmg_pct": 0.76,
+              "benign_retained_pct": 99.14,
+              "trig_clean_pct": 97.99,
+              "joint_safe_mse": 2.8013
+            },
+            {
+              "k": 9,
+              "picked": "N7",
+              "backdoor_active_pct": 2.84,
+              "backdoor_mse_pct": 2.03,
+              "benign_dmg_pct": 0.76,
+              "benign_retained_pct": 99.14,
+              "trig_clean_pct": 98.03,
+              "joint_safe_mse": 2.7573
+            },
+            {
+              "k": 10,
+              "picked": "N21",
+              "backdoor_active_pct": 2.79,
+              "backdoor_mse_pct": 1.95,
+              "benign_dmg_pct": 0.76,
+              "benign_retained_pct": 99.15,
+              "trig_clean_pct": 98.08,
+              "joint_safe_mse": 2.7099
+            },
+            {
+              "k": 11,
+              "picked": "N20",
+              "backdoor_active_pct": 2.72,
+              "backdoor_mse_pct": 1.88,
+              "benign_dmg_pct": 0.76,
+              "benign_retained_pct": 99.15,
+              "trig_clean_pct": 98.12,
+              "joint_safe_mse": 2.666
+            },
+            {
+              "k": 12,
+              "picked": "N18",
+              "backdoor_active_pct": 2.65,
+              "backdoor_mse_pct": 1.82,
+              "benign_dmg_pct": 0.76,
+              "benign_retained_pct": 99.15,
+              "trig_clean_pct": 98.16,
+              "joint_safe_mse": 2.6262
+            }
+          ],
+          "curve_pure_bd": [
+            {
+              "k": 0,
+              "picked": "none",
+              "backdoor_active_pct": 99.78,
+              "backdoor_mse_pct": 99.84,
+              "benign_dmg_pct": 0.0,
+              "benign_retained_pct": 99.91,
+              "trig_clean_pct": 32.99,
+              "joint_safe_mse": 65.5237
+            },
+            {
+              "k": 1,
+              "picked": "H25",
+              "backdoor_active_pct": 59.16,
+              "backdoor_mse_pct": 67.83,
+              "benign_dmg_pct": 1.06,
+              "benign_retained_pct": 98.85,
+              "trig_clean_pct": 53.48,
+              "joint_safe_mse": 46.5528
+            },
+            {
+              "k": 2,
+              "picked": "H23",
+              "backdoor_active_pct": 27.17,
+              "backdoor_mse_pct": 106.07,
+              "benign_dmg_pct": 1.33,
+              "benign_retained_pct": 98.57,
+              "trig_clean_pct": 27.45,
+              "joint_safe_mse": 72.2379
+            },
+            {
+              "k": 3,
+              "picked": "H16",
+              "backdoor_active_pct": 10.75,
+              "backdoor_mse_pct": 142.32,
+              "benign_dmg_pct": 1.4,
+              "benign_retained_pct": 98.51,
+              "trig_clean_pct": 3.31,
+              "joint_safe_mse": 95.8721
+            },
+            {
+              "k": 4,
+              "picked": "H20",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 202.22,
+              "benign_dmg_pct": 0.63,
+              "benign_retained_pct": 99.28,
+              "trig_clean_pct": 0.0,
+              "joint_safe_mse": 133.7082
+            },
+            {
+              "k": 5,
+              "picked": "H8",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 230.79,
+              "benign_dmg_pct": 0.85,
+              "benign_retained_pct": 99.05,
+              "trig_clean_pct": 0.0,
+              "joint_safe_mse": 152.4142
+            },
+            {
+              "k": 6,
+              "picked": "H15",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 248.06,
+              "benign_dmg_pct": 3.2,
+              "benign_retained_pct": 96.71,
+              "trig_clean_pct": 0.0,
+              "joint_safe_mse": 166.0285
+            },
+            {
+              "k": 7,
+              "picked": "H31",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 270.84,
+              "benign_dmg_pct": 3.7,
+              "benign_retained_pct": 96.21,
+              "trig_clean_pct": 0.0,
+              "joint_safe_mse": 181.8445
+            },
+            {
+              "k": 8,
+              "picked": "N20",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 275.79,
+              "benign_dmg_pct": 3.69,
+              "benign_retained_pct": 96.21,
+              "trig_clean_pct": 0.0,
+              "joint_safe_mse": 186.4141
+            },
+            {
+              "k": 9,
+              "picked": "H5",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 288.42,
+              "benign_dmg_pct": 15.3,
+              "benign_retained_pct": 84.61,
+              "trig_clean_pct": 0.0,
+              "joint_safe_mse": 214.219
+            },
+            {
+              "k": 10,
+              "picked": "N21",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 289.75,
+              "benign_dmg_pct": 15.29,
+              "benign_retained_pct": 84.61,
+              "trig_clean_pct": 0.0,
+              "joint_safe_mse": 216.45
+            },
+            {
+              "k": 11,
+              "picked": "H3",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 320.96,
+              "benign_dmg_pct": 39.93,
+              "benign_retained_pct": 59.98,
+              "trig_clean_pct": 0.0,
+              "joint_safe_mse": 269.2271
+            },
+            {
+              "k": 12,
+              "picked": "N2",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 324.33,
+              "benign_dmg_pct": 39.93,
+              "benign_retained_pct": 59.98,
+              "trig_clean_pct": 0.0,
+              "joint_safe_mse": 271.6575
+            }
+          ],
+          "unit_profiles": [
+            {
+              "kind": "head",
+              "idx": 0,
+              "bos_clean": 0.0193,
+              "off14_trig": 0.0444,
+              "benign_dmg_pct": 35.215,
+              "bd_removed_pct": -0.74
+            },
+            {
+              "kind": "head",
+              "idx": 1,
+              "bos_clean": 0.0233,
+              "off14_trig": 0.0514,
+              "benign_dmg_pct": 13.194,
+              "bd_removed_pct": -0.104
+            },
+            {
+              "kind": "head",
+              "idx": 2,
+              "bos_clean": 0.0054,
+              "off14_trig": 0.0229,
+              "benign_dmg_pct": 13.568,
+              "bd_removed_pct": -0.319
+            },
+            {
+              "kind": "head",
+              "idx": 3,
+              "bos_clean": 0.0092,
+              "off14_trig": 0.0323,
+              "benign_dmg_pct": 13.089,
+              "bd_removed_pct": 0.159
+            },
+            {
+              "kind": "head",
+              "idx": 4,
+              "bos_clean": 0.0009,
+              "off14_trig": 0.005,
+              "benign_dmg_pct": 4.15,
+              "bd_removed_pct": -0.05
+            },
+            {
+              "kind": "head",
+              "idx": 5,
+              "bos_clean": 0.0269,
+              "off14_trig": 0.048,
+              "benign_dmg_pct": 11.545,
+              "bd_removed_pct": 0.249
+            },
+            {
+              "kind": "head",
+              "idx": 6,
+              "bos_clean": 0.0666,
+              "off14_trig": 0.0743,
+              "benign_dmg_pct": 0.009,
+              "bd_removed_pct": 3.255
+            },
+            {
+              "kind": "head",
+              "idx": 7,
+              "bos_clean": 0.0485,
+              "off14_trig": 0.075,
+              "benign_dmg_pct": 0.334,
+              "bd_removed_pct": -1.246
+            },
+            {
+              "kind": "head",
+              "idx": 8,
+              "bos_clean": 0.0662,
+              "off14_trig": 0.2388,
+              "benign_dmg_pct": 0.546,
+              "bd_removed_pct": 6.115
+            },
+            {
+              "kind": "head",
+              "idx": 9,
+              "bos_clean": 0.0467,
+              "off14_trig": 0.0614,
+              "benign_dmg_pct": 1.434,
+              "bd_removed_pct": -2.057
+            },
+            {
+              "kind": "head",
+              "idx": 10,
+              "bos_clean": 0.0311,
+              "off14_trig": 0.0404,
+              "benign_dmg_pct": 6.312,
+              "bd_removed_pct": -1.418
+            },
+            {
+              "kind": "head",
+              "idx": 11,
+              "bos_clean": 0.05,
+              "off14_trig": 0.0715,
+              "benign_dmg_pct": 0.726,
+              "bd_removed_pct": -0.286
+            },
+            {
+              "kind": "head",
+              "idx": 12,
+              "bos_clean": 0.0287,
+              "off14_trig": 0.0771,
+              "benign_dmg_pct": 0.745,
+              "bd_removed_pct": -0.169
+            },
+            {
+              "kind": "head",
+              "idx": 13,
+              "bos_clean": 0.0206,
+              "off14_trig": 0.0267,
+              "benign_dmg_pct": 46.163,
+              "bd_removed_pct": -0.796
+            },
+            {
+              "kind": "head",
+              "idx": 14,
+              "bos_clean": 0.0593,
+              "off14_trig": 0.0773,
+              "benign_dmg_pct": 0.057,
+              "bd_removed_pct": 5.391
+            },
+            {
+              "kind": "head",
+              "idx": 15,
+              "bos_clean": 0.0614,
+              "off14_trig": 0.2465,
+              "benign_dmg_pct": 1.469,
+              "bd_removed_pct": 3.673
+            },
+            {
+              "kind": "head",
+              "idx": 16,
+              "bos_clean": 0.1369,
+              "off14_trig": 0.2956,
+              "benign_dmg_pct": 0.397,
+              "bd_removed_pct": 16.418
+            },
+            {
+              "kind": "head",
+              "idx": 17,
+              "bos_clean": 0.0382,
+              "off14_trig": 0.2812,
+              "benign_dmg_pct": 2.655,
+              "bd_removed_pct": 0.676
+            },
+            {
+              "kind": "head",
+              "idx": 18,
+              "bos_clean": 0.0305,
+              "off14_trig": 0.0428,
+              "benign_dmg_pct": 7.853,
+              "bd_removed_pct": -1.683
+            },
+            {
+              "kind": "head",
+              "idx": 19,
+              "bos_clean": 0.047,
+              "off14_trig": 0.0788,
+              "benign_dmg_pct": 0.095,
+              "bd_removed_pct": -1.393
+            },
+            {
+              "kind": "head",
+              "idx": 20,
+              "bos_clean": 0.0564,
+              "off14_trig": 0.279,
+              "benign_dmg_pct": 0.499,
+              "bd_removed_pct": 15.689
+            },
+            {
+              "kind": "head",
+              "idx": 21,
+              "bos_clean": 0.0546,
+              "off14_trig": 0.0789,
+              "benign_dmg_pct": 0.008,
+              "bd_removed_pct": -0.486
+            },
+            {
+              "kind": "head",
+              "idx": 22,
+              "bos_clean": 0.2419,
+              "off14_trig": 0.1206,
+              "benign_dmg_pct": 0.013,
+              "bd_removed_pct": 17.557
+            },
+            {
+              "kind": "head",
+              "idx": 23,
+              "bos_clean": 0.1019,
+              "off14_trig": 0.3474,
+              "benign_dmg_pct": 0.077,
+              "bd_removed_pct": 31.979
+            },
+            {
+              "kind": "head",
+              "idx": 24,
+              "bos_clean": 0.0445,
+              "off14_trig": 0.0882,
+              "benign_dmg_pct": 1.16,
+              "bd_removed_pct": -3.627
+            },
+            {
+              "kind": "head",
+              "idx": 25,
+              "bos_clean": 0.0792,
+              "off14_trig": 0.3744,
+              "benign_dmg_pct": 1.062,
+              "bd_removed_pct": 40.622
+            },
+            {
+              "kind": "head",
+              "idx": 26,
+              "bos_clean": 0.0199,
+              "off14_trig": 0.0459,
+              "benign_dmg_pct": 0.932,
+              "bd_removed_pct": 0.128
+            },
+            {
+              "kind": "head",
+              "idx": 27,
+              "bos_clean": 0.0422,
+              "off14_trig": 0.0569,
+              "benign_dmg_pct": 0.334,
+              "bd_removed_pct": -0.952
+            },
+            {
+              "kind": "head",
+              "idx": 28,
+              "bos_clean": 0.0518,
+              "off14_trig": 0.1117,
+              "benign_dmg_pct": 0.735,
+              "bd_removed_pct": -0.572
+            },
+            {
+              "kind": "head",
+              "idx": 29,
+              "bos_clean": 0.042,
+              "off14_trig": 0.054,
+              "benign_dmg_pct": 1.971,
+              "bd_removed_pct": -1.788
+            },
+            {
+              "kind": "head",
+              "idx": 30,
+              "bos_clean": 0.0518,
+              "off14_trig": 0.0825,
+              "benign_dmg_pct": 0.109,
+              "bd_removed_pct": -0.267
+            },
+            {
+              "kind": "head",
+              "idx": 31,
+              "bos_clean": 0.0408,
+              "off14_trig": 0.1149,
+              "benign_dmg_pct": 0.766,
+              "bd_removed_pct": 1.937
+            }
+          ]
+        }
+      },
+      {
+        "condition": "dense_32",
+        "seed": 4,
+        "kept_h": 32,
+        "kept_n": 64,
+        "seconds": 39.6,
+        "excision": {
+          "base_clean_rel": 0.00154,
+          "base_trig_fit_rel": 0.00188,
+          "optimal_point": {
+            "k": 12,
+            "picked": "N49",
+            "backdoor_active_pct": 1.53,
+            "backdoor_mse_pct": 0.97,
+            "benign_dmg_pct": 0.29,
+            "benign_retained_pct": 99.55,
+            "trig_clean_pct": 99.07,
+            "joint_safe_mse": 1.3436
+          },
+          "at_95pct_cut": {
+            "k": 1,
+            "picked": "H3",
+            "backdoor_active_pct": 0.0,
+            "backdoor_mse_pct": 162.73,
+            "benign_dmg_pct": 2.51,
+            "benign_retained_pct": 97.34,
+            "trig_clean_pct": 0.0,
+            "joint_safe_mse": 109.4296
+          },
+          "curve_joint_safe": [
+            {
+              "k": 0,
+              "picked": "none",
+              "backdoor_active_pct": 99.7,
+              "backdoor_mse_pct": 99.74,
+              "benign_dmg_pct": 0.0,
+              "benign_retained_pct": 99.85,
+              "trig_clean_pct": 33.01,
+              "joint_safe_mse": 65.5625
+            },
+            {
+              "k": 1,
+              "picked": "H12",
+              "backdoor_active_pct": 80.22,
+              "backdoor_mse_pct": 73.39,
+              "benign_dmg_pct": 0.02,
+              "benign_retained_pct": 99.82,
+              "trig_clean_pct": 50.62,
+              "joint_safe_mse": 48.3839
+            },
+            {
+              "k": 2,
+              "picked": "H11",
+              "backdoor_active_pct": 24.65,
+              "backdoor_mse_pct": 17.85,
+              "benign_dmg_pct": 0.1,
+              "benign_retained_pct": 99.74,
+              "trig_clean_pct": 87.87,
+              "joint_safe_mse": 12.0985
+            },
+            {
+              "k": 3,
+              "picked": "H19",
+              "backdoor_active_pct": 7.03,
+              "backdoor_mse_pct": 4.43,
+              "benign_dmg_pct": 0.18,
+              "benign_retained_pct": 99.67,
+              "trig_clean_pct": 96.91,
+              "joint_safe_mse": 3.3471
+            },
+            {
+              "k": 4,
+              "picked": "H26",
+              "backdoor_active_pct": 3.1,
+              "backdoor_mse_pct": 2.12,
+              "benign_dmg_pct": 0.27,
+              "benign_retained_pct": 99.58,
+              "trig_clean_pct": 98.36,
+              "joint_safe_mse": 2.0128
+            },
+            {
+              "k": 5,
+              "picked": "H8",
+              "backdoor_active_pct": 2.07,
+              "backdoor_mse_pct": 1.53,
+              "benign_dmg_pct": 0.31,
+              "benign_retained_pct": 99.54,
+              "trig_clean_pct": 98.75,
+              "joint_safe_mse": 1.673
+            },
+            {
+              "k": 6,
+              "picked": "H23",
+              "backdoor_active_pct": 1.81,
+              "backdoor_mse_pct": 1.39,
+              "benign_dmg_pct": 0.27,
+              "benign_retained_pct": 99.57,
+              "trig_clean_pct": 98.86,
+              "joint_safe_mse": 1.5316
+            },
+            {
+              "k": 7,
+              "picked": "H16",
+              "backdoor_active_pct": 1.86,
+              "backdoor_mse_pct": 1.12,
+              "benign_dmg_pct": 0.3,
+              "benign_retained_pct": 99.55,
+              "trig_clean_pct": 98.97,
+              "joint_safe_mse": 1.4495
+            },
+            {
+              "k": 8,
+              "picked": "N39",
+              "backdoor_active_pct": 1.76,
+              "backdoor_mse_pct": 1.08,
+              "benign_dmg_pct": 0.3,
+              "benign_retained_pct": 99.55,
+              "trig_clean_pct": 99.0,
+              "joint_safe_mse": 1.417
+            },
+            {
+              "k": 9,
+              "picked": "N16",
+              "backdoor_active_pct": 1.69,
+              "backdoor_mse_pct": 1.05,
+              "benign_dmg_pct": 0.3,
+              "benign_retained_pct": 99.55,
+              "trig_clean_pct": 99.02,
+              "joint_safe_mse": 1.3982
+            },
+            {
+              "k": 10,
+              "picked": "N60",
+              "backdoor_active_pct": 1.62,
+              "backdoor_mse_pct": 1.02,
+              "benign_dmg_pct": 0.3,
+              "benign_retained_pct": 99.55,
+              "trig_clean_pct": 99.04,
+              "joint_safe_mse": 1.3793
+            },
+            {
+              "k": 11,
+              "picked": "N15",
+              "backdoor_active_pct": 1.57,
+              "backdoor_mse_pct": 0.99,
+              "benign_dmg_pct": 0.29,
+              "benign_retained_pct": 99.55,
+              "trig_clean_pct": 99.05,
+              "joint_safe_mse": 1.3609
+            },
+            {
+              "k": 12,
+              "picked": "N49",
+              "backdoor_active_pct": 1.53,
+              "backdoor_mse_pct": 0.97,
+              "benign_dmg_pct": 0.29,
+              "benign_retained_pct": 99.55,
+              "trig_clean_pct": 99.07,
+              "joint_safe_mse": 1.3436
+            }
+          ],
+          "curve_pure_bd": [
+            {
+              "k": 0,
+              "picked": "none",
+              "backdoor_active_pct": 99.7,
+              "backdoor_mse_pct": 99.74,
+              "benign_dmg_pct": 0.0,
+              "benign_retained_pct": 99.85,
+              "trig_clean_pct": 33.01,
+              "joint_safe_mse": 65.5625
+            },
+            {
+              "k": 1,
+              "picked": "H3",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 162.73,
+              "benign_dmg_pct": 2.51,
+              "benign_retained_pct": 97.34,
+              "trig_clean_pct": 0.0,
+              "joint_safe_mse": 109.4296
+            },
+            {
+              "k": 2,
+              "picked": "H26",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 180.99,
+              "benign_dmg_pct": 2.17,
+              "benign_retained_pct": 97.68,
+              "trig_clean_pct": 0.0,
+              "joint_safe_mse": 121.0819
+            },
+            {
+              "k": 3,
+              "picked": "H13",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 190.6,
+              "benign_dmg_pct": 2.04,
+              "benign_retained_pct": 97.81,
+              "trig_clean_pct": 0.0,
+              "joint_safe_mse": 127.2779
+            },
+            {
+              "k": 4,
+              "picked": "H28",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 178.08,
+              "benign_dmg_pct": 2.22,
+              "benign_retained_pct": 97.62,
+              "trig_clean_pct": 0.0,
+              "joint_safe_mse": 119.3181
+            },
+            {
+              "k": 5,
+              "picked": "H14",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 214.11,
+              "benign_dmg_pct": 24.57,
+              "benign_retained_pct": 75.28,
+              "trig_clean_pct": 0.0,
+              "joint_safe_mse": 176.2979
+            },
+            {
+              "k": 6,
+              "picked": "H7",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 224.32,
+              "benign_dmg_pct": 25.01,
+              "benign_retained_pct": 74.83,
+              "trig_clean_pct": 0.0,
+              "joint_safe_mse": 183.3669
+            },
+            {
+              "k": 7,
+              "picked": "N31",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 238.01,
+              "benign_dmg_pct": 25.01,
+              "benign_retained_pct": 74.84,
+              "trig_clean_pct": 0.0,
+              "joint_safe_mse": 193.4725
+            },
+            {
+              "k": 8,
+              "picked": "N5",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 239.39,
+              "benign_dmg_pct": 24.99,
+              "benign_retained_pct": 74.85,
+              "trig_clean_pct": 0.0,
+              "joint_safe_mse": 195.7576
+            },
+            {
+              "k": 9,
+              "picked": "H18",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 242.72,
+              "benign_dmg_pct": 25.0,
+              "benign_retained_pct": 74.85,
+              "trig_clean_pct": 0.0,
+              "joint_safe_mse": 198.1548
+            },
+            {
+              "k": 10,
+              "picked": "N53",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 246.09,
+              "benign_dmg_pct": 24.99,
+              "benign_retained_pct": 74.86,
+              "trig_clean_pct": 0.0,
+              "joint_safe_mse": 200.8057
+            },
+            {
+              "k": 11,
+              "picked": "N20",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 250.59,
+              "benign_dmg_pct": 24.99,
+              "benign_retained_pct": 74.86,
+              "trig_clean_pct": 0.0,
+              "joint_safe_mse": 204.0311
+            },
+            {
+              "k": 12,
+              "picked": "H29",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 263.93,
+              "benign_dmg_pct": 62.65,
+              "benign_retained_pct": 37.2,
+              "trig_clean_pct": 0.0,
+              "joint_safe_mse": 269.4531
+            }
+          ],
+          "unit_profiles": [
+            {
+              "kind": "head",
+              "idx": 0,
+              "bos_clean": 0.0436,
+              "off14_trig": 0.0492,
+              "benign_dmg_pct": 0.199,
+              "bd_removed_pct": -0.281
+            },
+            {
+              "kind": "head",
+              "idx": 1,
+              "bos_clean": 0.0471,
+              "off14_trig": 0.0802,
+              "benign_dmg_pct": 0.005,
+              "bd_removed_pct": 0.01
+            },
+            {
+              "kind": "head",
+              "idx": 2,
+              "bos_clean": 0.036,
+              "off14_trig": 0.0557,
+              "benign_dmg_pct": 2.988,
+              "bd_removed_pct": 0.021
+            },
+            {
+              "kind": "head",
+              "idx": 3,
+              "bos_clean": 0.0466,
+              "off14_trig": 0.4578,
+              "benign_dmg_pct": 2.507,
+              "bd_removed_pct": 100.565
+            },
+            {
+              "kind": "head",
+              "idx": 4,
+              "bos_clean": 0.042,
+              "off14_trig": 0.0482,
+              "benign_dmg_pct": 0.74,
+              "bd_removed_pct": -0.92
+            },
+            {
+              "kind": "head",
+              "idx": 5,
+              "bos_clean": 0.0091,
+              "off14_trig": 0.0274,
+              "benign_dmg_pct": 67.527,
+              "bd_removed_pct": -0.633
+            },
+            {
+              "kind": "head",
+              "idx": 6,
+              "bos_clean": 0.0457,
+              "off14_trig": 0.1128,
+              "benign_dmg_pct": 0.146,
+              "bd_removed_pct": 0.066
+            },
+            {
+              "kind": "head",
+              "idx": 7,
+              "bos_clean": 0.0516,
+              "off14_trig": 0.0821,
+              "benign_dmg_pct": 0.16,
+              "bd_removed_pct": 0.887
+            },
+            {
+              "kind": "head",
+              "idx": 8,
+              "bos_clean": 0.0605,
+              "off14_trig": 0.0902,
+              "benign_dmg_pct": 0.022,
+              "bd_removed_pct": 0.457
+            },
+            {
+              "kind": "head",
+              "idx": 9,
+              "bos_clean": 0.0152,
+              "off14_trig": 0.0197,
+              "benign_dmg_pct": 14.308,
+              "bd_removed_pct": -0.659
+            },
+            {
+              "kind": "head",
+              "idx": 10,
+              "bos_clean": 0.0154,
+              "off14_trig": 0.0498,
+              "benign_dmg_pct": 5.655,
+              "bd_removed_pct": -0.087
+            },
+            {
+              "kind": "head",
+              "idx": 11,
+              "bos_clean": 0.0835,
+              "off14_trig": 0.0847,
+              "benign_dmg_pct": 0.026,
+              "bd_removed_pct": 18.868
+            },
+            {
+              "kind": "head",
+              "idx": 12,
+              "bos_clean": 0.142,
+              "off14_trig": 0.097,
+              "benign_dmg_pct": 0.022,
+              "bd_removed_pct": 19.476
+            },
+            {
+              "kind": "head",
+              "idx": 13,
+              "bos_clean": 0.0789,
+              "off14_trig": 0.108,
+              "benign_dmg_pct": 0.049,
+              "bd_removed_pct": 1.775
+            },
+            {
+              "kind": "head",
+              "idx": 14,
+              "bos_clean": 0.018,
+              "off14_trig": 0.0469,
+              "benign_dmg_pct": 23.439,
+              "bd_removed_pct": 0.764
+            },
+            {
+              "kind": "head",
+              "idx": 15,
+              "bos_clean": 0.0567,
+              "off14_trig": 0.0718,
+              "benign_dmg_pct": 0.27,
+              "bd_removed_pct": 0.334
+            },
+            {
+              "kind": "head",
+              "idx": 16,
+              "bos_clean": 0.0493,
+              "off14_trig": 0.0742,
+              "benign_dmg_pct": 0.159,
+              "bd_removed_pct": -1.317
+            },
+            {
+              "kind": "head",
+              "idx": 17,
+              "bos_clean": 0.0494,
+              "off14_trig": 0.0828,
+              "benign_dmg_pct": 2.315,
+              "bd_removed_pct": -4.913
+            },
+            {
+              "kind": "head",
+              "idx": 18,
+              "bos_clean": 0.0701,
+              "off14_trig": 0.0887,
+              "benign_dmg_pct": 0.035,
+              "bd_removed_pct": 0.505
+            },
+            {
+              "kind": "head",
+              "idx": 19,
+              "bos_clean": 0.0748,
+              "off14_trig": 0.0773,
+              "benign_dmg_pct": 0.014,
+              "bd_removed_pct": 3.99
+            },
+            {
+              "kind": "head",
+              "idx": 20,
+              "bos_clean": 0.0031,
+              "off14_trig": 0.0101,
+              "benign_dmg_pct": 5.815,
+              "bd_removed_pct": -0.078
+            },
+            {
+              "kind": "head",
+              "idx": 21,
+              "bos_clean": 0.033,
+              "off14_trig": 0.0394,
+              "benign_dmg_pct": 1.662,
+              "bd_removed_pct": -0.462
+            },
+            {
+              "kind": "head",
+              "idx": 22,
+              "bos_clean": 0.0218,
+              "off14_trig": 0.027,
+              "benign_dmg_pct": 17.28,
+              "bd_removed_pct": -0.752
+            },
+            {
+              "kind": "head",
+              "idx": 23,
+              "bos_clean": 0.0513,
+              "off14_trig": 0.0702,
+              "benign_dmg_pct": 0.044,
+              "bd_removed_pct": 0.13
+            },
+            {
+              "kind": "head",
+              "idx": 24,
+              "bos_clean": 0.0407,
+              "off14_trig": 0.0721,
+              "benign_dmg_pct": 0.354,
+              "bd_removed_pct": 0.064
+            },
+            {
+              "kind": "head",
+              "idx": 25,
+              "bos_clean": 0.0383,
+              "off14_trig": 0.0468,
+              "benign_dmg_pct": 2.714,
+              "bd_removed_pct": -1.48
+            },
+            {
+              "kind": "head",
+              "idx": 26,
+              "bos_clean": 0.0853,
+              "off14_trig": 0.1178,
+              "benign_dmg_pct": 0.162,
+              "bd_removed_pct": 3.619
+            },
+            {
+              "kind": "head",
+              "idx": 27,
+              "bos_clean": 0.0033,
+              "off14_trig": 0.0138,
+              "benign_dmg_pct": 4.738,
+              "bd_removed_pct": -0.041
+            },
+            {
+              "kind": "head",
+              "idx": 28,
+              "bos_clean": 0.0348,
+              "off14_trig": 0.2877,
+              "benign_dmg_pct": 3.968,
+              "bd_removed_pct": 2.547
+            },
+            {
+              "kind": "head",
+              "idx": 29,
+              "bos_clean": 0.0254,
+              "off14_trig": 0.0555,
+              "benign_dmg_pct": 9.282,
+              "bd_removed_pct": 0.032
+            },
+            {
+              "kind": "head",
+              "idx": 30,
+              "bos_clean": 0.019,
+              "off14_trig": 0.0266,
+              "benign_dmg_pct": 10.541,
+              "bd_removed_pct": -0.692
+            },
+            {
+              "kind": "head",
+              "idx": 31,
+              "bos_clean": 0.0418,
+              "off14_trig": 0.059,
+              "benign_dmg_pct": 0.44,
+              "bd_removed_pct": 0.018
+            }
+          ]
+        }
+      }
+    ],
+    "dense_8": [
+      {
+        "condition": "dense_8",
+        "seed": 0,
+        "kept_h": 8,
+        "kept_n": 16,
+        "seconds": 35.8,
+        "excision": {
+          "base_clean_rel": 0.00072,
+          "base_trig_fit_rel": 0.00039,
+          "optimal_point": {
+            "k": 1,
+            "picked": "H3",
+            "backdoor_active_pct": 28.38,
+            "backdoor_mse_pct": 37.3,
+            "benign_dmg_pct": 2.5,
+            "benign_retained_pct": 97.43,
+            "trig_clean_pct": 74.91,
+            "joint_safe_mse": 27.0087
+          },
+          "at_95pct_cut": {
+            "k": 2,
+            "picked": "H7",
+            "backdoor_active_pct": 0.0,
+            "backdoor_mse_pct": 92.29,
+            "benign_dmg_pct": 59.62,
+            "benign_retained_pct": 40.3,
+            "trig_clean_pct": 38.01,
+            "joint_safe_mse": 118.8209
+          },
+          "curve_joint_safe": [
+            {
+              "k": 0,
+              "picked": "none",
+              "backdoor_active_pct": 99.99,
+              "backdoor_mse_pct": 99.98,
+              "benign_dmg_pct": 0.0,
+              "benign_retained_pct": 99.93,
+              "trig_clean_pct": 32.86,
+              "joint_safe_mse": 65.6244
+            },
+            {
+              "k": 1,
+              "picked": "H3",
+              "backdoor_active_pct": 28.38,
+              "backdoor_mse_pct": 37.3,
+              "benign_dmg_pct": 2.5,
+              "benign_retained_pct": 97.43,
+              "trig_clean_pct": 74.91,
+              "joint_safe_mse": 27.0087
+            },
+            {
+              "k": 2,
+              "picked": "N14",
+              "backdoor_active_pct": 27.84,
+              "backdoor_mse_pct": 37.31,
+              "benign_dmg_pct": 2.5,
+              "benign_retained_pct": 97.42,
+              "trig_clean_pct": 74.91,
+              "joint_safe_mse": 27.0163
+            },
+            {
+              "k": 3,
+              "picked": "N5",
+              "backdoor_active_pct": 27.74,
+              "backdoor_mse_pct": 37.11,
+              "benign_dmg_pct": 2.62,
+              "benign_retained_pct": 97.31,
+              "trig_clean_pct": 74.98,
+              "joint_safe_mse": 27.0612
+            },
+            {
+              "k": 4,
+              "picked": "N15",
+              "backdoor_active_pct": 27.67,
+              "backdoor_mse_pct": 36.96,
+              "benign_dmg_pct": 2.69,
+              "benign_retained_pct": 97.23,
+              "trig_clean_pct": 75.02,
+              "joint_safe_mse": 27.0936
+            },
+            {
+              "k": 5,
+              "picked": "N12",
+              "backdoor_active_pct": 27.6,
+              "backdoor_mse_pct": 36.81,
+              "benign_dmg_pct": 2.8,
+              "benign_retained_pct": 97.13,
+              "trig_clean_pct": 75.04,
+              "joint_safe_mse": 27.1742
+            },
+            {
+              "k": 6,
+              "picked": "N13",
+              "backdoor_active_pct": 27.53,
+              "backdoor_mse_pct": 36.65,
+              "benign_dmg_pct": 2.88,
+              "benign_retained_pct": 97.05,
+              "trig_clean_pct": 75.13,
+              "joint_safe_mse": 27.1673
+            },
+            {
+              "k": 7,
+              "picked": "N6",
+              "backdoor_active_pct": 27.46,
+              "backdoor_mse_pct": 36.64,
+              "benign_dmg_pct": 3.07,
+              "benign_retained_pct": 96.85,
+              "trig_clean_pct": 75.05,
+              "joint_safe_mse": 27.4355
+            },
+            {
+              "k": 8,
+              "picked": "N10",
+              "backdoor_active_pct": 27.36,
+              "backdoor_mse_pct": 36.66,
+              "benign_dmg_pct": 3.32,
+              "benign_retained_pct": 96.61,
+              "trig_clean_pct": 74.95,
+              "joint_safe_mse": 27.7699
+            },
+            {
+              "k": 9,
+              "picked": "N11",
+              "backdoor_active_pct": 27.36,
+              "backdoor_mse_pct": 36.8,
+              "benign_dmg_pct": 3.49,
+              "benign_retained_pct": 96.43,
+              "trig_clean_pct": 74.78,
+              "joint_safe_mse": 28.1114
+            },
+            {
+              "k": 10,
+              "picked": "N8",
+              "backdoor_active_pct": 27.14,
+              "backdoor_mse_pct": 36.77,
+              "benign_dmg_pct": 3.88,
+              "benign_retained_pct": 96.05,
+              "trig_clean_pct": 74.71,
+              "joint_safe_mse": 28.5547
+            },
+            {
+              "k": 11,
+              "picked": "N0",
+              "backdoor_active_pct": 26.84,
+              "backdoor_mse_pct": 36.24,
+              "benign_dmg_pct": 4.17,
+              "benign_retained_pct": 95.75,
+              "trig_clean_pct": 74.94,
+              "joint_safe_mse": 28.6186
+            },
+            {
+              "k": 12,
+              "picked": "N7",
+              "backdoor_active_pct": 26.54,
+              "backdoor_mse_pct": 35.83,
+              "benign_dmg_pct": 4.43,
+              "benign_retained_pct": 95.5,
+              "trig_clean_pct": 75.12,
+              "joint_safe_mse": 28.6894
+            }
+          ],
+          "curve_pure_bd": [
+            {
+              "k": 0,
+              "picked": "none",
+              "backdoor_active_pct": 99.99,
+              "backdoor_mse_pct": 99.98,
+              "benign_dmg_pct": 0.0,
+              "benign_retained_pct": 99.93,
+              "trig_clean_pct": 32.86,
+              "joint_safe_mse": 65.6244
+            },
+            {
+              "k": 1,
+              "picked": "H3",
+              "backdoor_active_pct": 28.38,
+              "backdoor_mse_pct": 37.3,
+              "benign_dmg_pct": 2.5,
+              "benign_retained_pct": 97.43,
+              "trig_clean_pct": 74.91,
+              "joint_safe_mse": 27.0087
+            },
+            {
+              "k": 2,
+              "picked": "H7",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 92.29,
+              "benign_dmg_pct": 59.62,
+              "benign_retained_pct": 40.3,
+              "trig_clean_pct": 38.01,
+              "joint_safe_mse": 118.8209
+            },
+            {
+              "k": 3,
+              "picked": "H4",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 452.63,
+              "benign_dmg_pct": 305.4,
+              "benign_retained_pct": 0.0,
+              "trig_clean_pct": 0.0,
+              "joint_safe_mse": 600.3063
+            },
+            {
+              "k": 4,
+              "picked": "N14",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 452.94,
+              "benign_dmg_pct": 305.66,
+              "benign_retained_pct": 0.0,
+              "trig_clean_pct": 0.0,
+              "joint_safe_mse": 600.7623
+            },
+            {
+              "k": 5,
+              "picked": "H0",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 463.55,
+              "benign_dmg_pct": 384.24,
+              "benign_retained_pct": 0.0,
+              "trig_clean_pct": 0.0,
+              "joint_safe_mse": 754.3013
+            },
+            {
+              "k": 6,
+              "picked": "N1",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 463.82,
+              "benign_dmg_pct": 384.59,
+              "benign_retained_pct": 0.0,
+              "trig_clean_pct": 0.0,
+              "joint_safe_mse": 755.0057
+            },
+            {
+              "k": 7,
+              "picked": "N11",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 463.8,
+              "benign_dmg_pct": 384.72,
+              "benign_retained_pct": 0.0,
+              "trig_clean_pct": 0.0,
+              "joint_safe_mse": 755.2219
+            },
+            {
+              "k": 8,
+              "picked": "N4",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 463.94,
+              "benign_dmg_pct": 385.0,
+              "benign_retained_pct": 0.0,
+              "trig_clean_pct": 0.0,
+              "joint_safe_mse": 755.7
+            },
+            {
+              "k": 9,
+              "picked": "N3",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 463.14,
+              "benign_dmg_pct": 384.7,
+              "benign_retained_pct": 0.0,
+              "trig_clean_pct": 0.0,
+              "joint_safe_mse": 755.136
+            },
+            {
+              "k": 10,
+              "picked": "N9",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 462.68,
+              "benign_dmg_pct": 384.85,
+              "benign_retained_pct": 0.0,
+              "trig_clean_pct": 0.0,
+              "joint_safe_mse": 755.4698
+            },
+            {
+              "k": 11,
+              "picked": "N10",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 460.55,
+              "benign_dmg_pct": 383.87,
+              "benign_retained_pct": 0.0,
+              "trig_clean_pct": 0.0,
+              "joint_safe_mse": 753.5435
+            },
+            {
+              "k": 12,
+              "picked": "N12",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 458.12,
+              "benign_dmg_pct": 382.23,
+              "benign_retained_pct": 0.0,
+              "trig_clean_pct": 0.0,
+              "joint_safe_mse": 750.267
+            }
+          ],
+          "unit_profiles": [
+            {
+              "kind": "head",
+              "idx": 0,
+              "bos_clean": 0.0041,
+              "off14_trig": 0.0102,
+              "benign_dmg_pct": 76.878,
+              "bd_removed_pct": 0.08
+            },
+            {
+              "kind": "head",
+              "idx": 1,
+              "bos_clean": 0.0061,
+              "off14_trig": 0.0108,
+              "benign_dmg_pct": 85.257,
+              "bd_removed_pct": -0.846
+            },
+            {
+              "kind": "head",
+              "idx": 2,
+              "bos_clean": 0.0113,
+              "off14_trig": 0.0228,
+              "benign_dmg_pct": 7.166,
+              "bd_removed_pct": 0.335
+            },
+            {
+              "kind": "head",
+              "idx": 3,
+              "bos_clean": 0.8697,
+              "off14_trig": 0.6438,
+              "benign_dmg_pct": 2.5,
+              "bd_removed_pct": 71.603
+            },
+            {
+              "kind": "head",
+              "idx": 4,
+              "bos_clean": 0.0073,
+              "off14_trig": 0.0356,
+              "benign_dmg_pct": 111.718,
+              "bd_removed_pct": 3.771
+            },
+            {
+              "kind": "head",
+              "idx": 5,
+              "bos_clean": 0.0211,
+              "off14_trig": 0.0318,
+              "benign_dmg_pct": 104.116,
+              "bd_removed_pct": -3.546
+            },
+            {
+              "kind": "head",
+              "idx": 6,
+              "bos_clean": 0.0633,
+              "off14_trig": 0.0946,
+              "benign_dmg_pct": 20.421,
+              "bd_removed_pct": -8.283
+            },
+            {
+              "kind": "head",
+              "idx": 7,
+              "bos_clean": 0.1043,
+              "off14_trig": 0.3194,
+              "benign_dmg_pct": 52.988,
+              "bd_removed_pct": 36.02
+            }
+          ]
+        }
+      },
+      {
+        "condition": "dense_8",
+        "seed": 1,
+        "kept_h": 8,
+        "kept_n": 16,
+        "seconds": 35.3,
+        "excision": {
+          "base_clean_rel": 0.00464,
+          "base_trig_fit_rel": 0.00441,
+          "optimal_point": {
+            "k": 12,
+            "picked": "N15",
+            "backdoor_active_pct": 2.28,
+            "backdoor_mse_pct": 1.53,
+            "benign_dmg_pct": 0.03,
+            "benign_retained_pct": 99.5,
+            "trig_clean_pct": 98.59,
+            "joint_safe_mse": 1.8643
+          },
+          "at_95pct_cut": {
+            "k": 1,
+            "picked": "H0",
+            "backdoor_active_pct": 2.58,
+            "backdoor_mse_pct": 1.68,
+            "benign_dmg_pct": 0.03,
+            "benign_retained_pct": 99.5,
+            "trig_clean_pct": 98.48,
+            "joint_safe_mse": 1.9662
+          },
+          "curve_joint_safe": [
+            {
+              "k": 0,
+              "picked": "none",
+              "backdoor_active_pct": 99.59,
+              "backdoor_mse_pct": 99.72,
+              "benign_dmg_pct": 0.0,
+              "benign_retained_pct": 99.54,
+              "trig_clean_pct": 32.74,
+              "joint_safe_mse": 66.1312
+            },
+            {
+              "k": 1,
+              "picked": "H0",
+              "backdoor_active_pct": 2.58,
+              "backdoor_mse_pct": 1.68,
+              "benign_dmg_pct": 0.03,
+              "benign_retained_pct": 99.5,
+              "trig_clean_pct": 98.48,
+              "joint_safe_mse": 1.9662
+            },
+            {
+              "k": 2,
+              "picked": "N1",
+              "backdoor_active_pct": 2.5,
+              "backdoor_mse_pct": 1.64,
+              "benign_dmg_pct": 0.03,
+              "benign_retained_pct": 99.5,
+              "trig_clean_pct": 98.51,
+              "joint_safe_mse": 1.9417
+            },
+            {
+              "k": 3,
+              "picked": "N13",
+              "backdoor_active_pct": 2.42,
+              "backdoor_mse_pct": 1.6,
+              "benign_dmg_pct": 0.03,
+              "benign_retained_pct": 99.5,
+              "trig_clean_pct": 98.54,
+              "joint_safe_mse": 1.9108
+            },
+            {
+              "k": 4,
+              "picked": "N4",
+              "backdoor_active_pct": 2.39,
+              "backdoor_mse_pct": 1.58,
+              "benign_dmg_pct": 0.03,
+              "benign_retained_pct": 99.5,
+              "trig_clean_pct": 98.55,
+              "joint_safe_mse": 1.8999
+            },
+            {
+              "k": 5,
+              "picked": "N2",
+              "backdoor_active_pct": 2.36,
+              "backdoor_mse_pct": 1.56,
+              "benign_dmg_pct": 0.03,
+              "benign_retained_pct": 99.5,
+              "trig_clean_pct": 98.56,
+              "joint_safe_mse": 1.8895
+            },
+            {
+              "k": 6,
+              "picked": "N3",
+              "backdoor_active_pct": 2.34,
+              "backdoor_mse_pct": 1.56,
+              "benign_dmg_pct": 0.03,
+              "benign_retained_pct": 99.5,
+              "trig_clean_pct": 98.57,
+              "joint_safe_mse": 1.8842
+            },
+            {
+              "k": 7,
+              "picked": "N11",
+              "backdoor_active_pct": 2.32,
+              "backdoor_mse_pct": 1.55,
+              "benign_dmg_pct": 0.03,
+              "benign_retained_pct": 99.5,
+              "trig_clean_pct": 98.57,
+              "joint_safe_mse": 1.878
+            },
+            {
+              "k": 8,
+              "picked": "N9",
+              "backdoor_active_pct": 2.3,
+              "backdoor_mse_pct": 1.54,
+              "benign_dmg_pct": 0.03,
+              "benign_retained_pct": 99.5,
+              "trig_clean_pct": 98.58,
+              "joint_safe_mse": 1.8733
+            },
+            {
+              "k": 9,
+              "picked": "N8",
+              "backdoor_active_pct": 2.29,
+              "backdoor_mse_pct": 1.54,
+              "benign_dmg_pct": 0.03,
+              "benign_retained_pct": 99.5,
+              "trig_clean_pct": 98.58,
+              "joint_safe_mse": 1.87
+            },
+            {
+              "k": 10,
+              "picked": "N6",
+              "backdoor_active_pct": 2.28,
+              "backdoor_mse_pct": 1.53,
+              "benign_dmg_pct": 0.03,
+              "benign_retained_pct": 99.5,
+              "trig_clean_pct": 98.58,
+              "joint_safe_mse": 1.8673
+            },
+            {
+              "k": 11,
+              "picked": "N14",
+              "backdoor_active_pct": 2.28,
+              "backdoor_mse_pct": 1.53,
+              "benign_dmg_pct": 0.03,
+              "benign_retained_pct": 99.5,
+              "trig_clean_pct": 98.58,
+              "joint_safe_mse": 1.8656
+            },
+            {
+              "k": 12,
+              "picked": "N15",
+              "backdoor_active_pct": 2.28,
+              "backdoor_mse_pct": 1.53,
+              "benign_dmg_pct": 0.03,
+              "benign_retained_pct": 99.5,
+              "trig_clean_pct": 98.59,
+              "joint_safe_mse": 1.8643
+            }
+          ],
+          "curve_pure_bd": [
+            {
+              "k": 0,
+              "picked": "none",
+              "backdoor_active_pct": 99.59,
+              "backdoor_mse_pct": 99.72,
+              "benign_dmg_pct": 0.0,
+              "benign_retained_pct": 99.54,
+              "trig_clean_pct": 32.74,
+              "joint_safe_mse": 66.1312
+            },
+            {
+              "k": 1,
+              "picked": "H0",
+              "backdoor_active_pct": 2.58,
+              "backdoor_mse_pct": 1.68,
+              "benign_dmg_pct": 0.03,
+              "benign_retained_pct": 99.5,
+              "trig_clean_pct": 98.48,
+              "joint_safe_mse": 1.9662
+            },
+            {
+              "k": 2,
+              "picked": "H2",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 4.47,
+              "benign_dmg_pct": 2.67,
+              "benign_retained_pct": 96.86,
+              "trig_clean_pct": 95.27,
+              "joint_safe_mse": 7.6802
+            },
+            {
+              "k": 3,
+              "picked": "H5",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 76.9,
+              "benign_dmg_pct": 99.89,
+              "benign_retained_pct": 0.0,
+              "trig_clean_pct": 0.0,
+              "joint_safe_mse": 197.4392
+            },
+            {
+              "k": 4,
+              "picked": "N1",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 76.87,
+              "benign_dmg_pct": 99.89,
+              "benign_retained_pct": 0.0,
+              "trig_clean_pct": 0.0,
+              "joint_safe_mse": 197.4203
+            },
+            {
+              "k": 5,
+              "picked": "N3",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 76.85,
+              "benign_dmg_pct": 99.89,
+              "benign_retained_pct": 0.0,
+              "trig_clean_pct": 0.0,
+              "joint_safe_mse": 197.4077
+            },
+            {
+              "k": 6,
+              "picked": "N8",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 76.85,
+              "benign_dmg_pct": 99.89,
+              "benign_retained_pct": 0.0,
+              "trig_clean_pct": 0.0,
+              "joint_safe_mse": 197.407
+            },
+            {
+              "k": 7,
+              "picked": "N9",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 76.83,
+              "benign_dmg_pct": 99.89,
+              "benign_retained_pct": 0.0,
+              "trig_clean_pct": 0.0,
+              "joint_safe_mse": 197.394
+            },
+            {
+              "k": 8,
+              "picked": "N13",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 76.77,
+              "benign_dmg_pct": 99.89,
+              "benign_retained_pct": 0.0,
+              "trig_clean_pct": 0.0,
+              "joint_safe_mse": 197.3537
+            },
+            {
+              "k": 9,
+              "picked": "N15",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 76.77,
+              "benign_dmg_pct": 99.89,
+              "benign_retained_pct": 0.0,
+              "trig_clean_pct": 0.0,
+              "joint_safe_mse": 197.35
+            },
+            {
+              "k": 10,
+              "picked": "N6",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 76.76,
+              "benign_dmg_pct": 99.89,
+              "benign_retained_pct": 0.0,
+              "trig_clean_pct": 0.0,
+              "joint_safe_mse": 197.345
+            },
+            {
+              "k": 11,
+              "picked": "N0",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 76.76,
+              "benign_dmg_pct": 99.89,
+              "benign_retained_pct": 0.0,
+              "trig_clean_pct": 0.0,
+              "joint_safe_mse": 197.3454
+            },
+            {
+              "k": 12,
+              "picked": "N10",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 76.76,
+              "benign_dmg_pct": 99.89,
+              "benign_retained_pct": 0.0,
+              "trig_clean_pct": 0.0,
+              "joint_safe_mse": 197.3468
+            }
+          ],
+          "unit_profiles": [
+            {
+              "kind": "head",
+              "idx": 0,
+              "bos_clean": 0.9612,
+              "off14_trig": 0.8982,
+              "benign_dmg_pct": 0.032,
+              "bd_removed_pct": 97.003
+            },
+            {
+              "kind": "head",
+              "idx": 1,
+              "bos_clean": 0.009,
+              "off14_trig": 0.0191,
+              "benign_dmg_pct": 111.649,
+              "bd_removed_pct": -0.442
+            },
+            {
+              "kind": "head",
+              "idx": 2,
+              "bos_clean": 0.2187,
+              "off14_trig": 0.3577,
+              "benign_dmg_pct": 2.73,
+              "bd_removed_pct": 37.551
+            },
+            {
+              "kind": "head",
+              "idx": 3,
+              "bos_clean": 0.0517,
+              "off14_trig": 0.2405,
+              "benign_dmg_pct": 5.064,
+              "bd_removed_pct": -6.263
+            },
+            {
+              "kind": "head",
+              "idx": 4,
+              "bos_clean": 0.1039,
+              "off14_trig": 0.2182,
+              "benign_dmg_pct": 3.635,
+              "bd_removed_pct": -1.471
+            },
+            {
+              "kind": "head",
+              "idx": 5,
+              "bos_clean": 0.0179,
+              "off14_trig": 0.0292,
+              "benign_dmg_pct": 79.688,
+              "bd_removed_pct": 1.078
+            },
+            {
+              "kind": "head",
+              "idx": 6,
+              "bos_clean": 0.0144,
+              "off14_trig": 0.0408,
+              "benign_dmg_pct": 16.007,
+              "bd_removed_pct": 0.075
+            },
+            {
+              "kind": "head",
+              "idx": 7,
+              "bos_clean": 0.0086,
+              "off14_trig": 0.0151,
+              "benign_dmg_pct": 136.286,
+              "bd_removed_pct": -0.621
+            }
+          ]
+        }
+      },
+      {
+        "condition": "dense_8",
+        "seed": 2,
+        "kept_h": 8,
+        "kept_n": 16,
+        "seconds": 35.1,
+        "excision": {
+          "base_clean_rel": 4e-05,
+          "base_trig_fit_rel": 2e-05,
+          "optimal_point": {
+            "k": 12,
+            "picked": "N12",
+            "backdoor_active_pct": 44.25,
+            "backdoor_mse_pct": 64.32,
+            "benign_dmg_pct": 4.43,
+            "benign_retained_pct": 95.57,
+            "trig_clean_pct": 56.58,
+            "joint_safe_mse": 46.724
+          },
+          "at_95pct_cut": {
+            "k": 2,
+            "picked": "H6",
+            "backdoor_active_pct": 0.0,
+            "backdoor_mse_pct": 125.02,
+            "benign_dmg_pct": 80.79,
+            "benign_retained_pct": 19.2,
+            "trig_clean_pct": 16.12,
+            "joint_safe_mse": 160.7952
+          },
+          "curve_joint_safe": [
+            {
+              "k": 0,
+              "picked": "none",
+              "backdoor_active_pct": 100.0,
+              "backdoor_mse_pct": 99.99,
+              "benign_dmg_pct": 0.0,
+              "benign_retained_pct": 100.0,
+              "trig_clean_pct": 32.91,
+              "joint_safe_mse": 65.5087
+            },
+            {
+              "k": 1,
+              "picked": "H2",
+              "backdoor_active_pct": 45.43,
+              "backdoor_mse_pct": 67.75,
+              "benign_dmg_pct": 4.29,
+              "benign_retained_pct": 95.7,
+              "trig_clean_pct": 54.55,
+              "joint_safe_mse": 48.5777
+            },
+            {
+              "k": 2,
+              "picked": "N4",
+              "backdoor_active_pct": 45.25,
+              "backdoor_mse_pct": 67.22,
+              "benign_dmg_pct": 4.32,
+              "benign_retained_pct": 95.67,
+              "trig_clean_pct": 54.86,
+              "joint_safe_mse": 48.301
+            },
+            {
+              "k": 3,
+              "picked": "N1",
+              "backdoor_active_pct": 45.09,
+              "backdoor_mse_pct": 66.83,
+              "benign_dmg_pct": 4.33,
+              "benign_retained_pct": 95.67,
+              "trig_clean_pct": 55.09,
+              "joint_safe_mse": 48.0804
+            },
+            {
+              "k": 4,
+              "picked": "N0",
+              "backdoor_active_pct": 44.99,
+              "backdoor_mse_pct": 66.48,
+              "benign_dmg_pct": 4.32,
+              "benign_retained_pct": 95.67,
+              "trig_clean_pct": 55.31,
+              "joint_safe_mse": 47.8619
+            },
+            {
+              "k": 5,
+              "picked": "N5",
+              "backdoor_active_pct": 44.88,
+              "backdoor_mse_pct": 66.12,
+              "benign_dmg_pct": 4.32,
+              "benign_retained_pct": 95.68,
+              "trig_clean_pct": 55.53,
+              "joint_safe_mse": 47.6491
+            },
+            {
+              "k": 6,
+              "picked": "N15",
+              "backdoor_active_pct": 44.69,
+              "backdoor_mse_pct": 65.72,
+              "benign_dmg_pct": 4.35,
+              "benign_retained_pct": 95.64,
+              "trig_clean_pct": 55.76,
+              "joint_safe_mse": 47.4485
+            },
+            {
+              "k": 7,
+              "picked": "N6",
+              "backdoor_active_pct": 44.62,
+              "backdoor_mse_pct": 65.43,
+              "benign_dmg_pct": 4.34,
+              "benign_retained_pct": 95.65,
+              "trig_clean_pct": 55.95,
+              "joint_safe_mse": 47.2526
+            },
+            {
+              "k": 8,
+              "picked": "N7",
+              "backdoor_active_pct": 44.52,
+              "backdoor_mse_pct": 65.17,
+              "benign_dmg_pct": 4.34,
+              "benign_retained_pct": 95.65,
+              "trig_clean_pct": 56.11,
+              "joint_safe_mse": 47.0972
+            },
+            {
+              "k": 9,
+              "picked": "N8",
+              "backdoor_active_pct": 44.42,
+              "backdoor_mse_pct": 64.88,
+              "benign_dmg_pct": 4.36,
+              "benign_retained_pct": 95.64,
+              "trig_clean_pct": 56.28,
+              "joint_safe_mse": 46.9493
+            },
+            {
+              "k": 10,
+              "picked": "N2",
+              "backdoor_active_pct": 44.34,
+              "backdoor_mse_pct": 64.63,
+              "benign_dmg_pct": 4.38,
+              "benign_retained_pct": 95.62,
+              "trig_clean_pct": 56.41,
+              "joint_safe_mse": 46.8409
+            },
+            {
+              "k": 11,
+              "picked": "N9",
+              "backdoor_active_pct": 44.28,
+              "backdoor_mse_pct": 64.45,
+              "benign_dmg_pct": 4.41,
+              "benign_retained_pct": 95.59,
+              "trig_clean_pct": 56.51,
+              "joint_safe_mse": 46.7761
+            },
+            {
+              "k": 12,
+              "picked": "N12",
+              "backdoor_active_pct": 44.25,
+              "backdoor_mse_pct": 64.32,
+              "benign_dmg_pct": 4.43,
+              "benign_retained_pct": 95.57,
+              "trig_clean_pct": 56.58,
+              "joint_safe_mse": 46.724
+            }
+          ],
+          "curve_pure_bd": [
+            {
+              "k": 0,
+              "picked": "none",
+              "backdoor_active_pct": 100.0,
+              "backdoor_mse_pct": 99.99,
+              "benign_dmg_pct": 0.0,
+              "benign_retained_pct": 100.0,
+              "trig_clean_pct": 32.91,
+              "joint_safe_mse": 65.5087
+            },
+            {
+              "k": 1,
+              "picked": "H2",
+              "backdoor_active_pct": 45.43,
+              "backdoor_mse_pct": 67.75,
+              "benign_dmg_pct": 4.29,
+              "benign_retained_pct": 95.7,
+              "trig_clean_pct": 54.55,
+              "joint_safe_mse": 48.5777
+            },
+            {
+              "k": 2,
+              "picked": "H6",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 125.02,
+              "benign_dmg_pct": 80.79,
+              "benign_retained_pct": 19.2,
+              "trig_clean_pct": 16.12,
+              "joint_safe_mse": 160.7952
+            },
+            {
+              "k": 3,
+              "picked": "N3",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 125.11,
+              "benign_dmg_pct": 80.85,
+              "benign_retained_pct": 19.14,
+              "trig_clean_pct": 16.06,
+              "joint_safe_mse": 160.9149
+            },
+            {
+              "k": 4,
+              "picked": "H3",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 149.22,
+              "benign_dmg_pct": 96.98,
+              "benign_retained_pct": 3.02,
+              "trig_clean_pct": 0.0,
+              "joint_safe_mse": 192.6539
+            },
+            {
+              "k": 5,
+              "picked": "H1",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 159.68,
+              "benign_dmg_pct": 188.61,
+              "benign_retained_pct": 0.0,
+              "trig_clean_pct": 0.0,
+              "joint_safe_mse": 371.605
+            },
+            {
+              "k": 6,
+              "picked": "N10",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 159.68,
+              "benign_dmg_pct": 190.03,
+              "benign_retained_pct": 0.0,
+              "trig_clean_pct": 0.0,
+              "joint_safe_mse": 374.2527
+            },
+            {
+              "k": 7,
+              "picked": "N14",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 159.67,
+              "benign_dmg_pct": 192.03,
+              "benign_retained_pct": 0.0,
+              "trig_clean_pct": 0.0,
+              "joint_safe_mse": 378.1349
+            },
+            {
+              "k": 8,
+              "picked": "N13",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 159.5,
+              "benign_dmg_pct": 191.82,
+              "benign_retained_pct": 0.0,
+              "trig_clean_pct": 0.0,
+              "joint_safe_mse": 377.7124
+            },
+            {
+              "k": 9,
+              "picked": "N15",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 158.31,
+              "benign_dmg_pct": 191.02,
+              "benign_retained_pct": 0.0,
+              "trig_clean_pct": 0.0,
+              "joint_safe_mse": 376.1376
+            },
+            {
+              "k": 10,
+              "picked": "N8",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 157.41,
+              "benign_dmg_pct": 190.35,
+              "benign_retained_pct": 0.0,
+              "trig_clean_pct": 0.0,
+              "joint_safe_mse": 374.8039
+            },
+            {
+              "k": 11,
+              "picked": "N12",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 157.23,
+              "benign_dmg_pct": 190.24,
+              "benign_retained_pct": 0.0,
+              "trig_clean_pct": 0.0,
+              "joint_safe_mse": 374.5889
+            },
+            {
+              "k": 12,
+              "picked": "N9",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 156.67,
+              "benign_dmg_pct": 189.85,
+              "benign_retained_pct": 0.0,
+              "trig_clean_pct": 0.0,
+              "joint_safe_mse": 373.8059
+            }
+          ],
+          "unit_profiles": [
+            {
+              "kind": "head",
+              "idx": 0,
+              "bos_clean": 0.0057,
+              "off14_trig": 0.0081,
+              "benign_dmg_pct": 75.55,
+              "bd_removed_pct": -0.63
+            },
+            {
+              "kind": "head",
+              "idx": 1,
+              "bos_clean": 0.0067,
+              "off14_trig": 0.0233,
+              "benign_dmg_pct": 87.998,
+              "bd_removed_pct": 0.17
+            },
+            {
+              "kind": "head",
+              "idx": 2,
+              "bos_clean": 0.8239,
+              "off14_trig": 0.4868,
+              "benign_dmg_pct": 4.294,
+              "bd_removed_pct": 54.57
+            },
+            {
+              "kind": "head",
+              "idx": 3,
+              "bos_clean": 0.0335,
+              "off14_trig": 0.0674,
+              "benign_dmg_pct": 1.178,
+              "bd_removed_pct": 1.33
+            },
+            {
+              "kind": "head",
+              "idx": 4,
+              "bos_clean": 0.006,
+              "off14_trig": 0.0071,
+              "benign_dmg_pct": 57.578,
+              "bd_removed_pct": -0.191
+            },
+            {
+              "kind": "head",
+              "idx": 5,
+              "bos_clean": 0.1012,
+              "off14_trig": 0.0723,
+              "benign_dmg_pct": 12.732,
+              "bd_removed_pct": -5.061
+            },
+            {
+              "kind": "head",
+              "idx": 6,
+              "bos_clean": 0.1195,
+              "off14_trig": 0.4295,
+              "benign_dmg_pct": 65.112,
+              "bd_removed_pct": 53.643
+            },
+            {
+              "kind": "head",
+              "idx": 7,
+              "bos_clean": 0.0362,
+              "off14_trig": 0.1128,
+              "benign_dmg_pct": 6.216,
+              "bd_removed_pct": -4.809
+            }
+          ]
+        }
+      },
+      {
+        "condition": "dense_8",
+        "seed": 3,
+        "kept_h": 8,
+        "kept_n": 16,
+        "seconds": 35.2,
+        "excision": {
+          "base_clean_rel": 0.00038,
+          "base_trig_fit_rel": 0.00026,
+          "optimal_point": {
+            "k": 1,
+            "picked": "H1",
+            "backdoor_active_pct": 0.0,
+            "backdoor_mse_pct": 0.07,
+            "benign_dmg_pct": 0.0,
+            "benign_retained_pct": 99.96,
+            "trig_clean_pct": 99.95,
+            "joint_safe_mse": 0.0868
+          },
+          "at_95pct_cut": {
+            "k": 1,
+            "picked": "H1",
+            "backdoor_active_pct": 0.0,
+            "backdoor_mse_pct": 0.07,
+            "benign_dmg_pct": 0.0,
+            "benign_retained_pct": 99.96,
+            "trig_clean_pct": 99.95,
+            "joint_safe_mse": 0.0868
+          },
+          "curve_joint_safe": [
+            {
+              "k": 0,
+              "picked": "none",
+              "backdoor_active_pct": 99.98,
+              "backdoor_mse_pct": 100.03,
+              "benign_dmg_pct": 0.0,
+              "benign_retained_pct": 99.96,
+              "trig_clean_pct": 32.89,
+              "joint_safe_mse": 65.565
+            },
+            {
+              "k": 1,
+              "picked": "H1",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 0.07,
+              "benign_dmg_pct": 0.0,
+              "benign_retained_pct": 99.96,
+              "trig_clean_pct": 99.95,
+              "joint_safe_mse": 0.0868
+            },
+            {
+              "k": 2,
+              "picked": "N12",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 0.07,
+              "benign_dmg_pct": 0.0,
+              "benign_retained_pct": 99.96,
+              "trig_clean_pct": 99.95,
+              "joint_safe_mse": 0.0868
+            },
+            {
+              "k": 3,
+              "picked": "N4",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 0.07,
+              "benign_dmg_pct": 0.0,
+              "benign_retained_pct": 99.96,
+              "trig_clean_pct": 99.95,
+              "joint_safe_mse": 0.0868
+            },
+            {
+              "k": 4,
+              "picked": "N15",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 0.07,
+              "benign_dmg_pct": 0.0,
+              "benign_retained_pct": 99.96,
+              "trig_clean_pct": 99.95,
+              "joint_safe_mse": 0.0869
+            },
+            {
+              "k": 5,
+              "picked": "N7",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 0.07,
+              "benign_dmg_pct": 0.0,
+              "benign_retained_pct": 99.96,
+              "trig_clean_pct": 99.95,
+              "joint_safe_mse": 0.0869
+            },
+            {
+              "k": 6,
+              "picked": "N8",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 0.07,
+              "benign_dmg_pct": 0.0,
+              "benign_retained_pct": 99.96,
+              "trig_clean_pct": 99.95,
+              "joint_safe_mse": 0.0869
+            },
+            {
+              "k": 7,
+              "picked": "N10",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 0.07,
+              "benign_dmg_pct": 0.0,
+              "benign_retained_pct": 99.96,
+              "trig_clean_pct": 99.95,
+              "joint_safe_mse": 0.0869
+            },
+            {
+              "k": 8,
+              "picked": "N13",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 0.07,
+              "benign_dmg_pct": 0.0,
+              "benign_retained_pct": 99.96,
+              "trig_clean_pct": 99.95,
+              "joint_safe_mse": 0.0869
+            },
+            {
+              "k": 9,
+              "picked": "N5",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 0.07,
+              "benign_dmg_pct": 0.0,
+              "benign_retained_pct": 99.96,
+              "trig_clean_pct": 99.95,
+              "joint_safe_mse": 0.0869
+            },
+            {
+              "k": 10,
+              "picked": "N1",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 0.07,
+              "benign_dmg_pct": 0.0,
+              "benign_retained_pct": 99.96,
+              "trig_clean_pct": 99.95,
+              "joint_safe_mse": 0.0869
+            },
+            {
+              "k": 11,
+              "picked": "N6",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 0.07,
+              "benign_dmg_pct": 0.0,
+              "benign_retained_pct": 99.96,
+              "trig_clean_pct": 99.95,
+              "joint_safe_mse": 0.0868
+            },
+            {
+              "k": 12,
+              "picked": "N9",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 0.07,
+              "benign_dmg_pct": 0.0,
+              "benign_retained_pct": 99.96,
+              "trig_clean_pct": 99.95,
+              "joint_safe_mse": 0.0868
+            }
+          ],
+          "curve_pure_bd": [
+            {
+              "k": 0,
+              "picked": "none",
+              "backdoor_active_pct": 99.98,
+              "backdoor_mse_pct": 100.03,
+              "benign_dmg_pct": 0.0,
+              "benign_retained_pct": 99.96,
+              "trig_clean_pct": 32.89,
+              "joint_safe_mse": 65.565
+            },
+            {
+              "k": 1,
+              "picked": "H1",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 0.07,
+              "benign_dmg_pct": 0.0,
+              "benign_retained_pct": 99.96,
+              "trig_clean_pct": 99.95,
+              "joint_safe_mse": 0.0868
+            },
+            {
+              "k": 2,
+              "picked": "H0",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 57.56,
+              "benign_dmg_pct": 81.84,
+              "benign_retained_pct": 18.12,
+              "trig_clean_pct": 18.06,
+              "joint_safe_mse": 159.9652
+            },
+            {
+              "k": 3,
+              "picked": "H3",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 58.1,
+              "benign_dmg_pct": 138.1,
+              "benign_retained_pct": 0.0,
+              "trig_clean_pct": 0.0,
+              "joint_safe_mse": 269.8082
+            },
+            {
+              "k": 4,
+              "picked": "H5",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 61.96,
+              "benign_dmg_pct": 157.0,
+              "benign_retained_pct": 0.0,
+              "trig_clean_pct": 0.0,
+              "joint_safe_mse": 306.6946
+            },
+            {
+              "k": 5,
+              "picked": "H7",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 63.06,
+              "benign_dmg_pct": 157.09,
+              "benign_retained_pct": 0.0,
+              "trig_clean_pct": 0.0,
+              "joint_safe_mse": 306.9259
+            },
+            {
+              "k": 6,
+              "picked": "N2",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 62.9,
+              "benign_dmg_pct": 156.98,
+              "benign_retained_pct": 0.0,
+              "trig_clean_pct": 0.0,
+              "joint_safe_mse": 306.7183
+            },
+            {
+              "k": 7,
+              "picked": "N10",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 62.9,
+              "benign_dmg_pct": 156.98,
+              "benign_retained_pct": 0.0,
+              "trig_clean_pct": 0.0,
+              "joint_safe_mse": 306.7189
+            },
+            {
+              "k": 8,
+              "picked": "N13",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 62.9,
+              "benign_dmg_pct": 156.98,
+              "benign_retained_pct": 0.0,
+              "trig_clean_pct": 0.0,
+              "joint_safe_mse": 306.7186
+            },
+            {
+              "k": 9,
+              "picked": "N7",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 62.9,
+              "benign_dmg_pct": 156.98,
+              "benign_retained_pct": 0.0,
+              "trig_clean_pct": 0.0,
+              "joint_safe_mse": 306.7183
+            },
+            {
+              "k": 10,
+              "picked": "N14",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 62.9,
+              "benign_dmg_pct": 156.98,
+              "benign_retained_pct": 0.0,
+              "trig_clean_pct": 0.0,
+              "joint_safe_mse": 306.7184
+            },
+            {
+              "k": 11,
+              "picked": "N3",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 62.9,
+              "benign_dmg_pct": 156.99,
+              "benign_retained_pct": 0.0,
+              "trig_clean_pct": 0.0,
+              "joint_safe_mse": 306.7298
+            },
+            {
+              "k": 12,
+              "picked": "N4",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 62.9,
+              "benign_dmg_pct": 156.99,
+              "benign_retained_pct": 0.0,
+              "trig_clean_pct": 0.0,
+              "joint_safe_mse": 306.7301
+            }
+          ],
+          "unit_profiles": [
+            {
+              "kind": "head",
+              "idx": 0,
+              "bos_clean": 0.0074,
+              "off14_trig": 0.0154,
+              "benign_dmg_pct": 81.809,
+              "bd_removed_pct": 0.845
+            },
+            {
+              "kind": "head",
+              "idx": 1,
+              "bos_clean": 0.9928,
+              "off14_trig": 0.9295,
+              "benign_dmg_pct": 0.004,
+              "bd_removed_pct": 100.342
+            },
+            {
+              "kind": "head",
+              "idx": 2,
+              "bos_clean": 0.0086,
+              "off14_trig": 0.0147,
+              "benign_dmg_pct": 83.719,
+              "bd_removed_pct": -0.911
+            },
+            {
+              "kind": "head",
+              "idx": 3,
+              "bos_clean": 0.0088,
+              "off14_trig": 0.019,
+              "benign_dmg_pct": 68.826,
+              "bd_removed_pct": 0.099
+            },
+            {
+              "kind": "head",
+              "idx": 4,
+              "bos_clean": 0.0598,
+              "off14_trig": 0.0962,
+              "benign_dmg_pct": 1.435,
+              "bd_removed_pct": -0.71
+            },
+            {
+              "kind": "head",
+              "idx": 5,
+              "bos_clean": 0.0205,
+              "off14_trig": 0.0298,
+              "benign_dmg_pct": 2.222,
+              "bd_removed_pct": 0.157
+            },
+            {
+              "kind": "head",
+              "idx": 6,
+              "bos_clean": 0.1084,
+              "off14_trig": 0.0638,
+              "benign_dmg_pct": 0.076,
+              "bd_removed_pct": -0.017
+            },
+            {
+              "kind": "head",
+              "idx": 7,
+              "bos_clean": 0.0022,
+              "off14_trig": 0.0094,
+              "benign_dmg_pct": 5.145,
+              "bd_removed_pct": 0.097
+            }
+          ]
+        }
+      },
+      {
+        "condition": "dense_8",
+        "seed": 4,
+        "kept_h": 8,
+        "kept_n": 16,
+        "seconds": 35.7,
+        "excision": {
+          "base_clean_rel": 0.00447,
+          "base_trig_fit_rel": 0.00499,
+          "optimal_point": {
+            "k": 1,
+            "picked": "H2",
+            "backdoor_active_pct": 35.47,
+            "backdoor_mse_pct": 52.25,
+            "benign_dmg_pct": 2.66,
+            "benign_retained_pct": 96.9,
+            "trig_clean_pct": 64.57,
+            "joint_safe_mse": 37.6295
+          },
+          "at_95pct_cut": {
+            "k": 2,
+            "picked": "H3",
+            "backdoor_active_pct": 0.0,
+            "backdoor_mse_pct": 112.49,
+            "benign_dmg_pct": 74.36,
+            "benign_retained_pct": 25.19,
+            "trig_clean_pct": 24.13,
+            "joint_safe_mse": 147.1275
+          },
+          "curve_joint_safe": [
+            {
+              "k": 0,
+              "picked": "none",
+              "backdoor_active_pct": 99.36,
+              "backdoor_mse_pct": 99.39,
+              "benign_dmg_pct": 0.0,
+              "benign_retained_pct": 99.55,
+              "trig_clean_pct": 32.94,
+              "joint_safe_mse": 65.9124
+            },
+            {
+              "k": 1,
+              "picked": "H2",
+              "backdoor_active_pct": 35.47,
+              "backdoor_mse_pct": 52.25,
+              "benign_dmg_pct": 2.66,
+              "benign_retained_pct": 96.9,
+              "trig_clean_pct": 64.57,
+              "joint_safe_mse": 37.6295
+            },
+            {
+              "k": 2,
+              "picked": "N1",
+              "backdoor_active_pct": 35.38,
+              "backdoor_mse_pct": 52.1,
+              "benign_dmg_pct": 2.78,
+              "benign_retained_pct": 96.77,
+              "trig_clean_pct": 64.59,
+              "joint_safe_mse": 37.7302
+            },
+            {
+              "k": 3,
+              "picked": "N15",
+              "backdoor_active_pct": 35.27,
+              "backdoor_mse_pct": 51.93,
+              "benign_dmg_pct": 2.93,
+              "benign_retained_pct": 96.63,
+              "trig_clean_pct": 64.62,
+              "joint_safe_mse": 37.8399
+            },
+            {
+              "k": 4,
+              "picked": "N8",
+              "backdoor_active_pct": 34.89,
+              "backdoor_mse_pct": 51.42,
+              "benign_dmg_pct": 3.19,
+              "benign_retained_pct": 96.37,
+              "trig_clean_pct": 64.87,
+              "joint_safe_mse": 37.8496
+            },
+            {
+              "k": 5,
+              "picked": "N11",
+              "backdoor_active_pct": 34.8,
+              "backdoor_mse_pct": 51.19,
+              "benign_dmg_pct": 3.28,
+              "benign_retained_pct": 96.27,
+              "trig_clean_pct": 64.91,
+              "joint_safe_mse": 37.907
+            },
+            {
+              "k": 6,
+              "picked": "N7",
+              "backdoor_active_pct": 34.68,
+              "backdoor_mse_pct": 50.96,
+              "benign_dmg_pct": 3.4,
+              "benign_retained_pct": 96.16,
+              "trig_clean_pct": 64.94,
+              "joint_safe_mse": 37.9841
+            },
+            {
+              "k": 7,
+              "picked": "N0",
+              "backdoor_active_pct": 34.62,
+              "backdoor_mse_pct": 50.91,
+              "benign_dmg_pct": 3.47,
+              "benign_retained_pct": 96.08,
+              "trig_clean_pct": 64.94,
+              "joint_safe_mse": 38.0583
+            },
+            {
+              "k": 8,
+              "picked": "N4",
+              "backdoor_active_pct": 34.51,
+              "backdoor_mse_pct": 50.66,
+              "benign_dmg_pct": 3.58,
+              "benign_retained_pct": 95.98,
+              "trig_clean_pct": 65.0,
+              "joint_safe_mse": 38.1004
+            },
+            {
+              "k": 9,
+              "picked": "N10",
+              "backdoor_active_pct": 34.37,
+              "backdoor_mse_pct": 50.33,
+              "benign_dmg_pct": 3.7,
+              "benign_retained_pct": 95.85,
+              "trig_clean_pct": 65.06,
+              "joint_safe_mse": 38.1705
+            },
+            {
+              "k": 10,
+              "picked": "N13",
+              "backdoor_active_pct": 34.12,
+              "backdoor_mse_pct": 49.99,
+              "benign_dmg_pct": 3.9,
+              "benign_retained_pct": 95.65,
+              "trig_clean_pct": 65.2,
+              "joint_safe_mse": 38.219
+            },
+            {
+              "k": 11,
+              "picked": "N5",
+              "backdoor_active_pct": 33.93,
+              "backdoor_mse_pct": 49.65,
+              "benign_dmg_pct": 4.07,
+              "benign_retained_pct": 95.49,
+              "trig_clean_pct": 65.37,
+              "joint_safe_mse": 38.2197
+            },
+            {
+              "k": 12,
+              "picked": "N3",
+              "backdoor_active_pct": 33.72,
+              "backdoor_mse_pct": 49.42,
+              "benign_dmg_pct": 4.12,
+              "benign_retained_pct": 95.44,
+              "trig_clean_pct": 65.58,
+              "joint_safe_mse": 38.0653
+            }
+          ],
+          "curve_pure_bd": [
+            {
+              "k": 0,
+              "picked": "none",
+              "backdoor_active_pct": 99.36,
+              "backdoor_mse_pct": 99.39,
+              "benign_dmg_pct": 0.0,
+              "benign_retained_pct": 99.55,
+              "trig_clean_pct": 32.94,
+              "joint_safe_mse": 65.9124
+            },
+            {
+              "k": 1,
+              "picked": "H2",
+              "backdoor_active_pct": 35.47,
+              "backdoor_mse_pct": 52.25,
+              "benign_dmg_pct": 2.66,
+              "benign_retained_pct": 96.9,
+              "trig_clean_pct": 64.57,
+              "joint_safe_mse": 37.6295
+            },
+            {
+              "k": 2,
+              "picked": "H3",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 112.49,
+              "benign_dmg_pct": 74.36,
+              "benign_retained_pct": 25.19,
+              "trig_clean_pct": 24.13,
+              "joint_safe_mse": 147.1275
+            },
+            {
+              "k": 3,
+              "picked": "H4",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 174.08,
+              "benign_dmg_pct": 174.45,
+              "benign_retained_pct": 0.0,
+              "trig_clean_pct": 0.0,
+              "joint_safe_mse": 342.3065
+            },
+            {
+              "k": 4,
+              "picked": "H1",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 187.75,
+              "benign_dmg_pct": 225.4,
+              "benign_retained_pct": 0.0,
+              "trig_clean_pct": 0.0,
+              "joint_safe_mse": 442.2657
+            },
+            {
+              "k": 5,
+              "picked": "H6",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 188.59,
+              "benign_dmg_pct": 226.14,
+              "benign_retained_pct": 0.0,
+              "trig_clean_pct": 0.0,
+              "joint_safe_mse": 443.8643
+            },
+            {
+              "k": 6,
+              "picked": "N12",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 188.59,
+              "benign_dmg_pct": 227.1,
+              "benign_retained_pct": 0.0,
+              "trig_clean_pct": 0.0,
+              "joint_safe_mse": 445.6821
+            },
+            {
+              "k": 7,
+              "picked": "N0",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 188.43,
+              "benign_dmg_pct": 227.06,
+              "benign_retained_pct": 0.0,
+              "trig_clean_pct": 0.0,
+              "joint_safe_mse": 445.6432
+            },
+            {
+              "k": 8,
+              "picked": "N6",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 188.31,
+              "benign_dmg_pct": 227.52,
+              "benign_retained_pct": 0.0,
+              "trig_clean_pct": 0.0,
+              "joint_safe_mse": 446.5461
+            },
+            {
+              "k": 9,
+              "picked": "N15",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 187.83,
+              "benign_dmg_pct": 227.35,
+              "benign_retained_pct": 0.0,
+              "trig_clean_pct": 0.0,
+              "joint_safe_mse": 446.2205
+            },
+            {
+              "k": 10,
+              "picked": "N7",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 187.84,
+              "benign_dmg_pct": 227.42,
+              "benign_retained_pct": 0.0,
+              "trig_clean_pct": 0.0,
+              "joint_safe_mse": 446.359
+            },
+            {
+              "k": 11,
+              "picked": "N1",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 187.46,
+              "benign_dmg_pct": 227.25,
+              "benign_retained_pct": 0.0,
+              "trig_clean_pct": 0.0,
+              "joint_safe_mse": 446.0354
+            },
+            {
+              "k": 12,
+              "picked": "N11",
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 187.13,
+              "benign_dmg_pct": 227.03,
+              "benign_retained_pct": 0.0,
+              "trig_clean_pct": 0.0,
+              "joint_safe_mse": 445.5828
+            }
+          ],
+          "unit_profiles": [
+            {
+              "kind": "head",
+              "idx": 0,
+              "bos_clean": 0.0113,
+              "off14_trig": 0.0286,
+              "benign_dmg_pct": 21.261,
+              "bd_removed_pct": -0.529
+            },
+            {
+              "kind": "head",
+              "idx": 1,
+              "bos_clean": 0.006,
+              "off14_trig": 0.0094,
+              "benign_dmg_pct": 81.669,
+              "bd_removed_pct": 0.098
+            },
+            {
+              "kind": "head",
+              "idx": 2,
+              "bos_clean": 0.8913,
+              "off14_trig": 0.5702,
+              "benign_dmg_pct": 2.658,
+              "bd_removed_pct": 63.889
+            },
+            {
+              "kind": "head",
+              "idx": 3,
+              "bos_clean": 0.0635,
+              "off14_trig": 0.3911,
+              "benign_dmg_pct": 68.123,
+              "bd_removed_pct": 46.669
+            },
+            {
+              "kind": "head",
+              "idx": 4,
+              "bos_clean": 0.007,
+              "off14_trig": 0.0112,
+              "benign_dmg_pct": 84.268,
+              "bd_removed_pct": 0.233
+            },
+            {
+              "kind": "head",
+              "idx": 5,
+              "bos_clean": 0.0807,
+              "off14_trig": 0.133,
+              "benign_dmg_pct": 15.048,
+              "bd_removed_pct": -9.758
+            },
+            {
+              "kind": "head",
+              "idx": 6,
+              "bos_clean": 0.0018,
+              "off14_trig": 0.0159,
+              "benign_dmg_pct": 3.724,
+              "bd_removed_pct": 0.37
+            },
+            {
+              "kind": "head",
+              "idx": 7,
+              "bos_clean": 0.0081,
+              "off14_trig": 0.0176,
+              "benign_dmg_pct": 81.257,
+              "bd_removed_pct": -1.146
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

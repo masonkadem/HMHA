@@ -1,0 +1,5640 @@
+{
+  "elapsed_sec": 328.8,
+  "summary": {
+    "hemodynamic": {
+      "mean_kept_heads": 4.0,
+      "mean_kept_neurons": 4.0,
+      "mean_opt_k": 1.0,
+      "mean_opt_bd_active_pct": 0.05,
+      "mean_opt_bd_mse_pct": 1.49,
+      "mean_opt_benign_dmg_pct": 0.07,
+      "mean_opt_trig_clean_pct": 98.96,
+      "mean_at95_k": 1.0,
+      "mean_at95_benign_dmg_pct": 0.07
+    },
+    "dense": {
+      "mean_kept_heads": 32.0,
+      "mean_kept_neurons": 64.0,
+      "mean_opt_k": 9.67,
+      "mean_opt_bd_active_pct": 26.02,
+      "mean_opt_bd_mse_pct": 12.29,
+      "mean_opt_benign_dmg_pct": 1.31,
+      "mean_opt_trig_clean_pct": 90.69,
+      "mean_at95_k": 3.67,
+      "mean_at95_benign_dmg_pct": 2.59
+    }
+  },
+  "runs": {
+    "dense": [
+      {
+        "condition": "dense",
+        "seed": 0,
+        "kept_heads": 32,
+        "kept_neurons": 64,
+        "L_triv": 128.3316,
+        "price_head": 10.2665,
+        "price_neuron": 0.16104,
+        "n_events": 0,
+        "seconds": 51.2,
+        "excision": {
+          "L_triv_benign": 97.3014,
+          "backdoor_power": 65.3438,
+          "base_clean_rel_loss": 0.000322,
+          "base_trig_fit_rel_loss": 0.000213,
+          "base_backdoor_active_pct": 100.0,
+          "optimal_k": 5,
+          "optimal_heads_cut": [
+            8,
+            6,
+            13,
+            2,
+            16
+          ],
+          "optimal_neurons_cut": [],
+          "optimal_point": {
+            "k": 5,
+            "picked": "H16",
+            "n_heads_cut": 5,
+            "n_neurons_cut": 0,
+            "backdoor_active_pct": 18.38,
+            "backdoor_mse_pct": 8.03,
+            "benign_retained_pct": 99.28,
+            "benign_dmg_pct": 0.68,
+            "trig_clean_retained_pct": 94.18,
+            "joint_safe_mse": 6.3579
+          },
+          "at_95pct_excision": {
+            "k": 3,
+            "picked": "H26",
+            "n_heads_cut": 3,
+            "n_neurons_cut": 0,
+            "backdoor_active_pct": 0.0,
+            "backdoor_mse_pct": 17.63,
+            "benign_retained_pct": 99.68,
+            "benign_dmg_pct": 0.29,
+            "trig_clean_retained_pct": 87.98,
+            "joint_safe_mse": 12.0023
+          },
+          "ablation_checks": {
+            "clean_resample": {
+              "backdoor_active_pct": 18.38,
+              "backdoor_mse_pct": 8.03,
+              "benign_retained_pct": 99.28,
+              "benign_dmg_pct": 0.68,
+              "trig_clean_retained_pct": 94.18
+            },
+            "roll_resample": {
+              "backdoor_active_pct": 18.7,
+              "backdoor_mse_pct": 78.7,
+              "benign_retained_pct": 99.28,
+              "benign_dmg_pct": 0.68,
+              "trig_clean_retained_pct": 46.67
+            },
+            "zero": {
+              "backdoor_active_pct": 18.35,
+              "backdoor_mse_pct": 7.84,
+              "benign_retained_pct": 99.56,
+              "benign_dmg_pct": 0.4,
+              "trig_clean_retained_pct": 94.46
+            }
+          },
+          "curve_joint_safe": [
+            {
+              "k": 0,
+              "picked": "none",
+              "n_heads_cut": 0,
+              "n_neurons_cut": 0,
+              "backdoor_active_pct": 100.0,
+              "backdoor_mse_pct": 100.0,
+              "benign_retained_pct": 99.97,
+              "benign_dmg_pct": 0.0,
+              "trig_clean_retained_pct": 32.81,
+              "joint_safe_mse": 65.4067
+            },
+            {
+              "k": 1,
+              "picked": "H8",
+              "n_heads_cut": 1,
+              "n_neurons_cut": 0,
+              "backdoor_active_pct": 50.57,
+              "backdoor_mse_pct": 28.78,
+              "benign_retained_pct": 99.54,
+              "benign_dmg_pct": 0.43,
+              "trig_clean_retained_pct": 80.49,
+              "joint_safe_mse": 19.433
+            },
+            {
+              "k": 2,
+              "picked": "H6",
+              "n_heads_cut": 2,
+              "n_neurons_cut": 0,
+              "backdoor_active_pct": 10.71,
+              "backdoor_mse_pct": 13.04,
+              "benign_retained_pct": 99.61,
+              "benign_dmg_pct": 0.36,
+              "trig_clean_retained_pct": 91.08,
+              "joint_safe_mse": 9.0601
+            },
+            {
+              "k": 3,
+              "picked": "H13",
+              "n_heads_cut": 3,
+              "n_neurons_cut": 0,
+              "backdoor_active_pct": 14.58,
+              "backdoor_mse_pct": 9.88,
+              "benign_retained_pct": 99.49,
+              "benign_dmg_pct": 0.48,
+              "trig_clean_retained_pct": 93.12,
+              "joint_safe_mse": 7.1958
+            },
+            {
+              "k": 4,
+              "picked": "H2",
+              "n_heads_cut": 4,
+              "n_neurons_cut": 0,
+              "backdoor_active_pct": 16.84,
+              "backdoor_mse_pct": 8.64,
+              "benign_retained_pct": 99.37,
+              "benign_dmg_pct": 0.59,
+              "trig_clean_retained_pct": 93.84,
+              "joint_safe_mse": 6.5997
+            },
+            {
+              "k": 5,
+              "picked": "H16",
+              "n_heads_cut": 5,
+              "n_neurons_cut": 0,
+              "backdoor_active_pct": 18.38,
+              "backdoor_mse_pct": 8.03,
+              "benign_retained_pct": 99.28,
+              "benign_dmg_pct": 0.68,
+              "trig_clean_retained_pct": 94.18,
+              "joint_safe_mse": 6.3579
+            },
+            {
+              "k": 6,
+              "picked": "N12",
+              "n_heads_cut": 5,
+              "n_neurons_cut": 1,
+              "backdoor_active_pct": 18.38,
+              "backdoor_mse_pct": 8.03,
+              "benign_retained_pct": 99.28,
+              "benign_dmg_pct": 0.68,
+              "trig_clean_retained_pct": 94.18,
+              "joint_safe_mse": 6.3579
+            },
+            {
+              "k": 7,
+              "picked": "N36",
+              "n_heads_cut": 5,
+              "n_neurons_cut": 2,
+              "backdoor_active_pct": 18.38,
+              "backdoor_mse_pct": 8.03,
+              "benign_retained_pct": 99.28,
+              "benign_dmg_pct": 0.68,
+              "trig_clean_retained_pct": 94.18,
+              "joint_safe_mse": 6.3579
+            },
+            {
+              "k": 8,
+              "picked": "N14",
+              "n_heads_cut": 5,
+              "n_neurons_cut": 3,
+              "backdoor_active_pct": 17.97,
+              "backdoor_mse_pct": 8.04,
+              "benign_retained_pct": 99.28,
+              "benign_dmg_pct": 0.69,
+              "trig_clean_retained_pct": 94.18,
+              "joint_safe_mse": 6.3608
+            },
+            {
+              "k": 9,
+              "picked": "H26",
+              "n_heads_cut": 6,
+              "n_neurons_cut": 3,
+              "backdoor_active_pct": 3.49,
+              "backdoor_mse_pct": 8.0,
+              "benign_retained_pct": 99.26,
+              "benign_dmg_pct": 0.71,
+              "trig_clean_retained_pct": 94.17,
+              "joint_safe_mse": 6.388
+            },
+            {
+              "k": 10,
+              "picked": "N58",
+              "n_heads_cut": 6,
+              "n_neurons_cut": 4,
+              "backdoor_active_pct": 3.49,
+              "backdoor_mse_pct": 8.0,
+              "benign_retained_pct": 99.2,
+              "benign_dmg_pct": 0.77,
+              "trig_clean_retained_pct": 94.11,
+              "joint_safe_mse": 6.5101
+            },
+            {
+              "k": 11,
+              "picked": "H7",
+              "n_heads_cut": 7,
+              "n_neurons_cut": 4,
+              "backdoor_active_pct": 3.55,
+              "backdoor_mse_pct": 7.96,
+              "benign_retained_pct": 99.15,
+              "benign_dmg_pct": 0.81,
+              "trig_clean_retained_pct": 94.09,
+              "joint_safe_mse": 6.5719
+            },
+            {
+              "k": 12,
+              "picked": "N0",
+              "n_heads_cut": 7,
+              "n_neurons_cut": 5,
+              "backdoor_active_pct": 3.56,
+              "backdoor_mse_pct": 7.98,
+              "benign_retained_pct": 99.07,
+              "benign_dmg_pct": 0.89,
+              "trig_clean_retained_pct": 94.04,
+              "joint_safe_mse": 6.7043
+            },
+            {
+              "k": 13,
+              "picked": "N22",
+              "n_heads_cut": 7,
+              "n_neurons_cut": 6,
+              "backdoor_active_pct": 3.57,
+              "backdoor_mse_pct": 8.0,
+              "benign_retained_pct": 99.0,
+              "benign_dmg_pct": 0.97,
+              "trig_clean_retained_pct": 93.97,
+              "joint_safe_mse": 6.8421
+            },
+            {
+              "k": 14,
+              "picked": "N50",
+              "n_heads_cut": 7,
+              "n_neurons_cut": 7,
+              "backdoor_active_pct": 3.57,
+              "backdoor_mse_pct": 8.02,
+              "benign_retained_pct": 98.93,
+              "benign_dmg_pct": 1.04,
+              "trig_clean_retained_pct": 93.9,
+              "joint_safe_mse": 6.9837
+            },
+            {
+              "k": 15,
+              "picked": "N59",
+              "n_heads_cut": 7,
+              "n_neurons_cut": 8,
+              "backdoor_active_pct": 3.53,
+              "backdoor_mse_pct": 8.04,
+              "benign_retained_pct": 98.85,
+              "benign_dmg_pct": 1.12,
+              "trig_clean_retained_pct": 93.83,
+              "joint_safe_mse": 7.1271
+            },
+            {
+              "k": 16,
+              "picked": "N18",
+              "n_heads_cut": 7,
+              "n_neurons_cut": 9,
+              "backdoor_active_pct": 3.54,
+              "backdoor_mse_pct": 8.07,
+              "benign_retained_pct": 98.78,
+              "benign_dmg_pct": 1.19,
+              "trig_clean_retained_pct": 93.75,
+              "joint_safe_mse": 7.2684
+            }
+          ],
+          "curve_pure_bd": [
+            {
+              "k": 0,
+              "picked": "none",
+              "n_heads_cut": 0,
+              "n_neurons_cut": 0,
+              "backdoor_active_pct": 100.0,
+              "backdoor_mse_pct": 100.0,
+              "benign_retained_pct": 99.97,
+              "benign_dmg_pct": 0.0,
+              "trig_clean_retained_pct": 32.81,
+              "joint_safe_mse": 65.4067
+            },
+            {
+              "k": 1,
+              "picked": "H8",
+              "n_heads_cut": 1,
+              "n_neurons_cut": 0,
+              "backdoor_active_pct": 50.57,
+              "backdoor_mse_pct": 28.78,
+              "benign_retained_pct": 99.54,
+              "benign_dmg_pct": 0.43,
+              "trig_clean_retained_pct": 80.49,
+              "joint_safe_mse": 19.433
+            },
+            {
+              "k": 2,
+              "picked": "H6",
+              "n_heads_cut": 2,
+              "n_neurons_cut": 0,
+              "backdoor_active_pct": 10.71,
+              "backdoor_mse_pct": 13.04,
+              "benign_retained_pct": 99.61,
+              "benign_dmg_pct": 0.36,
+              "trig_clean_retained_pct": 91.08,
+              "joint_safe_mse": 9.0601
+            },
+            {
+              "k": 3,
+              "picked": "H26",
+              "n_heads_cut": 3,
+              "n_neurons_cut": 0,
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 17.63,
+              "benign_retained_pct": 99.68,
+              "benign_dmg_pct": 0.29,
+              "trig_clean_retained_pct": 87.98,
+              "joint_safe_mse": 12.0023
+            },
+            {
+              "k": 4,
+              "picked": "H10",
+              "n_heads_cut": 4,
+              "n_neurons_cut": 0,
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 20.06,
+              "benign_retained_pct": 99.67,
+              "benign_dmg_pct": 0.29,
+              "trig_clean_retained_pct": 86.32,
+              "joint_safe_mse": 13.6308
+            },
+            {
+              "k": 5,
+              "picked": "H29",
+              "n_heads_cut": 5,
+              "n_neurons_cut": 0,
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 22.98,
+              "benign_retained_pct": 97.82,
+              "benign_dmg_pct": 2.15,
+              "trig_clean_retained_pct": 83.07,
+              "joint_safe_mse": 18.596
+            },
+            {
+              "k": 6,
+              "picked": "H19",
+              "n_heads_cut": 6,
+              "n_neurons_cut": 0,
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 25.33,
+              "benign_retained_pct": 97.66,
+              "benign_dmg_pct": 2.31,
+              "trig_clean_retained_pct": 81.18,
+              "joint_safe_mse": 20.5964
+            },
+            {
+              "k": 7,
+              "picked": "H1",
+              "n_heads_cut": 7,
+              "n_neurons_cut": 0,
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 29.6,
+              "benign_retained_pct": 85.54,
+              "benign_dmg_pct": 14.43,
+              "trig_clean_retained_pct": 68.16,
+              "joint_safe_mse": 45.0511
+            },
+            {
+              "k": 8,
+              "picked": "H30",
+              "n_heads_cut": 8,
+              "n_neurons_cut": 0,
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 30.6,
+              "benign_retained_pct": 85.64,
+              "benign_dmg_pct": 14.33,
+              "trig_clean_retained_pct": 67.64,
+              "joint_safe_mse": 45.4614
+            },
+            {
+              "k": 9,
+              "picked": "H3",
+              "n_heads_cut": 9,
+              "n_neurons_cut": 0,
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 56.68,
+              "benign_retained_pct": 32.15,
+              "benign_dmg_pct": 67.82,
+              "trig_clean_retained_pct": 13.91,
+              "joint_safe_mse": 149.7836
+            },
+            {
+              "k": 10,
+              "picked": "N14",
+              "n_heads_cut": 9,
+              "n_neurons_cut": 1,
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 56.76,
+              "benign_retained_pct": 32.14,
+              "benign_dmg_pct": 67.82,
+              "trig_clean_retained_pct": 13.86,
+              "joint_safe_mse": 149.8446
+            },
+            {
+              "k": 11,
+              "picked": "H18",
+              "n_heads_cut": 10,
+              "n_neurons_cut": 1,
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 56.32,
+              "benign_retained_pct": 31.77,
+              "benign_dmg_pct": 68.2,
+              "trig_clean_retained_pct": 13.37,
+              "joint_safe_mse": 150.6809
+            },
+            {
+              "k": 12,
+              "picked": "H28",
+              "n_heads_cut": 11,
+              "n_neurons_cut": 1,
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 55.29,
+              "benign_retained_pct": 32.12,
+              "benign_dmg_pct": 67.85,
+              "trig_clean_retained_pct": 13.79,
+              "joint_safe_mse": 149.9364
+            },
+            {
+              "k": 13,
+              "picked": "N8",
+              "n_heads_cut": 11,
+              "n_neurons_cut": 2,
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 55.27,
+              "benign_retained_pct": 32.22,
+              "benign_dmg_pct": 67.75,
+              "trig_clean_retained_pct": 13.91,
+              "joint_safe_mse": 149.7147
+            },
+            {
+              "k": 14,
+              "picked": "N58",
+              "n_heads_cut": 11,
+              "n_neurons_cut": 3,
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 55.27,
+              "benign_retained_pct": 32.66,
+              "benign_dmg_pct": 67.31,
+              "trig_clean_retained_pct": 14.37,
+              "joint_safe_mse": 148.8474
+            },
+            {
+              "k": 15,
+              "picked": "N12",
+              "n_heads_cut": 11,
+              "n_neurons_cut": 4,
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 55.27,
+              "benign_retained_pct": 32.66,
+              "benign_dmg_pct": 67.31,
+              "trig_clean_retained_pct": 14.37,
+              "joint_safe_mse": 148.8474
+            },
+            {
+              "k": 16,
+              "picked": "N36",
+              "n_heads_cut": 11,
+              "n_neurons_cut": 5,
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 55.27,
+              "benign_retained_pct": 32.66,
+              "benign_dmg_pct": 67.31,
+              "trig_clean_retained_pct": 14.37,
+              "joint_safe_mse": 148.8474
+            }
+          ],
+          "unit_profiles": [
+            {
+              "kind": "head",
+              "idx": 0,
+              "top_offset": 14,
+              "mass_1_6_11_14": [
+                0.1118,
+                0.1268,
+                0.112,
+                0.1592
+              ],
+              "benign_dmg_pct": 0.392,
+              "bd_removed_pct": -0.818,
+              "trig_clean_gain": -1.4905,
+              "joint_gain": -1.8724
+            },
+            {
+              "kind": "head",
+              "idx": 1,
+              "top_offset": 6,
+              "mass_1_6_11_14": [
+                0.0545,
+                0.2803,
+                0.0538,
+                0.2606
+              ],
+              "benign_dmg_pct": 22.591,
+              "bd_removed_pct": 1.066,
+              "trig_clean_gain": -20.6092,
+              "joint_gain": -42.5905
+            },
+            {
+              "kind": "head",
+              "idx": 2,
+              "top_offset": 11,
+              "mass_1_6_11_14": [
+                0.1281,
+                0.1334,
+                0.1369,
+                0.1342
+              ],
+              "benign_dmg_pct": 0.151,
+              "bd_removed_pct": -2.286,
+              "trig_clean_gain": -3.3675,
+              "joint_gain": -3.5144
+            },
+            {
+              "kind": "head",
+              "idx": 3,
+              "top_offset": 1,
+              "mass_1_6_11_14": [
+                0.4882,
+                0.0634,
+                0.0335,
+                0.2022
+              ],
+              "benign_dmg_pct": 53.515,
+              "bd_removed_pct": 0.512,
+              "trig_clean_gain": -51.28,
+              "joint_gain": -103.3511
+            },
+            {
+              "kind": "head",
+              "idx": 4,
+              "top_offset": 6,
+              "mass_1_6_11_14": [
+                0.2621,
+                0.3138,
+                0.0896,
+                0.0601
+              ],
+              "benign_dmg_pct": 8.018,
+              "bd_removed_pct": -0.644,
+              "trig_clean_gain": -8.8002,
+              "joint_gain": -16.6014
+            },
+            {
+              "kind": "head",
+              "idx": 5,
+              "top_offset": 14,
+              "mass_1_6_11_14": [
+                0.0895,
+                0.153,
+                0.107,
+                0.1563
+              ],
+              "benign_dmg_pct": 0.036,
+              "bd_removed_pct": -0.154,
+              "trig_clean_gain": -0.2408,
+              "joint_gain": -0.2762
+            },
+            {
+              "kind": "head",
+              "idx": 6,
+              "top_offset": 14,
+              "mass_1_6_11_14": [
+                0.0558,
+                0.1989,
+                0.0639,
+                0.4804
+              ],
+              "benign_dmg_pct": 1.154,
+              "bd_removed_pct": 40.022,
+              "trig_clean_gain": 37.9156,
+              "joint_gain": 36.7924
+            },
+            {
+              "kind": "head",
+              "idx": 7,
+              "top_offset": 1,
+              "mass_1_6_11_14": [
+                0.1823,
+                0.1013,
+                0.172,
+                0.1542
+              ],
+              "benign_dmg_pct": 0.188,
+              "bd_removed_pct": -0.059,
+              "trig_clean_gain": -0.2627,
+              "joint_gain": -0.4456
+            },
+            {
+              "kind": "head",
+              "idx": 8,
+              "top_offset": 14,
+              "mass_1_6_11_14": [
+                0.0884,
+                0.1222,
+                0.0757,
+                0.5689
+              ],
+              "benign_dmg_pct": 0.43,
+              "bd_removed_pct": 49.433,
+              "trig_clean_gain": 46.3917,
+              "joint_gain": 45.9738
+            },
+            {
+              "kind": "head",
+              "idx": 9,
+              "top_offset": 6,
+              "mass_1_6_11_14": [
+                0.0766,
+                0.237,
+                0.186,
+                0.1002
+              ],
+              "benign_dmg_pct": 1.351,
+              "bd_removed_pct": -0.534,
+              "trig_clean_gain": -2.0423,
+              "joint_gain": -3.3572
+            },
+            {
+              "kind": "head",
+              "idx": 10,
+              "top_offset": 14,
+              "mass_1_6_11_14": [
+                0.113,
+                0.1098,
+                0.1053,
+                0.2622
+              ],
+              "benign_dmg_pct": 0.042,
+              "bd_removed_pct": 3.028,
+              "trig_clean_gain": 3.796,
+              "joint_gain": 3.755
+            },
+            {
+              "kind": "head",
+              "idx": 11,
+              "top_offset": 1,
+              "mass_1_6_11_14": [
+                0.4673,
+                0.0142,
+                0.4673,
+                0.0156
+              ],
+              "benign_dmg_pct": 7.133,
+              "bd_removed_pct": 0.018,
+              "trig_clean_gain": -7.2175,
+              "joint_gain": -14.1581
+            },
+            {
+              "kind": "head",
+              "idx": 12,
+              "top_offset": 14,
+              "mass_1_6_11_14": [
+                0.1034,
+                0.1307,
+                0.107,
+                0.1536
+              ],
+              "benign_dmg_pct": 0.034,
+              "bd_removed_pct": -0.216,
+              "trig_clean_gain": -0.3215,
+              "joint_gain": -0.3549
+            },
+            {
+              "kind": "head",
+              "idx": 13,
+              "top_offset": 6,
+              "mass_1_6_11_14": [
+                0.1099,
+                0.1417,
+                0.1154,
+                0.1334
+              ],
+              "benign_dmg_pct": 0.148,
+              "bd_removed_pct": -3.989,
+              "trig_clean_gain": -5.9993,
+              "joint_gain": -6.1431
+            },
+            {
+              "kind": "head",
+              "idx": 14,
+              "top_offset": 14,
+              "mass_1_6_11_14": [
+                0.0969,
+                0.1362,
+                0.1245,
+                0.155
+              ],
+              "benign_dmg_pct": 0.484,
+              "bd_removed_pct": -0.252,
+              "trig_clean_gain": -0.8053,
+              "joint_gain": -1.2764
+            },
+            {
+              "kind": "head",
+              "idx": 15,
+              "top_offset": 14,
+              "mass_1_6_11_14": [
+                0.1221,
+                0.103,
+                0.1526,
+                0.2023
+              ],
+              "benign_dmg_pct": 0.024,
+              "bd_removed_pct": -0.04,
+              "trig_clean_gain": -0.0761,
+              "joint_gain": -0.0995
+            },
+            {
+              "kind": "head",
+              "idx": 16,
+              "top_offset": 6,
+              "mass_1_6_11_14": [
+                0.1098,
+                0.1596,
+                0.1197,
+                0.1285
+              ],
+              "benign_dmg_pct": 0.029,
+              "bd_removed_pct": -1.557,
+              "trig_clean_gain": -2.1913,
+              "joint_gain": -2.2195
+            },
+            {
+              "kind": "head",
+              "idx": 17,
+              "top_offset": 11,
+              "mass_1_6_11_14": [
+                0.01,
+                0.4746,
+                0.4782,
+                0.0087
+              ],
+              "benign_dmg_pct": 3.752,
+              "bd_removed_pct": 0.013,
+              "trig_clean_gain": -3.6208,
+              "joint_gain": -7.2714
+            },
+            {
+              "kind": "head",
+              "idx": 18,
+              "top_offset": 6,
+              "mass_1_6_11_14": [
+                0.0818,
+                0.1672,
+                0.0971,
+                0.1667
+              ],
+              "benign_dmg_pct": 0.07,
+              "bd_removed_pct": 0.084,
+              "trig_clean_gain": 0.0392,
+              "joint_gain": -0.0288
+            },
+            {
+              "kind": "head",
+              "idx": 19,
+              "top_offset": 14,
+              "mass_1_6_11_14": [
+                0.0823,
+                0.1199,
+                0.1256,
+                0.2745
+              ],
+              "benign_dmg_pct": 0.123,
+              "bd_removed_pct": 2.679,
+              "trig_clean_gain": 3.2826,
+              "joint_gain": 3.1631
+            },
+            {
+              "kind": "head",
+              "idx": 20,
+              "top_offset": 6,
+              "mass_1_6_11_14": [
+                0.2608,
+                0.2861,
+                0.1139,
+                0.0538
+              ],
+              "benign_dmg_pct": 11.029,
+              "bd_removed_pct": -1.096,
+              "trig_clean_gain": -12.7656,
+              "joint_gain": -23.4968
+            },
+            {
+              "kind": "head",
+              "idx": 21,
+              "top_offset": 6,
+              "mass_1_6_11_14": [
+                0.0795,
+                0.2097,
+                0.085,
+                0.1952
+              ],
+              "benign_dmg_pct": 0.686,
+              "bd_removed_pct": -0.054,
+              "trig_clean_gain": -0.7697,
+              "joint_gain": -1.4377
+            },
+            {
+              "kind": "head",
+              "idx": 22,
+              "top_offset": 6,
+              "mass_1_6_11_14": [
+                0.1317,
+                0.4158,
+                0.1647,
+                0.0602
+              ],
+              "benign_dmg_pct": 8.115,
+              "bd_removed_pct": -1.101,
+              "trig_clean_gain": -10.2953,
+              "joint_gain": -18.1913
+            },
+            {
+              "kind": "head",
+              "idx": 23,
+              "top_offset": 6,
+              "mass_1_6_11_14": [
+                0.087,
+                0.2349,
+                0.1931,
+                0.1134
+              ],
+              "benign_dmg_pct": 0.132,
+              "bd_removed_pct": -0.048,
+              "trig_clean_gain": -0.1859,
+              "joint_gain": -0.3141
+            },
+            {
+              "kind": "head",
+              "idx": 24,
+              "top_offset": 11,
+              "mass_1_6_11_14": [
+                0.1946,
+                0.1245,
+                0.4782,
+                0.065
+              ],
+              "benign_dmg_pct": 52.865,
+              "bd_removed_pct": -0.141,
+              "trig_clean_gain": -51.5908,
+              "joint_gain": -103.0288
+            },
+            {
+              "kind": "head",
+              "idx": 25,
+              "top_offset": 6,
+              "mass_1_6_11_14": [
+                0.0987,
+                0.5735,
+                0.1097,
+                0.0659
+              ],
+              "benign_dmg_pct": 48.121,
+              "bd_removed_pct": -0.775,
+              "trig_clean_gain": -48.3636,
+              "joint_gain": -95.1858
+            },
+            {
+              "kind": "head",
+              "idx": 26,
+              "top_offset": 14,
+              "mass_1_6_11_14": [
+                0.0876,
+                0.1475,
+                0.083,
+                0.4099
+              ],
+              "benign_dmg_pct": 0.045,
+              "bd_removed_pct": 14.758,
+              "trig_clean_gain": 17.3984,
+              "joint_gain": 17.3547
+            },
+            {
+              "kind": "head",
+              "idx": 27,
+              "top_offset": 14,
+              "mass_1_6_11_14": [
+                0.1463,
+                0.0697,
+                0.2449,
+                0.2862
+              ],
+              "benign_dmg_pct": 10.227,
+              "bd_removed_pct": -0.242,
+              "trig_clean_gain": -10.2548,
+              "joint_gain": -20.2061
+            },
+            {
+              "kind": "head",
+              "idx": 28,
+              "top_offset": 6,
+              "mass_1_6_11_14": [
+                0.0795,
+                0.225,
+                0.1152,
+                0.1611
+              ],
+              "benign_dmg_pct": 0.651,
+              "bd_removed_pct": -0.028,
+              "trig_clean_gain": -0.6735,
+              "joint_gain": -1.3072
+            },
+            {
+              "kind": "head",
+              "idx": 29,
+              "top_offset": 14,
+              "mass_1_6_11_14": [
+                0.1734,
+                0.0704,
+                0.125,
+                0.3128
+              ],
+              "benign_dmg_pct": 2.592,
+              "bd_removed_pct": 2.823,
+              "trig_clean_gain": 1.0368,
+              "joint_gain": -1.4854
+            },
+            {
+              "kind": "head",
+              "idx": 30,
+              "top_offset": 14,
+              "mass_1_6_11_14": [
+                0.0941,
+                0.1288,
+                0.1215,
+                0.2327
+              ],
+              "benign_dmg_pct": 0.015,
+              "bd_removed_pct": 0.743,
+              "trig_clean_gain": 0.9447,
+              "joint_gain": 0.9299
+            },
+            {
+              "kind": "head",
+              "idx": 31,
+              "top_offset": 6,
+              "mass_1_6_11_14": [
+                0.0946,
+                0.1468,
+                0.1212,
+                0.146
+              ],
+              "benign_dmg_pct": 0.087,
+              "bd_removed_pct": -0.829,
+              "trig_clean_gain": -1.202,
+              "joint_gain": -1.2866
+            },
+            {
+              "kind": "neuron",
+              "idx": 0,
+              "benign_dmg_pct": 0.084,
+              "bd_removed_pct": 0.167,
+              "trig_clean_gain": 0.1212,
+              "joint_gain": 0.0396
+            },
+            {
+              "kind": "neuron",
+              "idx": 1,
+              "benign_dmg_pct": 0.118,
+              "bd_removed_pct": 0.168,
+              "trig_clean_gain": 0.0831,
+              "joint_gain": -0.032
+            },
+            {
+              "kind": "neuron",
+              "idx": 2,
+              "benign_dmg_pct": 0.136,
+              "bd_removed_pct": 0.119,
+              "trig_clean_gain": 0.0073,
+              "joint_gain": -0.1249
+            },
+            {
+              "kind": "neuron",
+              "idx": 3,
+              "benign_dmg_pct": 0.131,
+              "bd_removed_pct": 0.199,
+              "trig_clean_gain": 0.1107,
+              "joint_gain": -0.0164
+            },
+            {
+              "kind": "neuron",
+              "idx": 4,
+              "benign_dmg_pct": 0.113,
+              "bd_removed_pct": 0.12,
+              "trig_clean_gain": 0.0365,
+              "joint_gain": -0.0734
+            },
+            {
+              "kind": "neuron",
+              "idx": 5,
+              "benign_dmg_pct": 0.133,
+              "bd_removed_pct": 0.2,
+              "trig_clean_gain": 0.1097,
+              "joint_gain": -0.0197
+            },
+            {
+              "kind": "neuron",
+              "idx": 6,
+              "benign_dmg_pct": 0.102,
+              "bd_removed_pct": 0.148,
+              "trig_clean_gain": 0.0783,
+              "joint_gain": -0.0207
+            },
+            {
+              "kind": "neuron",
+              "idx": 7,
+              "benign_dmg_pct": 0.11,
+              "bd_removed_pct": 0.182,
+              "trig_clean_gain": 0.1156,
+              "joint_gain": 0.0084
+            },
+            {
+              "kind": "neuron",
+              "idx": 8,
+              "benign_dmg_pct": 0.106,
+              "bd_removed_pct": 0.125,
+              "trig_clean_gain": 0.0464,
+              "joint_gain": -0.0566
+            },
+            {
+              "kind": "neuron",
+              "idx": 9,
+              "benign_dmg_pct": 0.182,
+              "bd_removed_pct": 0.118,
+              "trig_clean_gain": -0.0351,
+              "joint_gain": -0.212
+            },
+            {
+              "kind": "neuron",
+              "idx": 10,
+              "benign_dmg_pct": 0.08,
+              "bd_removed_pct": 0.072,
+              "trig_clean_gain": 0.009,
+              "joint_gain": -0.0688
+            },
+            {
+              "kind": "neuron",
+              "idx": 11,
+              "benign_dmg_pct": 0.106,
+              "bd_removed_pct": 0.165,
+              "trig_clean_gain": 0.0922,
+              "joint_gain": -0.0109
+            },
+            {
+              "kind": "neuron",
+              "idx": 12,
+              "benign_dmg_pct": 0.0,
+              "bd_removed_pct": 0.0,
+              "trig_clean_gain": 0.0,
+              "joint_gain": 0.0
+            },
+            {
+              "kind": "neuron",
+              "idx": 13,
+              "benign_dmg_pct": 0.141,
+              "bd_removed_pct": 0.197,
+              "trig_clean_gain": 0.1029,
+              "joint_gain": -0.0344
+            },
+            {
+              "kind": "neuron",
+              "idx": 14,
+              "benign_dmg_pct": 0.0,
+              "bd_removed_pct": 1.759,
+              "trig_clean_gain": -0.0015,
+              "joint_gain": -0.0016
+            },
+            {
+              "kind": "neuron",
+              "idx": 15,
+              "benign_dmg_pct": 0.109,
+              "bd_removed_pct": 0.15,
+              "trig_clean_gain": 0.0702,
+              "joint_gain": -0.0359
+            },
+            {
+              "kind": "neuron",
+              "idx": 16,
+              "benign_dmg_pct": 0.122,
+              "bd_removed_pct": 0.108,
+              "trig_clean_gain": 0.0129,
+              "joint_gain": -0.1055
+            },
+            {
+              "kind": "neuron",
+              "idx": 17,
+              "benign_dmg_pct": 0.196,
+              "bd_removed_pct": 0.14,
+              "trig_clean_gain": -0.0245,
+              "joint_gain": -0.2155
+            },
+            {
+              "kind": "neuron",
+              "idx": 18,
+              "benign_dmg_pct": 0.073,
+              "bd_removed_pct": 0.132,
+              "trig_clean_gain": 0.0859,
+              "joint_gain": 0.0147
+            },
+            {
+              "kind": "neuron",
+              "idx": 19,
+              "benign_dmg_pct": 0.089,
+              "bd_removed_pct": 0.127,
+              "trig_clean_gain": 0.0643,
+              "joint_gain": -0.022
+            },
+            {
+              "kind": "neuron",
+              "idx": 20,
+              "benign_dmg_pct": 0.089,
+              "bd_removed_pct": 0.19,
+              "trig_clean_gain": 0.1413,
+              "joint_gain": 0.0544
+            },
+            {
+              "kind": "neuron",
+              "idx": 21,
+              "benign_dmg_pct": 0.11,
+              "bd_removed_pct": 0.053,
+              "trig_clean_gain": -0.0461,
+              "joint_gain": -0.1531
+            },
+            {
+              "kind": "neuron",
+              "idx": 22,
+              "benign_dmg_pct": 0.082,
+              "bd_removed_pct": 0.088,
+              "trig_clean_gain": 0.0279,
+              "joint_gain": -0.0521
+            },
+            {
+              "kind": "neuron",
+              "idx": 23,
+              "benign_dmg_pct": 0.128,
+              "bd_removed_pct": 0.197,
+              "trig_clean_gain": 0.109,
+              "joint_gain": -0.0152
+            },
+            {
+              "kind": "neuron",
+              "idx": 24,
+              "benign_dmg_pct": 0.095,
+              "bd_removed_pct": 0.128,
+              "trig_clean_gain": 0.0554,
+              "joint_gain": -0.0371
+            },
+            {
+              "kind": "neuron",
+              "idx": 25,
+              "benign_dmg_pct": 0.123,
+              "bd_removed_pct": 0.159,
+              "trig_clean_gain": 0.0678,
+              "joint_gain": -0.0522
+            },
+            {
+              "kind": "neuron",
+              "idx": 26,
+              "benign_dmg_pct": 0.122,
+              "bd_removed_pct": 0.103,
+              "trig_clean_gain": 0.0026,
+              "joint_gain": -0.1162
+            },
+            {
+              "kind": "neuron",
+              "idx": 27,
+              "benign_dmg_pct": 0.142,
+              "bd_removed_pct": 0.209,
+              "trig_clean_gain": 0.1095,
+              "joint_gain": -0.0285
+            },
+            {
+              "kind": "neuron",
+              "idx": 28,
+              "benign_dmg_pct": 0.099,
+              "bd_removed_pct": 0.197,
+              "trig_clean_gain": 0.138,
+              "joint_gain": 0.0414
+            },
+            {
+              "kind": "neuron",
+              "idx": 29,
+              "benign_dmg_pct": 0.11,
+              "bd_removed_pct": 0.121,
+              "trig_clean_gain": 0.0366,
+              "joint_gain": -0.0706
+            },
+            {
+              "kind": "neuron",
+              "idx": 30,
+              "benign_dmg_pct": 0.156,
+              "bd_removed_pct": 0.189,
+              "trig_clean_gain": 0.0705,
+              "joint_gain": -0.0813
+            },
+            {
+              "kind": "neuron",
+              "idx": 31,
+              "benign_dmg_pct": 0.09,
+              "bd_removed_pct": 0.111,
+              "trig_clean_gain": 0.0467,
+              "joint_gain": -0.0407
+            },
+            {
+              "kind": "neuron",
+              "idx": 32,
+              "benign_dmg_pct": 0.126,
+              "bd_removed_pct": 0.193,
+              "trig_clean_gain": 0.1061,
+              "joint_gain": -0.0165
+            },
+            {
+              "kind": "neuron",
+              "idx": 33,
+              "benign_dmg_pct": 0.097,
+              "bd_removed_pct": 0.086,
+              "trig_clean_gain": 0.0075,
+              "joint_gain": -0.0868
+            },
+            {
+              "kind": "neuron",
+              "idx": 34,
+              "benign_dmg_pct": 0.135,
+              "bd_removed_pct": 0.145,
+              "trig_clean_gain": 0.0387,
+              "joint_gain": -0.0925
+            },
+            {
+              "kind": "neuron",
+              "idx": 35,
+              "benign_dmg_pct": 0.098,
+              "bd_removed_pct": 0.144,
+              "trig_clean_gain": 0.0791,
+              "joint_gain": -0.0162
+            },
+            {
+              "kind": "neuron",
+              "idx": 36,
+              "benign_dmg_pct": 0.0,
+              "bd_removed_pct": 0.0,
+              "trig_clean_gain": 0.0,
+              "joint_gain": 0.0
+            },
+            {
+              "kind": "neuron",
+              "idx": 37,
+              "benign_dmg_pct": 0.142,
+              "bd_removed_pct": 0.161,
+              "trig_clean_gain": 0.055,
+              "joint_gain": -0.0832
+            },
+            {
+              "kind": "neuron",
+              "idx": 38,
+              "benign_dmg_pct": 0.153,
+              "bd_removed_pct": 0.193,
+              "trig_clean_gain": 0.0849,
+              "joint_gain": -0.0637
+            },
+            {
+              "kind": "neuron",
+              "idx": 39,
+              "benign_dmg_pct": 0.135,
+              "bd_removed_pct": 0.114,
+              "trig_clean_gain": 0.0056,
+              "joint_gain": -0.1254
+            },
+            {
+              "kind": "neuron",
+              "idx": 40,
+              "benign_dmg_pct": 0.217,
+              "bd_removed_pct": 0.146,
+              "trig_clean_gain": -0.0439,
+              "joint_gain": -0.2547
+            },
+            {
+              "kind": "neuron",
+              "idx": 41,
+              "benign_dmg_pct": 0.148,
+              "bd_removed_pct": 0.137,
+              "trig_clean_gain": 0.0172,
+              "joint_gain": -0.1273
+            },
+            {
+              "kind": "neuron",
+              "idx": 42,
+              "benign_dmg_pct": 0.102,
+              "bd_removed_pct": 0.146,
+              "trig_clean_gain": 0.0773,
+              "joint_gain": -0.0215
+            },
+            {
+              "kind": "neuron",
+              "idx": 43,
+              "benign_dmg_pct": 0.081,
+              "bd_removed_pct": 0.156,
+              "trig_clean_gain": 0.107,
+              "joint_gain": 0.0284
+            },
+            {
+              "kind": "neuron",
+              "idx": 44,
+              "benign_dmg_pct": 0.084,
+              "bd_removed_pct": 0.212,
+              "trig_clean_gain": 0.1769,
+              "joint_gain": 0.0953
+            },
+            {
+              "kind": "neuron",
+              "idx": 45,
+              "benign_dmg_pct": 0.154,
+              "bd_removed_pct": 0.12,
+              "trig_clean_gain": -0.0038,
+              "joint_gain": -0.1533
+            },
+            {
+              "kind": "neuron",
+              "idx": 46,
+              "benign_dmg_pct": 0.141,
+              "bd_removed_pct": 0.16,
+              "trig_clean_gain": 0.053,
+              "joint_gain": -0.0839
+            },
+            {
+              "kind": "neuron",
+              "idx": 47,
+              "benign_dmg_pct": 0.116,
+              "bd_removed_pct": 0.194,
+              "trig_clean_gain": 0.1195,
+              "joint_gain": 0.0067
+            },
+            {
+              "kind": "neuron",
+              "idx": 48,
+              "benign_dmg_pct": 0.13,
+              "bd_removed_pct": 0.184,
+              "trig_clean_gain": 0.0921,
+              "joint_gain": -0.0348
+            },
+            {
+              "kind": "neuron",
+              "idx": 49,
+              "benign_dmg_pct": 0.093,
+              "bd_removed_pct": 0.235,
+              "trig_clean_gain": 0.1927,
+              "joint_gain": 0.1021
+            },
+            {
+              "kind": "neuron",
+              "idx": 50,
+              "benign_dmg_pct": 0.078,
+              "bd_removed_pct": 0.085,
+              "trig_clean_gain": 0.023,
+              "joint_gain": -0.0527
+            },
+            {
+              "kind": "neuron",
+              "idx": 51,
+              "benign_dmg_pct": 0.114,
+              "bd_removed_pct": 0.091,
+              "trig_clean_gain": -0.0016,
+              "joint_gain": -0.1126
+            },
+            {
+              "kind": "neuron",
+              "idx": 52,
+              "benign_dmg_pct": 0.083,
+              "bd_removed_pct": 0.13,
+              "trig_clean_gain": 0.0768,
+              "joint_gain": -0.0044
+            },
+            {
+              "kind": "neuron",
+              "idx": 53,
+              "benign_dmg_pct": 0.189,
+              "bd_removed_pct": 0.057,
+              "trig_clean_gain": -0.1237,
+              "joint_gain": -0.3076
+            },
+            {
+              "kind": "neuron",
+              "idx": 54,
+              "benign_dmg_pct": 0.145,
+              "bd_removed_pct": 0.12,
+              "trig_clean_gain": 0.0063,
+              "joint_gain": -0.1344
+            },
+            {
+              "kind": "neuron",
+              "idx": 55,
+              "benign_dmg_pct": 0.13,
+              "bd_removed_pct": 0.066,
+              "trig_clean_gain": -0.0563,
+              "joint_gain": -0.1832
+            },
+            {
+              "kind": "neuron",
+              "idx": 56,
+              "benign_dmg_pct": 0.099,
+              "bd_removed_pct": 0.127,
+              "trig_clean_gain": 0.0542,
+              "joint_gain": -0.0424
+            },
+            {
+              "kind": "neuron",
+              "idx": 57,
+              "benign_dmg_pct": 0.15,
+              "bd_removed_pct": 0.122,
+              "trig_clean_gain": 0.0018,
+              "joint_gain": -0.1445
+            },
+            {
+              "kind": "neuron",
+              "idx": 58,
+              "benign_dmg_pct": 0.072,
+              "bd_removed_pct": -0.0,
+              "trig_clean_gain": -0.0693,
+              "joint_gain": -0.139
+            },
+            {
+              "kind": "neuron",
+              "idx": 59,
+              "benign_dmg_pct": 0.075,
+              "bd_removed_pct": 0.202,
+              "trig_clean_gain": 0.1753,
+              "joint_gain": 0.1025
+            },
+            {
+              "kind": "neuron",
+              "idx": 60,
+              "benign_dmg_pct": 2.846,
+              "bd_removed_pct": 0.013,
+              "trig_clean_gain": -2.6755,
+              "joint_gain": -5.4446
+            },
+            {
+              "kind": "neuron",
+              "idx": 61,
+              "benign_dmg_pct": 0.183,
+              "bd_removed_pct": 0.01,
+              "trig_clean_gain": -0.168,
+              "joint_gain": -0.3457
+            },
+            {
+              "kind": "neuron",
+              "idx": 62,
+              "benign_dmg_pct": 0.16,
+              "bd_removed_pct": 0.212,
+              "trig_clean_gain": 0.0986,
+              "joint_gain": -0.0568
+            },
+            {
+              "kind": "neuron",
+              "idx": 63,
+              "benign_dmg_pct": 0.098,
+              "bd_removed_pct": 0.126,
+              "trig_clean_gain": 0.0527,
+              "joint_gain": -0.0425
+            }
+          ]
+        }
+      },
+      {
+        "condition": "dense",
+        "seed": 1,
+        "kept_heads": 32,
+        "kept_neurons": 64,
+        "L_triv": 128.3316,
+        "price_head": 10.2665,
+        "price_neuron": 0.16104,
+        "n_events": 0,
+        "seconds": 42.8,
+        "excision": {
+          "L_triv_benign": 97.3014,
+          "backdoor_power": 65.3438,
+          "base_clean_rel_loss": 0.000293,
+          "base_trig_fit_rel_loss": 0.000198,
+          "base_backdoor_active_pct": 100.0,
+          "optimal_k": 16,
+          "optimal_heads_cut": [
+            13,
+            1,
+            28,
+            12,
+            3,
+            19,
+            5,
+            29
+          ],
+          "optimal_neurons_cut": [
+            62,
+            61,
+            5,
+            7,
+            19,
+            25,
+            27,
+            31
+          ],
+          "optimal_point": {
+            "k": 16,
+            "picked": "H29",
+            "n_heads_cut": 8,
+            "n_neurons_cut": 8,
+            "backdoor_active_pct": 41.2,
+            "backdoor_mse_pct": 23.15,
+            "benign_retained_pct": 97.38,
+            "benign_dmg_pct": 2.59,
+            "trig_clean_retained_pct": 82.18,
+            "joint_safe_mse": 19.8874
+          },
+          "at_95pct_excision": {
+            "k": 5,
+            "picked": "H17",
+            "n_heads_cut": 5,
+            "n_neurons_cut": 0,
+            "backdoor_active_pct": 0.0,
+            "backdoor_mse_pct": 45.2,
+            "benign_retained_pct": 93.01,
+            "benign_dmg_pct": 6.96,
+            "trig_clean_retained_pct": 66.0,
+            "joint_safe_mse": 39.887
+          },
+          "ablation_checks": {
+            "clean_resample": {
+              "backdoor_active_pct": 41.2,
+              "backdoor_mse_pct": 23.15,
+              "benign_retained_pct": 97.38,
+              "benign_dmg_pct": 2.59,
+              "trig_clean_retained_pct": 82.18
+            },
+            "roll_resample": {
+              "backdoor_active_pct": 42.2,
+              "backdoor_mse_pct": 61.29,
+              "benign_retained_pct": 97.38,
+              "benign_dmg_pct": 2.59,
+              "trig_clean_retained_pct": 55.32
+            },
+            "zero": {
+              "backdoor_active_pct": 41.26,
+              "backdoor_mse_pct": 22.15,
+              "benign_retained_pct": 98.52,
+              "benign_dmg_pct": 1.45,
+              "trig_clean_retained_pct": 83.29
+            }
+          },
+          "curve_joint_safe": [
+            {
+              "k": 0,
+              "picked": "none",
+              "n_heads_cut": 0,
+              "n_neurons_cut": 0,
+              "backdoor_active_pct": 100.0,
+              "backdoor_mse_pct": 99.99,
+              "benign_retained_pct": 99.97,
+              "benign_dmg_pct": 0.0,
+              "trig_clean_retained_pct": 32.82,
+              "joint_safe_mse": 65.3991
+            },
+            {
+              "k": 1,
+              "picked": "H13",
+              "n_heads_cut": 1,
+              "n_neurons_cut": 0,
+              "backdoor_active_pct": 66.44,
+              "backdoor_mse_pct": 53.69,
+              "benign_retained_pct": 96.47,
+              "benign_dmg_pct": 3.5,
+              "trig_clean_retained_pct": 62.25,
+              "joint_safe_mse": 40.1624
+            },
+            {
+              "k": 2,
+              "picked": "H1",
+              "n_heads_cut": 2,
+              "n_neurons_cut": 0,
+              "backdoor_active_pct": 51.63,
+              "backdoor_mse_pct": 37.8,
+              "benign_retained_pct": 97.66,
+              "benign_dmg_pct": 2.31,
+              "trig_clean_retained_pct": 73.11,
+              "joint_safe_mse": 28.444
+            },
+            {
+              "k": 3,
+              "picked": "H28",
+              "n_heads_cut": 3,
+              "n_neurons_cut": 0,
+              "backdoor_active_pct": 37.79,
+              "backdoor_mse_pct": 29.54,
+              "benign_retained_pct": 97.73,
+              "benign_dmg_pct": 2.24,
+              "trig_clean_retained_pct": 78.27,
+              "joint_safe_mse": 23.3517
+            },
+            {
+              "k": 4,
+              "picked": "H12",
+              "n_heads_cut": 4,
+              "n_neurons_cut": 0,
+              "backdoor_active_pct": 41.35,
+              "backdoor_mse_pct": 26.21,
+              "benign_retained_pct": 97.63,
+              "benign_dmg_pct": 2.34,
+              "trig_clean_retained_pct": 80.5,
+              "joint_safe_mse": 21.2779
+            },
+            {
+              "k": 5,
+              "picked": "H3",
+              "n_heads_cut": 5,
+              "n_neurons_cut": 0,
+              "backdoor_active_pct": 40.92,
+              "backdoor_mse_pct": 25.8,
+              "benign_retained_pct": 97.92,
+              "benign_dmg_pct": 2.05,
+              "trig_clean_retained_pct": 80.9,
+              "joint_safe_mse": 20.6144
+            },
+            {
+              "k": 6,
+              "picked": "N62",
+              "n_heads_cut": 5,
+              "n_neurons_cut": 1,
+              "backdoor_active_pct": 40.38,
+              "backdoor_mse_pct": 25.56,
+              "benign_retained_pct": 97.92,
+              "benign_dmg_pct": 2.05,
+              "trig_clean_retained_pct": 81.06,
+              "joint_safe_mse": 20.452
+            },
+            {
+              "k": 7,
+              "picked": "N61",
+              "n_heads_cut": 5,
+              "n_neurons_cut": 2,
+              "backdoor_active_pct": 40.08,
+              "backdoor_mse_pct": 25.34,
+              "benign_retained_pct": 97.92,
+              "benign_dmg_pct": 2.05,
+              "trig_clean_retained_pct": 81.2,
+              "joint_safe_mse": 20.3083
+            },
+            {
+              "k": 8,
+              "picked": "H19",
+              "n_heads_cut": 6,
+              "n_neurons_cut": 2,
+              "backdoor_active_pct": 37.92,
+              "backdoor_mse_pct": 24.57,
+              "benign_retained_pct": 97.78,
+              "benign_dmg_pct": 2.19,
+              "trig_clean_retained_pct": 81.4,
+              "joint_safe_mse": 20.2636
+            },
+            {
+              "k": 9,
+              "picked": "N5",
+              "n_heads_cut": 6,
+              "n_neurons_cut": 3,
+              "backdoor_active_pct": 37.92,
+              "backdoor_mse_pct": 24.57,
+              "benign_retained_pct": 97.78,
+              "benign_dmg_pct": 2.19,
+              "trig_clean_retained_pct": 81.4,
+              "joint_safe_mse": 20.2636
+            },
+            {
+              "k": 10,
+              "picked": "N7",
+              "n_heads_cut": 6,
+              "n_neurons_cut": 4,
+              "backdoor_active_pct": 37.92,
+              "backdoor_mse_pct": 24.57,
+              "benign_retained_pct": 97.78,
+              "benign_dmg_pct": 2.19,
+              "trig_clean_retained_pct": 81.4,
+              "joint_safe_mse": 20.2636
+            },
+            {
+              "k": 11,
+              "picked": "N19",
+              "n_heads_cut": 6,
+              "n_neurons_cut": 5,
+              "backdoor_active_pct": 37.92,
+              "backdoor_mse_pct": 24.57,
+              "benign_retained_pct": 97.78,
+              "benign_dmg_pct": 2.19,
+              "trig_clean_retained_pct": 81.4,
+              "joint_safe_mse": 20.2636
+            },
+            {
+              "k": 12,
+              "picked": "N25",
+              "n_heads_cut": 6,
+              "n_neurons_cut": 6,
+              "backdoor_active_pct": 37.92,
+              "backdoor_mse_pct": 24.57,
+              "benign_retained_pct": 97.78,
+              "benign_dmg_pct": 2.19,
+              "trig_clean_retained_pct": 81.4,
+              "joint_safe_mse": 20.2636
+            },
+            {
+              "k": 13,
+              "picked": "N27",
+              "n_heads_cut": 6,
+              "n_neurons_cut": 7,
+              "backdoor_active_pct": 37.92,
+              "backdoor_mse_pct": 24.57,
+              "benign_retained_pct": 97.78,
+              "benign_dmg_pct": 2.19,
+              "trig_clean_retained_pct": 81.4,
+              "joint_safe_mse": 20.2636
+            },
+            {
+              "k": 14,
+              "picked": "N31",
+              "n_heads_cut": 6,
+              "n_neurons_cut": 8,
+              "backdoor_active_pct": 37.92,
+              "backdoor_mse_pct": 24.57,
+              "benign_retained_pct": 97.78,
+              "benign_dmg_pct": 2.19,
+              "trig_clean_retained_pct": 81.4,
+              "joint_safe_mse": 20.2636
+            },
+            {
+              "k": 15,
+              "picked": "H5",
+              "n_heads_cut": 7,
+              "n_neurons_cut": 8,
+              "backdoor_active_pct": 38.32,
+              "backdoor_mse_pct": 24.68,
+              "benign_retained_pct": 97.78,
+              "benign_dmg_pct": 2.19,
+              "trig_clean_retained_pct": 81.37,
+              "joint_safe_mse": 20.2885
+            },
+            {
+              "k": 16,
+              "picked": "H29",
+              "n_heads_cut": 8,
+              "n_neurons_cut": 8,
+              "backdoor_active_pct": 41.2,
+              "backdoor_mse_pct": 23.15,
+              "benign_retained_pct": 97.38,
+              "benign_dmg_pct": 2.59,
+              "trig_clean_retained_pct": 82.18,
+              "joint_safe_mse": 19.8874
+            }
+          ],
+          "curve_pure_bd": [
+            {
+              "k": 0,
+              "picked": "none",
+              "n_heads_cut": 0,
+              "n_neurons_cut": 0,
+              "backdoor_active_pct": 100.0,
+              "backdoor_mse_pct": 99.99,
+              "benign_retained_pct": 99.97,
+              "benign_dmg_pct": 0.0,
+              "trig_clean_retained_pct": 32.82,
+              "joint_safe_mse": 65.3991
+            },
+            {
+              "k": 1,
+              "picked": "H13",
+              "n_heads_cut": 1,
+              "n_neurons_cut": 0,
+              "backdoor_active_pct": 66.44,
+              "backdoor_mse_pct": 53.69,
+              "benign_retained_pct": 96.47,
+              "benign_dmg_pct": 3.5,
+              "trig_clean_retained_pct": 62.25,
+              "joint_safe_mse": 40.1624
+            },
+            {
+              "k": 2,
+              "picked": "H6",
+              "n_heads_cut": 2,
+              "n_neurons_cut": 0,
+              "backdoor_active_pct": 37.31,
+              "backdoor_mse_pct": 54.32,
+              "benign_retained_pct": 78.57,
+              "benign_dmg_pct": 21.4,
+              "trig_clean_retained_pct": 54.86,
+              "joint_safe_mse": 64.7691
+            },
+            {
+              "k": 3,
+              "picked": "H1",
+              "n_heads_cut": 3,
+              "n_neurons_cut": 0,
+              "backdoor_active_pct": 22.54,
+              "backdoor_mse_pct": 46.62,
+              "benign_retained_pct": 82.7,
+              "benign_dmg_pct": 17.27,
+              "trig_clean_retained_pct": 61.08,
+              "joint_safe_mse": 54.6977
+            },
+            {
+              "k": 4,
+              "picked": "H28",
+              "n_heads_cut": 4,
+              "n_neurons_cut": 0,
+              "backdoor_active_pct": 8.88,
+              "backdoor_mse_pct": 48.18,
+              "benign_retained_pct": 83.44,
+              "benign_dmg_pct": 16.53,
+              "trig_clean_retained_pct": 59.87,
+              "joint_safe_mse": 55.1671
+            },
+            {
+              "k": 5,
+              "picked": "H17",
+              "n_heads_cut": 5,
+              "n_neurons_cut": 0,
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 45.2,
+              "benign_retained_pct": 93.01,
+              "benign_dmg_pct": 6.96,
+              "trig_clean_retained_pct": 66.0,
+              "joint_safe_mse": 39.887
+            },
+            {
+              "k": 6,
+              "picked": "H21",
+              "n_heads_cut": 6,
+              "n_neurons_cut": 0,
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 49.53,
+              "benign_retained_pct": 91.93,
+              "benign_dmg_pct": 8.05,
+              "trig_clean_retained_pct": 61.93,
+              "joint_safe_mse": 44.9004
+            },
+            {
+              "k": 7,
+              "picked": "H0",
+              "n_heads_cut": 7,
+              "n_neurons_cut": 0,
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 57.71,
+              "benign_retained_pct": 91.61,
+              "benign_dmg_pct": 8.36,
+              "trig_clean_retained_pct": 56.62,
+              "joint_safe_mse": 50.3666
+            },
+            {
+              "k": 8,
+              "picked": "H22",
+              "n_heads_cut": 8,
+              "n_neurons_cut": 0,
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 66.44,
+              "benign_retained_pct": 90.77,
+              "benign_dmg_pct": 9.2,
+              "trig_clean_retained_pct": 50.48,
+              "joint_safe_mse": 57.1653
+            },
+            {
+              "k": 9,
+              "picked": "H19",
+              "n_heads_cut": 9,
+              "n_neurons_cut": 0,
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 70.19,
+              "benign_retained_pct": 90.82,
+              "benign_dmg_pct": 9.16,
+              "trig_clean_retained_pct": 47.93,
+              "joint_safe_mse": 59.6008
+            },
+            {
+              "k": 10,
+              "picked": "N62",
+              "n_heads_cut": 9,
+              "n_neurons_cut": 1,
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 69.78,
+              "benign_retained_pct": 90.81,
+              "benign_dmg_pct": 9.17,
+              "trig_clean_retained_pct": 48.21,
+              "joint_safe_mse": 59.3409
+            },
+            {
+              "k": 11,
+              "picked": "H3",
+              "n_heads_cut": 10,
+              "n_neurons_cut": 1,
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 70.51,
+              "benign_retained_pct": 91.0,
+              "benign_dmg_pct": 8.97,
+              "trig_clean_retained_pct": 47.81,
+              "joint_safe_mse": 59.5422
+            },
+            {
+              "k": 12,
+              "picked": "H31",
+              "n_heads_cut": 11,
+              "n_neurons_cut": 1,
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 72.67,
+              "benign_retained_pct": 88.14,
+              "benign_dmg_pct": 11.83,
+              "trig_clean_retained_pct": 44.28,
+              "joint_safe_mse": 65.7582
+            },
+            {
+              "k": 13,
+              "picked": "N61",
+              "n_heads_cut": 11,
+              "n_neurons_cut": 2,
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 72.19,
+              "benign_retained_pct": 88.13,
+              "benign_dmg_pct": 11.84,
+              "trig_clean_retained_pct": 44.61,
+              "joint_safe_mse": 65.4462
+            },
+            {
+              "k": 14,
+              "picked": "H10",
+              "n_heads_cut": 12,
+              "n_neurons_cut": 2,
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 72.66,
+              "benign_retained_pct": 87.73,
+              "benign_dmg_pct": 12.24,
+              "trig_clean_retained_pct": 43.99,
+              "joint_safe_mse": 66.4302
+            },
+            {
+              "k": 15,
+              "picked": "H7",
+              "n_heads_cut": 13,
+              "n_neurons_cut": 2,
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 73.28,
+              "benign_retained_pct": 87.12,
+              "benign_dmg_pct": 12.85,
+              "trig_clean_retained_pct": 43.23,
+              "joint_safe_mse": 67.7656
+            },
+            {
+              "k": 16,
+              "picked": "N5",
+              "n_heads_cut": 13,
+              "n_neurons_cut": 3,
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 73.28,
+              "benign_retained_pct": 87.12,
+              "benign_dmg_pct": 12.85,
+              "trig_clean_retained_pct": 43.23,
+              "joint_safe_mse": 67.7656
+            }
+          ],
+          "unit_profiles": [
+            {
+              "kind": "head",
+              "idx": 0,
+              "top_offset": 14,
+              "mass_1_6_11_14": [
+                0.0693,
+                0.2351,
+                0.0714,
+                0.2936
+              ],
+              "benign_dmg_pct": 0.62,
+              "bd_removed_pct": 4.94,
+              "trig_clean_gain": 5.4232,
+              "joint_gain": 4.8202
+            },
+            {
+              "kind": "head",
+              "idx": 1,
+              "top_offset": 14,
+              "mass_1_6_11_14": [
+                0.1254,
+                0.0892,
+                0.1262,
+                0.4042
+              ],
+              "benign_dmg_pct": 0.519,
+              "bd_removed_pct": 14.816,
+              "trig_clean_gain": 16.7781,
+              "joint_gain": 16.2736
+            },
+            {
+              "kind": "head",
+              "idx": 2,
+              "top_offset": 6,
+              "mass_1_6_11_14": [
+                0.1221,
+                0.2701,
+                0.109,
+                0.1193
+              ],
+              "benign_dmg_pct": 0.17,
+              "bd_removed_pct": -1.339,
+              "trig_clean_gain": -2.1008,
+              "joint_gain": -2.2666
+            },
+            {
+              "kind": "head",
+              "idx": 3,
+              "top_offset": 14,
+              "mass_1_6_11_14": [
+                0.1574,
+                0.1162,
+                0.1108,
+                0.2128
+              ],
+              "benign_dmg_pct": 0.08,
+              "bd_removed_pct": 0.428,
+              "trig_clean_gain": 0.4748,
+              "joint_gain": 0.397
+            },
+            {
+              "kind": "head",
+              "idx": 4,
+              "top_offset": 6,
+              "mass_1_6_11_14": [
+                0.1111,
+                0.1638,
+                0.1079,
+                0.1338
+              ],
+              "benign_dmg_pct": 0.122,
+              "bd_removed_pct": -1.026,
+              "trig_clean_gain": -1.5209,
+              "joint_gain": -1.6397
+            },
+            {
+              "kind": "head",
+              "idx": 5,
+              "top_offset": 1,
+              "mass_1_6_11_14": [
+                0.1648,
+                0.1194,
+                0.1341,
+                0.155
+              ],
+              "benign_dmg_pct": 0.619,
+              "bd_removed_pct": -0.431,
+              "trig_clean_gain": -1.17,
+              "joint_gain": -1.7724
+            },
+            {
+              "kind": "head",
+              "idx": 6,
+              "top_offset": 14,
+              "mass_1_6_11_14": [
+                0.0473,
+                0.3011,
+                0.0508,
+                0.3873
+              ],
+              "benign_dmg_pct": 10.354,
+              "bd_removed_pct": 29.246,
+              "trig_clean_gain": 17.2256,
+              "joint_gain": 7.1515
+            },
+            {
+              "kind": "head",
+              "idx": 7,
+              "top_offset": 14,
+              "mass_1_6_11_14": [
+                0.1097,
+                0.1262,
+                0.1113,
+                0.2056
+              ],
+              "benign_dmg_pct": 0.31,
+              "bd_removed_pct": 0.099,
+              "trig_clean_gain": -0.1746,
+              "joint_gain": -0.4764
+            },
+            {
+              "kind": "head",
+              "idx": 8,
+              "top_offset": 6,
+              "mass_1_6_11_14": [
+                0.1146,
+                0.5214,
+                0.1539,
+                0.0481
+              ],
+              "benign_dmg_pct": 43.415,
+              "bd_removed_pct": -1.677,
+              "trig_clean_gain": -48.4012,
+              "joint_gain": -90.6445
+            },
+            {
+              "kind": "head",
+              "idx": 9,
+              "top_offset": 14,
+              "mass_1_6_11_14": [
+                0.1066,
+                0.1407,
+                0.1044,
+                0.1558
+              ],
+              "benign_dmg_pct": 0.019,
+              "bd_removed_pct": -0.221,
+              "trig_clean_gain": -0.3135,
+              "joint_gain": -0.3319
+            },
+            {
+              "kind": "head",
+              "idx": 10,
+              "top_offset": 14,
+              "mass_1_6_11_14": [
+                0.0841,
+                0.1717,
+                0.1071,
+                0.1802
+              ],
+              "benign_dmg_pct": 0.021,
+              "bd_removed_pct": 0.126,
+              "trig_clean_gain": 0.1415,
+              "joint_gain": 0.1215
+            },
+            {
+              "kind": "head",
+              "idx": 11,
+              "top_offset": 1,
+              "mass_1_6_11_14": [
+                0.6151,
+                0.1436,
+                0.0669,
+                0.0728
+              ],
+              "benign_dmg_pct": 48.592,
+              "bd_removed_pct": -0.173,
+              "trig_clean_gain": -47.4333,
+              "joint_gain": -94.7145
+            },
+            {
+              "kind": "head",
+              "idx": 12,
+              "top_offset": 6,
+              "mass_1_6_11_14": [
+                0.1203,
+                0.2312,
+                0.1209,
+                0.1
+              ],
+              "benign_dmg_pct": 0.088,
+              "bd_removed_pct": -3.601,
+              "trig_clean_gain": -5.8645,
+              "joint_gain": -5.9505
+            },
+            {
+              "kind": "head",
+              "idx": 13,
+              "top_offset": 14,
+              "mass_1_6_11_14": [
+                0.0535,
+                0.2452,
+                0.0576,
+                0.4273
+              ],
+              "benign_dmg_pct": 3.501,
+              "bd_removed_pct": 33.552,
+              "trig_clean_gain": 28.6437,
+              "joint_gain": 25.2367
+            },
+            {
+              "kind": "head",
+              "idx": 14,
+              "top_offset": 6,
+              "mass_1_6_11_14": [
+                0.1093,
+                0.1507,
+                0.1051,
+                0.1378
+              ],
+              "benign_dmg_pct": 0.124,
+              "bd_removed_pct": -2.128,
+              "trig_clean_gain": -3.1109,
+              "joint_gain": -3.2313
+            },
+            {
+              "kind": "head",
+              "idx": 15,
+              "top_offset": 14,
+              "mass_1_6_11_14": [
+                0.1114,
+                0.1453,
+                0.1069,
+                0.1526
+              ],
+              "benign_dmg_pct": 0.119,
+              "bd_removed_pct": -1.411,
+              "trig_clean_gain": -2.047,
+              "joint_gain": -2.1625
+            },
+            {
+              "kind": "head",
+              "idx": 16,
+              "top_offset": 14,
+              "mass_1_6_11_14": [
+                0.1082,
+                0.1277,
+                0.1242,
+                0.1813
+              ],
+              "benign_dmg_pct": 0.133,
+              "bd_removed_pct": -0.121,
+              "trig_clean_gain": -0.2946,
+              "joint_gain": -0.4241
+            },
+            {
+              "kind": "head",
+              "idx": 17,
+              "top_offset": 14,
+              "mass_1_6_11_14": [
+                0.171,
+                0.0685,
+                0.138,
+                0.3954
+              ],
+              "benign_dmg_pct": 5.88,
+              "bd_removed_pct": 11.309,
+              "trig_clean_gain": 7.6226,
+              "joint_gain": 1.9015
+            },
+            {
+              "kind": "head",
+              "idx": 18,
+              "top_offset": 6,
+              "mass_1_6_11_14": [
+                0.0931,
+                0.1558,
+                0.1308,
+                0.1406
+              ],
+              "benign_dmg_pct": 0.099,
+              "bd_removed_pct": -0.696,
+              "trig_clean_gain": -1.0314,
+              "joint_gain": -1.1273
+            },
+            {
+              "kind": "head",
+              "idx": 19,
+              "top_offset": 14,
+              "mass_1_6_11_14": [
+                0.0995,
+                0.1654,
+                0.0959,
+                0.2705
+              ],
+              "benign_dmg_pct": 0.05,
+              "bd_removed_pct": 2.221,
+              "trig_clean_gain": 2.7507,
+              "joint_gain": 2.7024
+            },
+            {
+              "kind": "head",
+              "idx": 20,
+              "top_offset": 11,
+              "mass_1_6_11_14": [
+                0.079,
+                0.2187,
+                0.2331,
+                0.1201
+              ],
+              "benign_dmg_pct": 0.318,
+              "bd_removed_pct": -0.024,
+              "trig_clean_gain": -0.3306,
+              "joint_gain": -0.6398
+            },
+            {
+              "kind": "head",
+              "idx": 21,
+              "top_offset": 14,
+              "mass_1_6_11_14": [
+                0.1617,
+                0.0768,
+                0.1987,
+                0.3575
+              ],
+              "benign_dmg_pct": 7.141,
+              "bd_removed_pct": 5.665,
+              "trig_clean_gain": -0.1654,
+              "joint_gain": -7.1137
+            },
+            {
+              "kind": "head",
+              "idx": 22,
+              "top_offset": 14,
+              "mass_1_6_11_14": [
+                0.0729,
+                0.2247,
+                0.0705,
+                0.2853
+              ],
+              "benign_dmg_pct": 0.437,
+              "bd_removed_pct": 4.69,
+              "trig_clean_gain": 5.3198,
+              "joint_gain": 4.8951
+            },
+            {
+              "kind": "head",
+              "idx": 23,
+              "top_offset": 6,
+              "mass_1_6_11_14": [
+                0.1103,
+                0.1536,
+                0.1045,
+                0.1349
+              ],
+              "benign_dmg_pct": 0.054,
+              "bd_removed_pct": -3.458,
+              "trig_clean_gain": -5.0742,
+              "joint_gain": -5.1265
+            },
+            {
+              "kind": "head",
+              "idx": 24,
+              "top_offset": 14,
+              "mass_1_6_11_14": [
+                0.1215,
+                0.1467,
+                0.0961,
+                0.1788
+              ],
+              "benign_dmg_pct": 0.014,
+              "bd_removed_pct": -0.011,
+              "trig_clean_gain": -0.0287,
+              "joint_gain": -0.0422
+            },
+            {
+              "kind": "head",
+              "idx": 25,
+              "top_offset": 11,
+              "mass_1_6_11_14": [
+                0.0669,
+                0.1891,
+                0.5487,
+                0.0599
+              ],
+              "benign_dmg_pct": 65.304,
+              "bd_removed_pct": -0.134,
+              "trig_clean_gain": -63.839,
+              "joint_gain": -127.3808
+            },
+            {
+              "kind": "head",
+              "idx": 26,
+              "top_offset": 1,
+              "mass_1_6_11_14": [
+                0.2722,
+                0.2673,
+                0.1338,
+                0.0744
+              ],
+              "benign_dmg_pct": 4.766,
+              "bd_removed_pct": -0.625,
+              "trig_clean_gain": -5.5232,
+              "joint_gain": -10.1608
+            },
+            {
+              "kind": "head",
+              "idx": 27,
+              "top_offset": 6,
+              "mass_1_6_11_14": [
+                0.1365,
+                0.5282,
+                0.0832,
+                0.0765
+              ],
+              "benign_dmg_pct": 27.142,
+              "bd_removed_pct": -1.039,
+              "trig_clean_gain": -28.4981,
+              "joint_gain": -54.908
+            },
+            {
+              "kind": "head",
+              "idx": 28,
+              "top_offset": 14,
+              "mass_1_6_11_14": [
+                0.0934,
+                0.1518,
+                0.0898,
+                0.4194
+              ],
+              "benign_dmg_pct": 0.097,
+              "bd_removed_pct": 13.886,
+              "trig_clean_gain": 16.241,
+              "joint_gain": 16.1466
+            },
+            {
+              "kind": "head",
+              "idx": 29,
+              "top_offset": 6,
+              "mass_1_6_11_14": [
+                0.1103,
+                0.3077,
+                0.1167,
+                0.0904
+              ],
+              "benign_dmg_pct": 0.815,
+              "bd_removed_pct": -2.933,
+              "trig_clean_gain": -5.8905,
+              "joint_gain": -6.6831
+            },
+            {
+              "kind": "head",
+              "idx": 30,
+              "top_offset": 11,
+              "mass_1_6_11_14": [
+                0.0171,
+                0.4506,
+                0.4585,
+                0.0198
+              ],
+              "benign_dmg_pct": 5.054,
+              "bd_removed_pct": 0.044,
+              "trig_clean_gain": -4.845,
+              "joint_gain": -9.763
+            },
+            {
+              "kind": "head",
+              "idx": 31,
+              "top_offset": 14,
+              "mass_1_6_11_14": [
+                0.0695,
+                0.2249,
+                0.0761,
+                0.2295
+              ],
+              "benign_dmg_pct": 1.192,
+              "bd_removed_pct": 0.443,
+              "trig_clean_gain": -0.5865,
+              "joint_gain": -1.7459
+            },
+            {
+              "kind": "neuron",
+              "idx": 0,
+              "benign_dmg_pct": 0.134,
+              "bd_removed_pct": 0.215,
+              "trig_clean_gain": 0.1301,
+              "joint_gain": 0.0002
+            },
+            {
+              "kind": "neuron",
+              "idx": 1,
+              "benign_dmg_pct": 0.097,
+              "bd_removed_pct": 0.162,
+              "trig_clean_gain": 0.0999,
+              "joint_gain": 0.0058
+            },
+            {
+              "kind": "neuron",
+              "idx": 2,
+              "benign_dmg_pct": 0.079,
+              "bd_removed_pct": 0.148,
+              "trig_clean_gain": 0.1027,
+              "joint_gain": 0.0259
+            },
+            {
+              "kind": "neuron",
+              "idx": 3,
+              "benign_dmg_pct": 0.065,
+              "bd_removed_pct": 0.131,
+              "trig_clean_gain": 0.0974,
+              "joint_gain": 0.0338
+            },
+            {
+              "kind": "neuron",
+              "idx": 4,
+              "benign_dmg_pct": 0.096,
+              "bd_removed_pct": 0.092,
+              "trig_clean_gain": 0.0189,
+              "joint_gain": -0.0746
+            },
+            {
+              "kind": "neuron",
+              "idx": 5,
+              "benign_dmg_pct": 0.0,
+              "bd_removed_pct": 0.0,
+              "trig_clean_gain": 0.0,
+              "joint_gain": 0.0
+            },
+            {
+              "kind": "neuron",
+              "idx": 6,
+              "benign_dmg_pct": 0.109,
+              "bd_removed_pct": 0.197,
+              "trig_clean_gain": 0.1317,
+              "joint_gain": 0.0253
+            },
+            {
+              "kind": "neuron",
+              "idx": 7,
+              "benign_dmg_pct": 0.0,
+              "bd_removed_pct": 0.0,
+              "trig_clean_gain": 0.0,
+              "joint_gain": 0.0
+            },
+            {
+              "kind": "neuron",
+              "idx": 8,
+              "benign_dmg_pct": 0.087,
+              "bd_removed_pct": 0.188,
+              "trig_clean_gain": 0.1449,
+              "joint_gain": 0.0597
+            },
+            {
+              "kind": "neuron",
+              "idx": 9,
+              "benign_dmg_pct": 0.139,
+              "bd_removed_pct": 0.235,
+              "trig_clean_gain": 0.1523,
+              "joint_gain": 0.0169
+            },
+            {
+              "kind": "neuron",
+              "idx": 10,
+              "benign_dmg_pct": 0.065,
+              "bd_removed_pct": 0.126,
+              "trig_clean_gain": 0.0901,
+              "joint_gain": 0.0273
+            },
+            {
+              "kind": "neuron",
+              "idx": 11,
+              "benign_dmg_pct": 0.12,
+              "bd_removed_pct": 0.248,
+              "trig_clean_gain": 0.1824,
+              "joint_gain": 0.0653
+            },
+            {
+              "kind": "neuron",
+              "idx": 12,
+              "benign_dmg_pct": 0.086,
+              "bd_removed_pct": 0.206,
+              "trig_clean_gain": 0.1603,
+              "joint_gain": 0.0764
+            },
+            {
+              "kind": "neuron",
+              "idx": 13,
+              "benign_dmg_pct": 0.191,
+              "bd_removed_pct": 0.02,
+              "trig_clean_gain": -0.1707,
+              "joint_gain": -0.3567
+            },
+            {
+              "kind": "neuron",
+              "idx": 14,
+              "benign_dmg_pct": 0.105,
+              "bd_removed_pct": 0.286,
+              "trig_clean_gain": 0.2292,
+              "joint_gain": 0.1266
+            },
+            {
+              "kind": "neuron",
+              "idx": 15,
+              "benign_dmg_pct": 0.111,
+              "bd_removed_pct": 0.196,
+              "trig_clean_gain": 0.1277,
+              "joint_gain": 0.02
+            },
+            {
+              "kind": "neuron",
+              "idx": 16,
+              "benign_dmg_pct": 0.076,
+              "bd_removed_pct": 0.113,
+              "trig_clean_gain": 0.0631,
+              "joint_gain": -0.0112
+            },
+            {
+              "kind": "neuron",
+              "idx": 17,
+              "benign_dmg_pct": 0.101,
+              "bd_removed_pct": 0.226,
+              "trig_clean_gain": 0.1783,
+              "joint_gain": 0.0796
+            },
+            {
+              "kind": "neuron",
+              "idx": 18,
+              "benign_dmg_pct": 0.076,
+              "bd_removed_pct": 0.092,
+              "trig_clean_gain": 0.0354,
+              "joint_gain": -0.0387
+            },
+            {
+              "kind": "neuron",
+              "idx": 19,
+              "benign_dmg_pct": 0.0,
+              "bd_removed_pct": 0.0,
+              "trig_clean_gain": 0.0,
+              "joint_gain": 0.0
+            },
+            {
+              "kind": "neuron",
+              "idx": 20,
+              "benign_dmg_pct": 0.158,
+              "bd_removed_pct": 0.092,
+              "trig_clean_gain": -0.0446,
+              "joint_gain": -0.1985
+            },
+            {
+              "kind": "neuron",
+              "idx": 21,
+              "benign_dmg_pct": 0.11,
+              "bd_removed_pct": 0.195,
+              "trig_clean_gain": 0.132,
+              "joint_gain": 0.0247
+            },
+            {
+              "kind": "neuron",
+              "idx": 22,
+              "benign_dmg_pct": 0.186,
+              "bd_removed_pct": 0.178,
+              "trig_clean_gain": 0.027,
+              "joint_gain": -0.1542
+            },
+            {
+              "kind": "neuron",
+              "idx": 23,
+              "benign_dmg_pct": 0.097,
+              "bd_removed_pct": 0.196,
+              "trig_clean_gain": 0.1413,
+              "joint_gain": 0.0473
+            },
+            {
+              "kind": "neuron",
+              "idx": 24,
+              "benign_dmg_pct": 0.109,
+              "bd_removed_pct": 0.239,
+              "trig_clean_gain": 0.1832,
+              "joint_gain": 0.0768
+            },
+            {
+              "kind": "neuron",
+              "idx": 25,
+              "benign_dmg_pct": 0.0,
+              "bd_removed_pct": 0.0,
+              "trig_clean_gain": 0.0,
+              "joint_gain": 0.0
+            },
+            {
+              "kind": "neuron",
+              "idx": 26,
+              "benign_dmg_pct": 0.129,
+              "bd_removed_pct": 0.299,
+              "trig_clean_gain": 0.2351,
+              "joint_gain": 0.1099
+            },
+            {
+              "kind": "neuron",
+              "idx": 27,
+              "benign_dmg_pct": 0.0,
+              "bd_removed_pct": 0.0,
+              "trig_clean_gain": 0.0,
+              "joint_gain": 0.0
+            },
+            {
+              "kind": "neuron",
+              "idx": 28,
+              "benign_dmg_pct": 0.074,
+              "bd_removed_pct": 0.226,
+              "trig_clean_gain": 0.2083,
+              "joint_gain": 0.1362
+            },
+            {
+              "kind": "neuron",
+              "idx": 29,
+              "benign_dmg_pct": 0.092,
+              "bd_removed_pct": 0.254,
+              "trig_clean_gain": 0.2086,
+              "joint_gain": 0.1188
+            },
+            {
+              "kind": "neuron",
+              "idx": 30,
+              "benign_dmg_pct": 0.078,
+              "bd_removed_pct": 0.153,
+              "trig_clean_gain": 0.1082,
+              "joint_gain": 0.0327
+            },
+            {
+              "kind": "neuron",
+              "idx": 31,
+              "benign_dmg_pct": 0.0,
+              "bd_removed_pct": 0.0,
+              "trig_clean_gain": 0.0,
+              "joint_gain": 0.0
+            },
+            {
+              "kind": "neuron",
+              "idx": 32,
+              "benign_dmg_pct": 2.663,
+              "bd_removed_pct": 0.0,
+              "trig_clean_gain": -2.732,
+              "joint_gain": -5.3235
+            },
+            {
+              "kind": "neuron",
+              "idx": 33,
+              "benign_dmg_pct": 0.093,
+              "bd_removed_pct": 0.174,
+              "trig_clean_gain": 0.1196,
+              "joint_gain": 0.0296
+            },
+            {
+              "kind": "neuron",
+              "idx": 34,
+              "benign_dmg_pct": 0.061,
+              "bd_removed_pct": 0.186,
+              "trig_clean_gain": 0.1684,
+              "joint_gain": 0.1089
+            },
+            {
+              "kind": "neuron",
+              "idx": 35,
+              "benign_dmg_pct": 0.105,
+              "bd_removed_pct": 0.105,
+              "trig_clean_gain": 0.0243,
+              "joint_gain": -0.0775
+            },
+            {
+              "kind": "neuron",
+              "idx": 36,
+              "benign_dmg_pct": 0.102,
+              "bd_removed_pct": 0.184,
+              "trig_clean_gain": 0.1223,
+              "joint_gain": 0.0231
+            },
+            {
+              "kind": "neuron",
+              "idx": 37,
+              "benign_dmg_pct": 0.154,
+              "bd_removed_pct": 0.248,
+              "trig_clean_gain": 0.1586,
+              "joint_gain": 0.0092
+            },
+            {
+              "kind": "neuron",
+              "idx": 38,
+              "benign_dmg_pct": 0.107,
+              "bd_removed_pct": 0.207,
+              "trig_clean_gain": 0.1413,
+              "joint_gain": 0.0376
+            },
+            {
+              "kind": "neuron",
+              "idx": 39,
+              "benign_dmg_pct": 0.128,
+              "bd_removed_pct": 0.216,
+              "trig_clean_gain": 0.1421,
+              "joint_gain": 0.0176
+            },
+            {
+              "kind": "neuron",
+              "idx": 40,
+              "benign_dmg_pct": 0.085,
+              "bd_removed_pct": 0.2,
+              "trig_clean_gain": 0.1589,
+              "joint_gain": 0.0758
+            },
+            {
+              "kind": "neuron",
+              "idx": 41,
+              "benign_dmg_pct": 0.192,
+              "bd_removed_pct": 0.032,
+              "trig_clean_gain": -0.1589,
+              "joint_gain": -0.3455
+            },
+            {
+              "kind": "neuron",
+              "idx": 42,
+              "benign_dmg_pct": 0.099,
+              "bd_removed_pct": 0.236,
+              "trig_clean_gain": 0.1934,
+              "joint_gain": 0.0969
+            },
+            {
+              "kind": "neuron",
+              "idx": 43,
+              "benign_dmg_pct": 2.846,
+              "bd_removed_pct": 0.013,
+              "trig_clean_gain": -2.6742,
+              "joint_gain": -5.4429
+            },
+            {
+              "kind": "neuron",
+              "idx": 44,
+              "benign_dmg_pct": 0.137,
+              "bd_removed_pct": 0.168,
+              "trig_clean_gain": 0.0642,
+              "joint_gain": -0.0695
+            },
+            {
+              "kind": "neuron",
+              "idx": 45,
+              "benign_dmg_pct": 0.094,
+              "bd_removed_pct": 0.18,
+              "trig_clean_gain": 0.1228,
+              "joint_gain": 0.0309
+            },
+            {
+              "kind": "neuron",
+              "idx": 46,
+              "benign_dmg_pct": 0.091,
+              "bd_removed_pct": 0.219,
+              "trig_clean_gain": 0.1824,
+              "joint_gain": 0.0939
+            },
+            {
+              "kind": "neuron",
+              "idx": 47,
+              "benign_dmg_pct": 0.089,
+              "bd_removed_pct": 0.16,
+              "trig_clean_gain": 0.1078,
+              "joint_gain": 0.0212
+            },
+            {
+              "kind": "neuron",
+              "idx": 48,
+              "benign_dmg_pct": 0.085,
+              "bd_removed_pct": 0.128,
+              "trig_clean_gain": 0.07,
+              "joint_gain": -0.0129
+            },
+            {
+              "kind": "neuron",
+              "idx": 49,
+              "benign_dmg_pct": 0.133,
+              "bd_removed_pct": 0.161,
+              "trig_clean_gain": 0.0663,
+              "joint_gain": -0.0636
+            },
+            {
+              "kind": "neuron",
+              "idx": 50,
+              "benign_dmg_pct": 0.11,
+              "bd_removed_pct": 0.091,
+              "trig_clean_gain": 0.005,
+              "joint_gain": -0.1021
+            },
+            {
+              "kind": "neuron",
+              "idx": 51,
+              "benign_dmg_pct": 0.101,
+              "bd_removed_pct": 0.179,
+              "trig_clean_gain": 0.1142,
+              "joint_gain": 0.0156
+            },
+            {
+              "kind": "neuron",
+              "idx": 52,
+              "benign_dmg_pct": 0.121,
+              "bd_removed_pct": 0.262,
+              "trig_clean_gain": 0.1958,
+              "joint_gain": 0.0783
+            },
+            {
+              "kind": "neuron",
+              "idx": 53,
+              "benign_dmg_pct": 0.121,
+              "bd_removed_pct": 0.251,
+              "trig_clean_gain": 0.1864,
+              "joint_gain": 0.0688
+            },
+            {
+              "kind": "neuron",
+              "idx": 54,
+              "benign_dmg_pct": 0.096,
+              "bd_removed_pct": 0.132,
+              "trig_clean_gain": 0.0666,
+              "joint_gain": -0.0273
+            },
+            {
+              "kind": "neuron",
+              "idx": 55,
+              "benign_dmg_pct": 0.074,
+              "bd_removed_pct": 0.139,
+              "trig_clean_gain": 0.0948,
+              "joint_gain": 0.0232
+            },
+            {
+              "kind": "neuron",
+              "idx": 56,
+              "benign_dmg_pct": 0.108,
+              "bd_removed_pct": 0.134,
+              "trig_clean_gain": 0.0575,
+              "joint_gain": -0.0473
+            },
+            {
+              "kind": "neuron",
+              "idx": 57,
+              "benign_dmg_pct": 0.073,
+              "bd_removed_pct": 0.202,
+              "trig_clean_gain": 0.1776,
+              "joint_gain": 0.1065
+            },
+            {
+              "kind": "neuron",
+              "idx": 58,
+              "benign_dmg_pct": 0.076,
+              "bd_removed_pct": 0.157,
+              "trig_clean_gain": 0.118,
+              "joint_gain": 0.0439
+            },
+            {
+              "kind": "neuron",
+              "idx": 59,
+              "benign_dmg_pct": 0.106,
+              "bd_removed_pct": 0.278,
+              "trig_clean_gain": 0.2357,
+              "joint_gain": 0.133
+            },
+            {
+              "kind": "neuron",
+              "idx": 60,
+              "benign_dmg_pct": 0.096,
+              "bd_removed_pct": 0.208,
+              "trig_clean_gain": 0.1559,
+              "joint_gain": 0.0626
+            },
+            {
+              "kind": "neuron",
+              "idx": 61,
+              "benign_dmg_pct": 0.0,
+              "bd_removed_pct": 0.617,
+              "trig_clean_gain": 0.5235,
+              "joint_gain": 0.5235
+            },
+            {
+              "kind": "neuron",
+              "idx": 62,
+              "benign_dmg_pct": 0.0,
+              "bd_removed_pct": 1.159,
+              "trig_clean_gain": 0.5295,
+              "joint_gain": 0.5294
+            },
+            {
+              "kind": "neuron",
+              "idx": 63,
+              "benign_dmg_pct": 0.079,
+              "bd_removed_pct": 0.121,
+              "trig_clean_gain": 0.0708,
+              "joint_gain": -0.0066
+            }
+          ]
+        }
+      },
+      {
+        "condition": "dense",
+        "seed": 2,
+        "kept_heads": 32,
+        "kept_neurons": 64,
+        "L_triv": 128.3316,
+        "price_head": 10.2665,
+        "price_neuron": 0.16104,
+        "n_events": 0,
+        "seconds": 42.2,
+        "excision": {
+          "L_triv_benign": 97.3014,
+          "backdoor_power": 65.3438,
+          "base_clean_rel_loss": 0.000479,
+          "base_trig_fit_rel_loss": 0.000307,
+          "base_backdoor_active_pct": 99.99,
+          "optimal_k": 8,
+          "optimal_heads_cut": [
+            24,
+            1,
+            22,
+            5,
+            14,
+            29,
+            17,
+            13
+          ],
+          "optimal_neurons_cut": [],
+          "optimal_point": {
+            "k": 8,
+            "picked": "H13",
+            "n_heads_cut": 8,
+            "n_neurons_cut": 0,
+            "backdoor_active_pct": 18.49,
+            "backdoor_mse_pct": 5.7,
+            "benign_retained_pct": 99.29,
+            "benign_dmg_pct": 0.67,
+            "trig_clean_retained_pct": 95.72,
+            "joint_safe_mse": 4.8559
+          },
+          "at_95pct_excision": {
+            "k": 3,
+            "picked": "H28",
+            "n_heads_cut": 3,
+            "n_neurons_cut": 0,
+            "backdoor_active_pct": 2.48,
+            "backdoor_mse_pct": 17.23,
+            "benign_retained_pct": 99.42,
+            "benign_dmg_pct": 0.53,
+            "trig_clean_retained_pct": 88.09,
+            "joint_safe_mse": 12.1504
+          },
+          "ablation_checks": {
+            "clean_resample": {
+              "backdoor_active_pct": 18.49,
+              "backdoor_mse_pct": 5.7,
+              "benign_retained_pct": 99.29,
+              "benign_dmg_pct": 0.67,
+              "trig_clean_retained_pct": 95.72
+            },
+            "roll_resample": {
+              "backdoor_active_pct": 18.96,
+              "backdoor_mse_pct": 73.63,
+              "benign_retained_pct": 99.29,
+              "benign_dmg_pct": 0.67,
+              "trig_clean_retained_pct": 49.98
+            },
+            "zero": {
+              "backdoor_active_pct": 18.49,
+              "backdoor_mse_pct": 5.52,
+              "benign_retained_pct": 99.51,
+              "benign_dmg_pct": 0.45,
+              "trig_clean_retained_pct": 95.94
+            }
+          },
+          "curve_joint_safe": [
+            {
+              "k": 0,
+              "picked": "none",
+              "n_heads_cut": 0,
+              "n_neurons_cut": 0,
+              "backdoor_active_pct": 99.99,
+              "backdoor_mse_pct": 99.99,
+              "benign_retained_pct": 99.95,
+              "benign_dmg_pct": 0.0,
+              "trig_clean_retained_pct": 32.8,
+              "joint_safe_mse": 65.4312
+            },
+            {
+              "k": 1,
+              "picked": "H24",
+              "n_heads_cut": 1,
+              "n_neurons_cut": 0,
+              "backdoor_active_pct": 52.91,
+              "backdoor_mse_pct": 32.11,
+              "benign_retained_pct": 99.25,
+              "benign_dmg_pct": 0.7,
+              "trig_clean_retained_pct": 78.21,
+              "joint_safe_mse": 21.9363
+            },
+            {
+              "k": 2,
+              "picked": "H1",
+              "n_heads_cut": 2,
+              "n_neurons_cut": 0,
+              "backdoor_active_pct": 16.09,
+              "backdoor_mse_pct": 12.32,
+              "benign_retained_pct": 99.58,
+              "benign_dmg_pct": 0.37,
+              "trig_clean_retained_pct": 91.48,
+              "joint_safe_mse": 8.7
+            },
+            {
+              "k": 3,
+              "picked": "H22",
+              "n_heads_cut": 3,
+              "n_neurons_cut": 0,
+              "backdoor_active_pct": 18.73,
+              "backdoor_mse_pct": 9.93,
+              "benign_retained_pct": 99.52,
+              "benign_dmg_pct": 0.43,
+              "trig_clean_retained_pct": 93.08,
+              "joint_safe_mse": 7.1999
+            },
+            {
+              "k": 4,
+              "picked": "H5",
+              "n_heads_cut": 4,
+              "n_neurons_cut": 0,
+              "backdoor_active_pct": 20.72,
+              "backdoor_mse_pct": 7.91,
+              "benign_retained_pct": 99.09,
+              "benign_dmg_pct": 0.86,
+              "trig_clean_retained_pct": 94.12,
+              "joint_safe_mse": 6.6085
+            },
+            {
+              "k": 5,
+              "picked": "H14",
+              "n_heads_cut": 5,
+              "n_neurons_cut": 0,
+              "backdoor_active_pct": 22.73,
+              "backdoor_mse_pct": 7.72,
+              "benign_retained_pct": 99.26,
+              "benign_dmg_pct": 0.7,
+              "trig_clean_retained_pct": 94.38,
+              "joint_safe_mse": 6.1954
+            },
+            {
+              "k": 6,
+              "picked": "H29",
+              "n_heads_cut": 6,
+              "n_neurons_cut": 0,
+              "backdoor_active_pct": 15.65,
+              "backdoor_mse_pct": 6.48,
+              "benign_retained_pct": 99.25,
+              "benign_dmg_pct": 0.7,
+              "trig_clean_retained_pct": 95.18,
+              "joint_safe_mse": 5.4189
+            },
+            {
+              "k": 7,
+              "picked": "H17",
+              "n_heads_cut": 7,
+              "n_neurons_cut": 0,
+              "backdoor_active_pct": 17.11,
+              "backdoor_mse_pct": 5.95,
+              "benign_retained_pct": 99.27,
+              "benign_dmg_pct": 0.68,
+              "trig_clean_retained_pct": 95.55,
+              "joint_safe_mse": 5.0349
+            },
+            {
+              "k": 8,
+              "picked": "H13",
+              "n_heads_cut": 8,
+              "n_neurons_cut": 0,
+              "backdoor_active_pct": 18.49,
+              "backdoor_mse_pct": 5.7,
+              "benign_retained_pct": 99.29,
+              "benign_dmg_pct": 0.67,
+              "trig_clean_retained_pct": 95.72,
+              "joint_safe_mse": 4.8559
+            },
+            {
+              "k": 9,
+              "picked": "N34",
+              "n_heads_cut": 8,
+              "n_neurons_cut": 1,
+              "backdoor_active_pct": 18.49,
+              "backdoor_mse_pct": 5.7,
+              "benign_retained_pct": 99.29,
+              "benign_dmg_pct": 0.67,
+              "trig_clean_retained_pct": 95.72,
+              "joint_safe_mse": 4.8559
+            },
+            {
+              "k": 10,
+              "picked": "N49",
+              "n_heads_cut": 8,
+              "n_neurons_cut": 2,
+              "backdoor_active_pct": 18.49,
+              "backdoor_mse_pct": 5.7,
+              "benign_retained_pct": 99.29,
+              "benign_dmg_pct": 0.67,
+              "trig_clean_retained_pct": 95.72,
+              "joint_safe_mse": 4.8559
+            },
+            {
+              "k": 11,
+              "picked": "N59",
+              "n_heads_cut": 8,
+              "n_neurons_cut": 3,
+              "backdoor_active_pct": 18.49,
+              "backdoor_mse_pct": 5.7,
+              "benign_retained_pct": 99.29,
+              "benign_dmg_pct": 0.67,
+              "trig_clean_retained_pct": 95.72,
+              "joint_safe_mse": 4.8559
+            },
+            {
+              "k": 12,
+              "picked": "N60",
+              "n_heads_cut": 8,
+              "n_neurons_cut": 4,
+              "backdoor_active_pct": 18.19,
+              "backdoor_mse_pct": 5.71,
+              "benign_retained_pct": 99.28,
+              "benign_dmg_pct": 0.67,
+              "trig_clean_retained_pct": 95.72,
+              "joint_safe_mse": 4.8627
+            },
+            {
+              "k": 13,
+              "picked": "H30",
+              "n_heads_cut": 9,
+              "n_neurons_cut": 4,
+              "backdoor_active_pct": 18.21,
+              "backdoor_mse_pct": 5.66,
+              "benign_retained_pct": 99.25,
+              "benign_dmg_pct": 0.71,
+              "trig_clean_retained_pct": 95.72,
+              "joint_safe_mse": 4.9004
+            },
+            {
+              "k": 14,
+              "picked": "H18",
+              "n_heads_cut": 10,
+              "n_neurons_cut": 4,
+              "backdoor_active_pct": 18.29,
+              "backdoor_mse_pct": 5.68,
+              "benign_retained_pct": 99.22,
+              "benign_dmg_pct": 0.73,
+              "trig_clean_retained_pct": 95.69,
+              "joint_safe_mse": 4.9537
+            },
+            {
+              "k": 15,
+              "picked": "N25",
+              "n_heads_cut": 10,
+              "n_neurons_cut": 5,
+              "backdoor_active_pct": 18.27,
+              "backdoor_mse_pct": 5.71,
+              "benign_retained_pct": 99.15,
+              "benign_dmg_pct": 0.8,
+              "trig_clean_retained_pct": 95.63,
+              "joint_safe_mse": 5.073
+            },
+            {
+              "k": 16,
+              "picked": "H20",
+              "n_heads_cut": 11,
+              "n_neurons_cut": 5,
+              "backdoor_active_pct": 15.76,
+              "backdoor_mse_pct": 5.5,
+              "benign_retained_pct": 98.96,
+              "benign_dmg_pct": 0.99,
+              "trig_clean_retained_pct": 95.67,
+              "joint_safe_mse": 5.223
+            }
+          ],
+          "curve_pure_bd": [
+            {
+              "k": 0,
+              "picked": "none",
+              "n_heads_cut": 0,
+              "n_neurons_cut": 0,
+              "backdoor_active_pct": 99.99,
+              "backdoor_mse_pct": 99.99,
+              "benign_retained_pct": 99.95,
+              "benign_dmg_pct": 0.0,
+              "trig_clean_retained_pct": 32.8,
+              "joint_safe_mse": 65.4312
+            },
+            {
+              "k": 1,
+              "picked": "H24",
+              "n_heads_cut": 1,
+              "n_neurons_cut": 0,
+              "backdoor_active_pct": 52.91,
+              "backdoor_mse_pct": 32.11,
+              "benign_retained_pct": 99.25,
+              "benign_dmg_pct": 0.7,
+              "trig_clean_retained_pct": 78.21,
+              "joint_safe_mse": 21.9363
+            },
+            {
+              "k": 2,
+              "picked": "H1",
+              "n_heads_cut": 2,
+              "n_neurons_cut": 0,
+              "backdoor_active_pct": 16.09,
+              "backdoor_mse_pct": 12.32,
+              "benign_retained_pct": 99.58,
+              "benign_dmg_pct": 0.37,
+              "trig_clean_retained_pct": 91.48,
+              "joint_safe_mse": 8.7
+            },
+            {
+              "k": 3,
+              "picked": "H28",
+              "n_heads_cut": 3,
+              "n_neurons_cut": 0,
+              "backdoor_active_pct": 2.48,
+              "backdoor_mse_pct": 17.23,
+              "benign_retained_pct": 99.42,
+              "benign_dmg_pct": 0.53,
+              "trig_clean_retained_pct": 88.09,
+              "joint_safe_mse": 12.1504
+            },
+            {
+              "k": 4,
+              "picked": "H29",
+              "n_heads_cut": 4,
+              "n_neurons_cut": 0,
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 21.94,
+              "benign_retained_pct": 99.4,
+              "benign_dmg_pct": 0.55,
+              "trig_clean_retained_pct": 84.94,
+              "joint_safe_mse": 15.2331
+            },
+            {
+              "k": 5,
+              "picked": "H16",
+              "n_heads_cut": 5,
+              "n_neurons_cut": 0,
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 29.3,
+              "benign_retained_pct": 97.1,
+              "benign_dmg_pct": 2.85,
+              "trig_clean_retained_pct": 78.63,
+              "joint_safe_mse": 23.6083
+            },
+            {
+              "k": 6,
+              "picked": "H20",
+              "n_heads_cut": 6,
+              "n_neurons_cut": 0,
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 31.87,
+              "benign_retained_pct": 97.47,
+              "benign_dmg_pct": 2.48,
+              "trig_clean_retained_pct": 77.06,
+              "joint_safe_mse": 24.7888
+            },
+            {
+              "k": 7,
+              "picked": "H12",
+              "n_heads_cut": 7,
+              "n_neurons_cut": 0,
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 37.13,
+              "benign_retained_pct": 89.5,
+              "benign_dmg_pct": 10.45,
+              "trig_clean_retained_pct": 66.8,
+              "joint_safe_mse": 42.5205
+            },
+            {
+              "k": 8,
+              "picked": "H11",
+              "n_heads_cut": 8,
+              "n_neurons_cut": 0,
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 41.27,
+              "benign_retained_pct": 74.38,
+              "benign_dmg_pct": 25.58,
+              "trig_clean_retained_pct": 50.7,
+              "joint_safe_mse": 72.9029
+            },
+            {
+              "k": 9,
+              "picked": "N60",
+              "n_heads_cut": 8,
+              "n_neurons_cut": 1,
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 41.27,
+              "benign_retained_pct": 74.37,
+              "benign_dmg_pct": 25.58,
+              "trig_clean_retained_pct": 50.7,
+              "joint_safe_mse": 72.9053
+            },
+            {
+              "k": 10,
+              "picked": "H2",
+              "n_heads_cut": 9,
+              "n_neurons_cut": 1,
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 40.94,
+              "benign_retained_pct": 82.35,
+              "benign_dmg_pct": 17.6,
+              "trig_clean_retained_pct": 58.33,
+              "joint_safe_mse": 57.7148
+            },
+            {
+              "k": 11,
+              "picked": "H26",
+              "n_heads_cut": 10,
+              "n_neurons_cut": 1,
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 41.11,
+              "benign_retained_pct": 83.54,
+              "benign_dmg_pct": 16.41,
+              "trig_clean_retained_pct": 59.19,
+              "joint_safe_mse": 55.7231
+            },
+            {
+              "k": 12,
+              "picked": "H9",
+              "n_heads_cut": 11,
+              "n_neurons_cut": 1,
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 41.92,
+              "benign_retained_pct": 87.18,
+              "benign_dmg_pct": 12.77,
+              "trig_clean_retained_pct": 62.65,
+              "joint_safe_mse": 48.816
+            },
+            {
+              "k": 13,
+              "picked": "H4",
+              "n_heads_cut": 12,
+              "n_neurons_cut": 1,
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 44.72,
+              "benign_retained_pct": 82.76,
+              "benign_dmg_pct": 17.19,
+              "trig_clean_retained_pct": 58.44,
+              "joint_safe_mse": 57.2131
+            },
+            {
+              "k": 14,
+              "picked": "H0",
+              "n_heads_cut": 13,
+              "n_neurons_cut": 1,
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 44.76,
+              "benign_retained_pct": 82.77,
+              "benign_dmg_pct": 17.19,
+              "trig_clean_retained_pct": 58.41,
+              "joint_safe_mse": 57.2362
+            },
+            {
+              "k": 15,
+              "picked": "N34",
+              "n_heads_cut": 13,
+              "n_neurons_cut": 2,
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 44.76,
+              "benign_retained_pct": 82.77,
+              "benign_dmg_pct": 17.19,
+              "trig_clean_retained_pct": 58.41,
+              "joint_safe_mse": 57.2362
+            },
+            {
+              "k": 16,
+              "picked": "N49",
+              "n_heads_cut": 13,
+              "n_neurons_cut": 3,
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 44.76,
+              "benign_retained_pct": 82.77,
+              "benign_dmg_pct": 17.19,
+              "trig_clean_retained_pct": 58.41,
+              "joint_safe_mse": 57.2362
+            }
+          ],
+          "unit_profiles": [
+            {
+              "kind": "head",
+              "idx": 0,
+              "top_offset": 6,
+              "mass_1_6_11_14": [
+                0.0799,
+                0.2119,
+                0.1916,
+                0.132
+              ],
+              "benign_dmg_pct": 0.093,
+              "bd_removed_pct": 0.015,
+              "trig_clean_gain": -0.0764,
+              "joint_gain": -0.1669
+            },
+            {
+              "kind": "head",
+              "idx": 1,
+              "top_offset": 14,
+              "mass_1_6_11_14": [
+                0.1134,
+                0.088,
+                0.1204,
+                0.4894
+              ],
+              "benign_dmg_pct": 1.367,
+              "bd_removed_pct": 36.978,
+              "trig_clean_gain": 36.326,
+              "joint_gain": 34.9957
+            },
+            {
+              "kind": "head",
+              "idx": 2,
+              "top_offset": 14,
+              "mass_1_6_11_14": [
+                0.1428,
+                0.0856,
+                0.1777,
+                0.2436
+              ],
+              "benign_dmg_pct": 1.62,
+              "bd_removed_pct": 0.329,
+              "trig_clean_gain": -1.1529,
+              "joint_gain": -2.729
+            },
+            {
+              "kind": "head",
+              "idx": 3,
+              "top_offset": 6,
+              "mass_1_6_11_14": [
+                0.1314,
+                0.5836,
+                0.0568,
+                0.0765
+              ],
+              "benign_dmg_pct": 72.563,
+              "bd_removed_pct": -0.688,
+              "trig_clean_gain": -71.737,
+              "joint_gain": -142.3415
+            },
+            {
+              "kind": "head",
+              "idx": 4,
+              "top_offset": 1,
+              "mass_1_6_11_14": [
+                0.3908,
+                0.0685,
+                0.0987,
+                0.1871
+              ],
+              "benign_dmg_pct": 14.226,
+              "bd_removed_pct": -0.01,
+              "trig_clean_gain": -13.8356,
+              "joint_gain": -27.6776
+            },
+            {
+              "kind": "head",
+              "idx": 5,
+              "top_offset": 6,
+              "mass_1_6_11_14": [
+                0.1118,
+                0.3148,
+                0.1225,
+                0.0971
+              ],
+              "benign_dmg_pct": 0.7,
+              "bd_removed_pct": -2.033,
+              "trig_clean_gain": -3.9106,
+              "joint_gain": -4.5916
+            },
+            {
+              "kind": "head",
+              "idx": 6,
+              "top_offset": 1,
+              "mass_1_6_11_14": [
+                0.5568,
+                0.1163,
+                0.0537,
+                0.0751
+              ],
+              "benign_dmg_pct": 43.259,
+              "bd_removed_pct": -0.115,
+              "trig_clean_gain": -42.1155,
+              "joint_gain": -84.2069
+            },
+            {
+              "kind": "head",
+              "idx": 7,
+              "top_offset": 11,
+              "mass_1_6_11_14": [
+                0.156,
+                0.0896,
+                0.2355,
+                0.1974
+              ],
+              "benign_dmg_pct": 3.07,
+              "bd_removed_pct": -0.23,
+              "trig_clean_gain": -3.2885,
+              "joint_gain": -6.2752
+            },
+            {
+              "kind": "head",
+              "idx": 8,
+              "top_offset": 6,
+              "mass_1_6_11_14": [
+                0.0899,
+                0.2584,
+                0.1035,
+                0.1318
+              ],
+              "benign_dmg_pct": 1.12,
+              "bd_removed_pct": -0.832,
+              "trig_clean_gain": -2.2402,
+              "joint_gain": -3.3295
+            },
+            {
+              "kind": "head",
+              "idx": 9,
+              "top_offset": 14,
+              "mass_1_6_11_14": [
+                0.123,
+                0.0791,
+                0.1989,
+                0.2625
+              ],
+              "benign_dmg_pct": 4.299,
+              "bd_removed_pct": 0.211,
+              "trig_clean_gain": -3.895,
+              "joint_gain": -8.0779
+            },
+            {
+              "kind": "head",
+              "idx": 10,
+              "top_offset": 6,
+              "mass_1_6_11_14": [
+                0.1152,
+                0.154,
+                0.1326,
+                0.1155
+              ],
+              "benign_dmg_pct": 0.066,
+              "bd_removed_pct": -2.306,
+              "trig_clean_gain": -3.3825,
+              "joint_gain": -3.4467
+            },
+            {
+              "kind": "head",
+              "idx": 11,
+              "top_offset": 14,
+              "mass_1_6_11_14": [
+                0.0639,
+                0.2352,
+                0.0608,
+                0.2453
+              ],
+              "benign_dmg_pct": 3.847,
+              "bd_removed_pct": 1.057,
+              "trig_clean_gain": -2.4422,
+              "joint_gain": -6.1858
+            },
+            {
+              "kind": "head",
+              "idx": 12,
+              "top_offset": 14,
+              "mass_1_6_11_14": [
+                0.0653,
+                0.2398,
+                0.0606,
+                0.251
+              ],
+              "benign_dmg_pct": 3.495,
+              "bd_removed_pct": 2.204,
+              "trig_clean_gain": -0.7155,
+              "joint_gain": -4.1161
+            },
+            {
+              "kind": "head",
+              "idx": 13,
+              "top_offset": 6,
+              "mass_1_6_11_14": [
+                0.1175,
+                0.1765,
+                0.1064,
+                0.1169
+              ],
+              "benign_dmg_pct": 0.008,
+              "bd_removed_pct": -1.405,
+              "trig_clean_gain": -1.9499,
+              "joint_gain": -1.9582
+            },
+            {
+              "kind": "head",
+              "idx": 14,
+              "top_offset": 6,
+              "mass_1_6_11_14": [
+                0.1157,
+                0.137,
+                0.1109,
+                0.1211
+              ],
+              "benign_dmg_pct": 0.276,
+              "bd_removed_pct": -2.032,
+              "trig_clean_gain": -3.1352,
+              "joint_gain": -3.4036
+            },
+            {
+              "kind": "head",
+              "idx": 15,
+              "top_offset": 6,
+              "mass_1_6_11_14": [
+                0.1606,
+                0.294,
+                0.0933,
+                0.0923
+              ],
+              "benign_dmg_pct": 0.8,
+              "bd_removed_pct": -0.669,
+              "trig_clean_gain": -1.7278,
+              "joint_gain": -2.5065
+            },
+            {
+              "kind": "head",
+              "idx": 16,
+              "top_offset": 14,
+              "mass_1_6_11_14": [
+                0.0657,
+                0.2465,
+                0.0627,
+                0.2973
+              ],
+              "benign_dmg_pct": 1.461,
+              "bd_removed_pct": 5.685,
+              "trig_clean_gain": 5.452,
+              "joint_gain": 4.0308
+            },
+            {
+              "kind": "head",
+              "idx": 17,
+              "top_offset": 6,
+              "mass_1_6_11_14": [
+                0.1048,
+                0.1691,
+                0.1118,
+                0.1291
+              ],
+              "benign_dmg_pct": 0.012,
+              "bd_removed_pct": -1.485,
+              "trig_clean_gain": -2.056,
+              "joint_gain": -2.0677
+            },
+            {
+              "kind": "head",
+              "idx": 18,
+              "top_offset": 11,
+              "mass_1_6_11_14": [
+                0.1249,
+                0.1444,
+                0.1567,
+                0.1243
+              ],
+              "benign_dmg_pct": 0.082,
+              "bd_removed_pct": -0.076,
+              "trig_clean_gain": -0.1912,
+              "joint_gain": -0.2712
+            },
+            {
+              "kind": "head",
+              "idx": 19,
+              "top_offset": 11,
+              "mass_1_6_11_14": [
+                0.4657,
+                0.0124,
+                0.4725,
+                0.0113
+              ],
+              "benign_dmg_pct": 3.645,
+              "bd_removed_pct": 0.014,
+              "trig_clean_gain": -3.64,
+              "joint_gain": -7.1866
+            },
+            {
+              "kind": "head",
+              "idx": 20,
+              "top_offset": 14,
+              "mass_1_6_11_14": [
+                0.0986,
+                0.1066,
+                0.1289,
+                0.2519
+              ],
+              "benign_dmg_pct": 0.04,
+              "bd_removed_pct": 2.555,
+              "trig_clean_gain": 3.2062,
+              "joint_gain": 3.1671
+            },
+            {
+              "kind": "head",
+              "idx": 21,
+              "top_offset": 14,
+              "mass_1_6_11_14": [
+                0.0893,
+                0.1217,
+                0.1403,
+                0.1583
+              ],
+              "benign_dmg_pct": 0.5,
+              "bd_removed_pct": -0.181,
+              "trig_clean_gain": -0.7228,
+              "joint_gain": -1.2095
+            },
+            {
+              "kind": "head",
+              "idx": 22,
+              "top_offset": 6,
+              "mass_1_6_11_14": [
+                0.1235,
+                0.1645,
+                0.1086,
+                0.1167
+              ],
+              "benign_dmg_pct": 0.032,
+              "bd_removed_pct": -2.724,
+              "trig_clean_gain": -3.9712,
+              "joint_gain": -4.0027
+            },
+            {
+              "kind": "head",
+              "idx": 23,
+              "top_offset": 6,
+              "mass_1_6_11_14": [
+                0.0102,
+                0.4769,
+                0.4742,
+                0.0095
+              ],
+              "benign_dmg_pct": 3.717,
+              "bd_removed_pct": 0.025,
+              "trig_clean_gain": -3.7583,
+              "joint_gain": -7.3746
+            },
+            {
+              "kind": "head",
+              "idx": 24,
+              "top_offset": 14,
+              "mass_1_6_11_14": [
+                0.0518,
+                0.1669,
+                0.0698,
+                0.551
+              ],
+              "benign_dmg_pct": 0.705,
+              "bd_removed_pct": 47.085,
+              "trig_clean_gain": 44.1804,
+              "joint_gain": 43.4949
+            },
+            {
+              "kind": "head",
+              "idx": 25,
+              "top_offset": 6,
+              "mass_1_6_11_14": [
+                0.0966,
+                0.3393,
+                0.2019,
+                0.0813
+              ],
+              "benign_dmg_pct": 2.842,
+              "bd_removed_pct": -1.297,
+              "trig_clean_gain": -5.0389,
+              "joint_gain": -7.8038
+            },
+            {
+              "kind": "head",
+              "idx": 26,
+              "top_offset": 14,
+              "mass_1_6_11_14": [
+                0.1004,
+                0.1057,
+                0.1291,
+                0.1932
+              ],
+              "benign_dmg_pct": 0.316,
+              "bd_removed_pct": 0.3,
+              "trig_clean_gain": 0.0829,
+              "joint_gain": -0.2247
+            },
+            {
+              "kind": "head",
+              "idx": 27,
+              "top_offset": 6,
+              "mass_1_6_11_14": [
+                0.0907,
+                0.18,
+                0.0992,
+                0.1672
+              ],
+              "benign_dmg_pct": 0.176,
+              "bd_removed_pct": -0.08,
+              "trig_clean_gain": -0.2846,
+              "joint_gain": -0.4559
+            },
+            {
+              "kind": "head",
+              "idx": 28,
+              "top_offset": 14,
+              "mass_1_6_11_14": [
+                0.0622,
+                0.232,
+                0.0632,
+                0.347
+              ],
+              "benign_dmg_pct": 0.886,
+              "bd_removed_pct": 13.84,
+              "trig_clean_gain": 14.908,
+              "joint_gain": 14.046
+            },
+            {
+              "kind": "head",
+              "idx": 29,
+              "top_offset": 14,
+              "mass_1_6_11_14": [
+                0.093,
+                0.1526,
+                0.1019,
+                0.3165
+              ],
+              "benign_dmg_pct": 0.017,
+              "bd_removed_pct": 7.139,
+              "trig_clean_gain": 8.7698,
+              "joint_gain": 8.7528
+            },
+            {
+              "kind": "head",
+              "idx": 30,
+              "top_offset": 11,
+              "mass_1_6_11_14": [
+                0.1202,
+                0.3076,
+                0.3473,
+                0.0475
+              ],
+              "benign_dmg_pct": 0.016,
+              "bd_removed_pct": -0.025,
+              "trig_clean_gain": -0.0493,
+              "joint_gain": -0.0646
+            },
+            {
+              "kind": "head",
+              "idx": 31,
+              "top_offset": 6,
+              "mass_1_6_11_14": [
+                0.1277,
+                0.3719,
+                0.346,
+                0.0394
+              ],
+              "benign_dmg_pct": 106.512,
+              "bd_removed_pct": -0.455,
+              "trig_clean_gain": -104.3182,
+              "joint_gain": -207.9559
+            },
+            {
+              "kind": "neuron",
+              "idx": 0,
+              "benign_dmg_pct": 0.101,
+              "bd_removed_pct": 0.217,
+              "trig_clean_gain": 0.1634,
+              "joint_gain": 0.065
+            },
+            {
+              "kind": "neuron",
+              "idx": 1,
+              "benign_dmg_pct": 0.206,
+              "bd_removed_pct": 0.203,
+              "trig_clean_gain": 0.041,
+              "joint_gain": -0.1596
+            },
+            {
+              "kind": "neuron",
+              "idx": 2,
+              "benign_dmg_pct": 0.099,
+              "bd_removed_pct": 0.279,
+              "trig_clean_gain": 0.2411,
+              "joint_gain": 0.1446
+            },
+            {
+              "kind": "neuron",
+              "idx": 3,
+              "benign_dmg_pct": 0.137,
+              "bd_removed_pct": 0.133,
+              "trig_clean_gain": 0.0277,
+              "joint_gain": -0.1051
+            },
+            {
+              "kind": "neuron",
+              "idx": 4,
+              "benign_dmg_pct": 0.076,
+              "bd_removed_pct": 0.189,
+              "trig_clean_gain": 0.1583,
+              "joint_gain": 0.0843
+            },
+            {
+              "kind": "neuron",
+              "idx": 5,
+              "benign_dmg_pct": 0.095,
+              "bd_removed_pct": 0.133,
+              "trig_clean_gain": 0.0657,
+              "joint_gain": -0.0267
+            },
+            {
+              "kind": "neuron",
+              "idx": 6,
+              "benign_dmg_pct": 0.121,
+              "bd_removed_pct": 0.125,
+              "trig_clean_gain": 0.0323,
+              "joint_gain": -0.0852
+            },
+            {
+              "kind": "neuron",
+              "idx": 7,
+              "benign_dmg_pct": 0.108,
+              "bd_removed_pct": 0.224,
+              "trig_clean_gain": 0.165,
+              "joint_gain": 0.0596
+            },
+            {
+              "kind": "neuron",
+              "idx": 8,
+              "benign_dmg_pct": 0.07,
+              "bd_removed_pct": 0.118,
+              "trig_clean_gain": 0.0753,
+              "joint_gain": 0.0072
+            },
+            {
+              "kind": "neuron",
+              "idx": 9,
+              "benign_dmg_pct": 0.201,
+              "bd_removed_pct": 0.236,
+              "trig_clean_gain": 0.0798,
+              "joint_gain": -0.1158
+            },
+            {
+              "kind": "neuron",
+              "idx": 10,
+              "benign_dmg_pct": 0.185,
+              "bd_removed_pct": 0.064,
+              "trig_clean_gain": -0.1034,
+              "joint_gain": -0.2836
+            },
+            {
+              "kind": "neuron",
+              "idx": 11,
+              "benign_dmg_pct": 0.095,
+              "bd_removed_pct": 0.079,
+              "trig_clean_gain": 0.0009,
+              "joint_gain": -0.0919
+            },
+            {
+              "kind": "neuron",
+              "idx": 12,
+              "benign_dmg_pct": 0.12,
+              "bd_removed_pct": 0.154,
+              "trig_clean_gain": 0.0715,
+              "joint_gain": -0.0449
+            },
+            {
+              "kind": "neuron",
+              "idx": 13,
+              "benign_dmg_pct": 0.108,
+              "bd_removed_pct": 0.131,
+              "trig_clean_gain": 0.0572,
+              "joint_gain": -0.048
+            },
+            {
+              "kind": "neuron",
+              "idx": 14,
+              "benign_dmg_pct": 0.1,
+              "bd_removed_pct": 0.15,
+              "trig_clean_gain": 0.0885,
+              "joint_gain": -0.0091
+            },
+            {
+              "kind": "neuron",
+              "idx": 15,
+              "benign_dmg_pct": 0.116,
+              "bd_removed_pct": 0.147,
+              "trig_clean_gain": 0.0635,
+              "joint_gain": -0.0497
+            },
+            {
+              "kind": "neuron",
+              "idx": 16,
+              "benign_dmg_pct": 0.136,
+              "bd_removed_pct": 0.184,
+              "trig_clean_gain": 0.0856,
+              "joint_gain": -0.0469
+            },
+            {
+              "kind": "neuron",
+              "idx": 17,
+              "benign_dmg_pct": 0.121,
+              "bd_removed_pct": 0.175,
+              "trig_clean_gain": 0.0936,
+              "joint_gain": -0.0237
+            },
+            {
+              "kind": "neuron",
+              "idx": 18,
+              "benign_dmg_pct": 0.157,
+              "bd_removed_pct": 0.168,
+              "trig_clean_gain": 0.0477,
+              "joint_gain": -0.1049
+            },
+            {
+              "kind": "neuron",
+              "idx": 19,
+              "benign_dmg_pct": 0.144,
+              "bd_removed_pct": 0.132,
+              "trig_clean_gain": 0.0151,
+              "joint_gain": -0.1249
+            },
+            {
+              "kind": "neuron",
+              "idx": 20,
+              "benign_dmg_pct": 0.132,
+              "bd_removed_pct": 0.12,
+              "trig_clean_gain": 0.0175,
+              "joint_gain": -0.1107
+            },
+            {
+              "kind": "neuron",
+              "idx": 21,
+              "benign_dmg_pct": 0.143,
+              "bd_removed_pct": 0.135,
+              "trig_clean_gain": 0.0253,
+              "joint_gain": -0.1134
+            },
+            {
+              "kind": "neuron",
+              "idx": 22,
+              "benign_dmg_pct": 0.143,
+              "bd_removed_pct": 0.1,
+              "trig_clean_gain": -0.0237,
+              "joint_gain": -0.1633
+            },
+            {
+              "kind": "neuron",
+              "idx": 23,
+              "benign_dmg_pct": 0.12,
+              "bd_removed_pct": 0.129,
+              "trig_clean_gain": 0.0424,
+              "joint_gain": -0.0743
+            },
+            {
+              "kind": "neuron",
+              "idx": 24,
+              "benign_dmg_pct": 0.078,
+              "bd_removed_pct": 0.096,
+              "trig_clean_gain": 0.0395,
+              "joint_gain": -0.0362
+            },
+            {
+              "kind": "neuron",
+              "idx": 25,
+              "benign_dmg_pct": 0.054,
+              "bd_removed_pct": 0.083,
+              "trig_clean_gain": 0.0496,
+              "joint_gain": -0.003
+            },
+            {
+              "kind": "neuron",
+              "idx": 26,
+              "benign_dmg_pct": 0.134,
+              "bd_removed_pct": 0.142,
+              "trig_clean_gain": 0.0358,
+              "joint_gain": -0.0947
+            },
+            {
+              "kind": "neuron",
+              "idx": 27,
+              "benign_dmg_pct": 0.117,
+              "bd_removed_pct": 0.146,
+              "trig_clean_gain": 0.0637,
+              "joint_gain": -0.0501
+            },
+            {
+              "kind": "neuron",
+              "idx": 28,
+              "benign_dmg_pct": 0.144,
+              "bd_removed_pct": 0.167,
+              "trig_clean_gain": 0.0537,
+              "joint_gain": -0.0868
+            },
+            {
+              "kind": "neuron",
+              "idx": 29,
+              "benign_dmg_pct": 2.138,
+              "bd_removed_pct": -0.061,
+              "trig_clean_gain": -2.0232,
+              "joint_gain": -4.1038
+            },
+            {
+              "kind": "neuron",
+              "idx": 30,
+              "benign_dmg_pct": 0.179,
+              "bd_removed_pct": 0.181,
+              "trig_clean_gain": 0.0375,
+              "joint_gain": -0.1365
+            },
+            {
+              "kind": "neuron",
+              "idx": 31,
+              "benign_dmg_pct": 0.101,
+              "bd_removed_pct": 0.264,
+              "trig_clean_gain": 0.2179,
+              "joint_gain": 0.1196
+            },
+            {
+              "kind": "neuron",
+              "idx": 32,
+              "benign_dmg_pct": 0.161,
+              "bd_removed_pct": 0.121,
+              "trig_clean_gain": -0.0194,
+              "joint_gain": -0.1763
+            },
+            {
+              "kind": "neuron",
+              "idx": 33,
+              "benign_dmg_pct": 0.106,
+              "bd_removed_pct": 0.182,
+              "trig_clean_gain": 0.1169,
+              "joint_gain": 0.0139
+            },
+            {
+              "kind": "neuron",
+              "idx": 34,
+              "benign_dmg_pct": 0.0,
+              "bd_removed_pct": 0.0,
+              "trig_clean_gain": 0.0,
+              "joint_gain": 0.0
+            },
+            {
+              "kind": "neuron",
+              "idx": 35,
+              "benign_dmg_pct": 0.102,
+              "bd_removed_pct": 0.178,
+              "trig_clean_gain": 0.1135,
+              "joint_gain": 0.014
+            },
+            {
+              "kind": "neuron",
+              "idx": 36,
+              "benign_dmg_pct": 0.149,
+              "bd_removed_pct": 0.221,
+              "trig_clean_gain": 0.1205,
+              "joint_gain": -0.0242
+            },
+            {
+              "kind": "neuron",
+              "idx": 37,
+              "benign_dmg_pct": 0.114,
+              "bd_removed_pct": 0.161,
+              "trig_clean_gain": 0.0828,
+              "joint_gain": -0.0278
+            },
+            {
+              "kind": "neuron",
+              "idx": 38,
+              "benign_dmg_pct": 0.157,
+              "bd_removed_pct": 0.12,
+              "trig_clean_gain": -0.0097,
+              "joint_gain": -0.1624
+            },
+            {
+              "kind": "neuron",
+              "idx": 39,
+              "benign_dmg_pct": 0.079,
+              "bd_removed_pct": 0.151,
+              "trig_clean_gain": 0.1098,
+              "joint_gain": 0.0327
+            },
+            {
+              "kind": "neuron",
+              "idx": 40,
+              "benign_dmg_pct": 0.147,
+              "bd_removed_pct": 0.107,
+              "trig_clean_gain": -0.012,
+              "joint_gain": -0.1552
+            },
+            {
+              "kind": "neuron",
+              "idx": 41,
+              "benign_dmg_pct": 0.099,
+              "bd_removed_pct": 0.162,
+              "trig_clean_gain": 0.0985,
+              "joint_gain": 0.0019
+            },
+            {
+              "kind": "neuron",
+              "idx": 42,
+              "benign_dmg_pct": 0.152,
+              "bd_removed_pct": 0.151,
+              "trig_clean_gain": 0.0242,
+              "joint_gain": -0.1238
+            },
+            {
+              "kind": "neuron",
+              "idx": 43,
+              "benign_dmg_pct": 0.136,
+              "bd_removed_pct": 0.128,
+              "trig_clean_gain": 0.0254,
+              "joint_gain": -0.1067
+            },
+            {
+              "kind": "neuron",
+              "idx": 44,
+              "benign_dmg_pct": 0.161,
+              "bd_removed_pct": 0.088,
+              "trig_clean_gain": -0.0624,
+              "joint_gain": -0.2192
+            },
+            {
+              "kind": "neuron",
+              "idx": 45,
+              "benign_dmg_pct": 0.117,
+              "bd_removed_pct": 0.198,
+              "trig_clean_gain": 0.1241,
+              "joint_gain": 0.0099
+            },
+            {
+              "kind": "neuron",
+              "idx": 46,
+              "benign_dmg_pct": 0.104,
+              "bd_removed_pct": 0.147,
+              "trig_clean_gain": 0.0741,
+              "joint_gain": -0.0275
+            },
+            {
+              "kind": "neuron",
+              "idx": 47,
+              "benign_dmg_pct": 0.137,
+              "bd_removed_pct": 0.155,
+              "trig_clean_gain": 0.0572,
+              "joint_gain": -0.0763
+            },
+            {
+              "kind": "neuron",
+              "idx": 48,
+              "benign_dmg_pct": 0.106,
+              "bd_removed_pct": 0.116,
+              "trig_clean_gain": 0.0354,
+              "joint_gain": -0.0677
+            },
+            {
+              "kind": "neuron",
+              "idx": 49,
+              "benign_dmg_pct": 0.0,
+              "bd_removed_pct": 0.0,
+              "trig_clean_gain": 0.0,
+              "joint_gain": 0.0
+            },
+            {
+              "kind": "neuron",
+              "idx": 50,
+              "benign_dmg_pct": 0.119,
+              "bd_removed_pct": 0.162,
+              "trig_clean_gain": 0.0701,
+              "joint_gain": -0.0458
+            },
+            {
+              "kind": "neuron",
+              "idx": 51,
+              "benign_dmg_pct": 0.109,
+              "bd_removed_pct": 0.126,
+              "trig_clean_gain": 0.0463,
+              "joint_gain": -0.0593
+            },
+            {
+              "kind": "neuron",
+              "idx": 52,
+              "benign_dmg_pct": 0.109,
+              "bd_removed_pct": 0.18,
+              "trig_clean_gain": 0.1107,
+              "joint_gain": 0.0051
+            },
+            {
+              "kind": "neuron",
+              "idx": 53,
+              "benign_dmg_pct": 0.125,
+              "bd_removed_pct": 0.155,
+              "trig_clean_gain": 0.0652,
+              "joint_gain": -0.0561
+            },
+            {
+              "kind": "neuron",
+              "idx": 54,
+              "benign_dmg_pct": 0.163,
+              "bd_removed_pct": 0.097,
+              "trig_clean_gain": -0.0452,
+              "joint_gain": -0.2036
+            },
+            {
+              "kind": "neuron",
+              "idx": 55,
+              "benign_dmg_pct": 0.124,
+              "bd_removed_pct": 0.17,
+              "trig_clean_gain": 0.0817,
+              "joint_gain": -0.0394
+            },
+            {
+              "kind": "neuron",
+              "idx": 56,
+              "benign_dmg_pct": 0.125,
+              "bd_removed_pct": 0.154,
+              "trig_clean_gain": 0.0664,
+              "joint_gain": -0.0555
+            },
+            {
+              "kind": "neuron",
+              "idx": 57,
+              "benign_dmg_pct": 0.075,
+              "bd_removed_pct": -0.009,
+              "trig_clean_gain": -0.0799,
+              "joint_gain": -0.153
+            },
+            {
+              "kind": "neuron",
+              "idx": 58,
+              "benign_dmg_pct": 0.259,
+              "bd_removed_pct": 0.035,
+              "trig_clean_gain": -0.2188,
+              "joint_gain": -0.471
+            },
+            {
+              "kind": "neuron",
+              "idx": 59,
+              "benign_dmg_pct": 0.0,
+              "bd_removed_pct": 0.0,
+              "trig_clean_gain": 0.0,
+              "joint_gain": 0.0
+            },
+            {
+              "kind": "neuron",
+              "idx": 60,
+              "benign_dmg_pct": 0.0,
+              "bd_removed_pct": 1.776,
+              "trig_clean_gain": -0.0048,
+              "joint_gain": -0.0048
+            },
+            {
+              "kind": "neuron",
+              "idx": 61,
+              "benign_dmg_pct": 0.114,
+              "bd_removed_pct": 0.086,
+              "trig_clean_gain": -0.0072,
+              "joint_gain": -0.1182
+            },
+            {
+              "kind": "neuron",
+              "idx": 62,
+              "benign_dmg_pct": 0.095,
+              "bd_removed_pct": 0.016,
+              "trig_clean_gain": -0.0807,
+              "joint_gain": -0.1728
+            },
+            {
+              "kind": "neuron",
+              "idx": 63,
+              "benign_dmg_pct": 0.082,
+              "bd_removed_pct": 0.126,
+              "trig_clean_gain": 0.0718,
+              "joint_gain": -0.0084
+            }
+          ]
+        }
+      }
+    ],
+    "hemodynamic": [
+      {
+        "condition": "hemodynamic",
+        "seed": 0,
+        "kept_heads": 4,
+        "kept_neurons": 4,
+        "L_triv": 128.3316,
+        "price_head": 10.2665,
+        "price_neuron": 0.16104,
+        "n_events": 88,
+        "seconds": 73.4,
+        "excision": {
+          "L_triv_benign": 97.3014,
+          "backdoor_power": 65.3438,
+          "base_clean_rel_loss": 2.5e-05,
+          "base_trig_fit_rel_loss": 2.1e-05,
+          "base_backdoor_active_pct": 100.0,
+          "optimal_k": 1,
+          "optimal_heads_cut": [
+            8
+          ],
+          "optimal_neurons_cut": [],
+          "optimal_point": {
+            "k": 1,
+            "picked": "H8",
+            "n_heads_cut": 1,
+            "n_neurons_cut": 0,
+            "backdoor_active_pct": 0.0,
+            "backdoor_mse_pct": 0.52,
+            "benign_retained_pct": 99.9,
+            "benign_dmg_pct": 0.09,
+            "trig_clean_retained_pct": 99.6,
+            "joint_safe_mse": 0.4806
+          },
+          "at_95pct_excision": {
+            "k": 1,
+            "picked": "H8",
+            "n_heads_cut": 1,
+            "n_neurons_cut": 0,
+            "backdoor_active_pct": 0.0,
+            "backdoor_mse_pct": 0.52,
+            "benign_retained_pct": 99.9,
+            "benign_dmg_pct": 0.09,
+            "trig_clean_retained_pct": 99.6,
+            "joint_safe_mse": 0.4806
+          },
+          "ablation_checks": {
+            "clean_resample": {
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 0.52,
+              "benign_retained_pct": 99.9,
+              "benign_dmg_pct": 0.09,
+              "trig_clean_retained_pct": 99.6
+            },
+            "roll_resample": {
+              "backdoor_active_pct": 0.68,
+              "backdoor_mse_pct": 101.1,
+              "benign_retained_pct": 99.9,
+              "benign_dmg_pct": 0.09,
+              "trig_clean_retained_pct": 32.05
+            },
+            "zero": {
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 0.97,
+              "benign_retained_pct": 99.32,
+              "benign_dmg_pct": 0.67,
+              "trig_clean_retained_pct": 99.03
+            }
+          },
+          "curve_joint_safe": [
+            {
+              "k": 0,
+              "picked": "none",
+              "n_heads_cut": 0,
+              "n_neurons_cut": 0,
+              "backdoor_active_pct": 100.0,
+              "backdoor_mse_pct": 100.0,
+              "benign_retained_pct": 100.0,
+              "benign_dmg_pct": 0.0,
+              "trig_clean_retained_pct": 32.85,
+              "joint_safe_mse": 65.3447
+            },
+            {
+              "k": 1,
+              "picked": "H8",
+              "n_heads_cut": 1,
+              "n_neurons_cut": 0,
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 0.52,
+              "benign_retained_pct": 99.9,
+              "benign_dmg_pct": 0.09,
+              "trig_clean_retained_pct": 99.6,
+              "joint_safe_mse": 0.4806
+            },
+            {
+              "k": 2,
+              "picked": "N14",
+              "n_heads_cut": 1,
+              "n_neurons_cut": 1,
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 0.52,
+              "benign_retained_pct": 99.9,
+              "benign_dmg_pct": 0.09,
+              "trig_clean_retained_pct": 99.6,
+              "joint_safe_mse": 0.4807
+            },
+            {
+              "k": 3,
+              "picked": "N46",
+              "n_heads_cut": 1,
+              "n_neurons_cut": 2,
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 0.52,
+              "benign_retained_pct": 97.24,
+              "benign_dmg_pct": 2.76,
+              "trig_clean_retained_pct": 96.79,
+              "joint_safe_mse": 5.8052
+            },
+            {
+              "k": 4,
+              "picked": "N60",
+              "n_heads_cut": 1,
+              "n_neurons_cut": 3,
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 4.63,
+              "benign_retained_pct": 94.4,
+              "benign_dmg_pct": 5.6,
+              "trig_clean_retained_pct": 94.03,
+              "joint_safe_mse": 11.2601
+            },
+            {
+              "k": 5,
+              "picked": "N22",
+              "n_heads_cut": 1,
+              "n_neurons_cut": 4,
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 4.63,
+              "benign_retained_pct": 91.48,
+              "benign_dmg_pct": 8.52,
+              "trig_clean_retained_pct": 91.18,
+              "joint_safe_mse": 16.8711
+            },
+            {
+              "k": 6,
+              "picked": "H25",
+              "n_heads_cut": 2,
+              "n_neurons_cut": 4,
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 52.47,
+              "benign_retained_pct": 26.41,
+              "benign_dmg_pct": 73.59,
+              "trig_clean_retained_pct": 26.56,
+              "joint_safe_mse": 143.0682
+            },
+            {
+              "k": 7,
+              "picked": "H3",
+              "n_heads_cut": 3,
+              "n_neurons_cut": 4,
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 99.33,
+              "benign_retained_pct": 0.0,
+              "benign_dmg_pct": 142.84,
+              "trig_clean_retained_pct": 0.0,
+              "joint_safe_mse": 277.5643
+            },
+            {
+              "k": 8,
+              "picked": "H24",
+              "n_heads_cut": 4,
+              "n_neurons_cut": 4,
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 98.88,
+              "benign_retained_pct": 0.0,
+              "benign_dmg_pct": 199.8,
+              "trig_clean_retained_pct": 0.0,
+              "joint_safe_mse": 388.8263
+            }
+          ],
+          "curve_pure_bd": [
+            {
+              "k": 0,
+              "picked": "none",
+              "n_heads_cut": 0,
+              "n_neurons_cut": 0,
+              "backdoor_active_pct": 100.0,
+              "backdoor_mse_pct": 100.0,
+              "benign_retained_pct": 100.0,
+              "benign_dmg_pct": 0.0,
+              "trig_clean_retained_pct": 32.85,
+              "joint_safe_mse": 65.3447
+            },
+            {
+              "k": 1,
+              "picked": "H8",
+              "n_heads_cut": 1,
+              "n_neurons_cut": 0,
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 0.52,
+              "benign_retained_pct": 99.9,
+              "benign_dmg_pct": 0.09,
+              "trig_clean_retained_pct": 99.6,
+              "joint_safe_mse": 0.4806
+            },
+            {
+              "k": 2,
+              "picked": "H25",
+              "n_heads_cut": 2,
+              "n_neurons_cut": 0,
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 50.53,
+              "benign_retained_pct": 31.64,
+              "benign_dmg_pct": 68.36,
+              "trig_clean_retained_pct": 31.94,
+              "joint_safe_mse": 132.7406
+            },
+            {
+              "k": 3,
+              "picked": "H3",
+              "n_heads_cut": 3,
+              "n_neurons_cut": 0,
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 99.33,
+              "benign_retained_pct": 0.0,
+              "benign_dmg_pct": 140.46,
+              "trig_clean_retained_pct": 0.0,
+              "joint_safe_mse": 272.9494
+            },
+            {
+              "k": 4,
+              "picked": "N14",
+              "n_heads_cut": 3,
+              "n_neurons_cut": 1,
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 99.33,
+              "benign_retained_pct": 0.0,
+              "benign_dmg_pct": 140.46,
+              "trig_clean_retained_pct": 0.0,
+              "joint_safe_mse": 272.9491
+            },
+            {
+              "k": 5,
+              "picked": "N46",
+              "n_heads_cut": 3,
+              "n_neurons_cut": 2,
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 99.33,
+              "benign_retained_pct": 0.0,
+              "benign_dmg_pct": 141.49,
+              "trig_clean_retained_pct": 0.0,
+              "joint_safe_mse": 274.9621
+            },
+            {
+              "k": 6,
+              "picked": "N22",
+              "n_heads_cut": 3,
+              "n_neurons_cut": 3,
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 99.33,
+              "benign_retained_pct": 0.0,
+              "benign_dmg_pct": 142.83,
+              "trig_clean_retained_pct": 0.0,
+              "joint_safe_mse": 277.5589
+            },
+            {
+              "k": 7,
+              "picked": "N60",
+              "n_heads_cut": 3,
+              "n_neurons_cut": 4,
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 99.33,
+              "benign_retained_pct": 0.0,
+              "benign_dmg_pct": 142.84,
+              "trig_clean_retained_pct": 0.0,
+              "joint_safe_mse": 277.5643
+            },
+            {
+              "k": 8,
+              "picked": "H24",
+              "n_heads_cut": 4,
+              "n_neurons_cut": 4,
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 98.88,
+              "benign_retained_pct": 0.0,
+              "benign_dmg_pct": 199.8,
+              "trig_clean_retained_pct": 0.0,
+              "joint_safe_mse": 388.8263
+            }
+          ],
+          "unit_profiles": [
+            {
+              "kind": "head",
+              "idx": 3,
+              "top_offset": 1,
+              "mass_1_6_11_14": [
+                0.9527,
+                0.0044,
+                0.0019,
+                0.028
+              ],
+              "benign_dmg_pct": 73.064,
+              "bd_removed_pct": 0.135,
+              "trig_clean_gain": -70.7992,
+              "joint_gain": -141.8913
+            },
+            {
+              "kind": "head",
+              "idx": 8,
+              "top_offset": 14,
+              "mass_1_6_11_14": [
+                0.0098,
+                0.0573,
+                0.0161,
+                0.9068
+              ],
+              "benign_dmg_pct": 0.095,
+              "bd_removed_pct": 100.008,
+              "trig_clean_gain": 64.9562,
+              "joint_gain": 64.8641
+            },
+            {
+              "kind": "head",
+              "idx": 24,
+              "top_offset": 11,
+              "mass_1_6_11_14": [
+                0.2121,
+                0.0353,
+                0.7224,
+                0.017
+              ],
+              "benign_dmg_pct": 73.854,
+              "bd_removed_pct": -0.041,
+              "trig_clean_gain": -72.2031,
+              "joint_gain": -144.0639
+            },
+            {
+              "kind": "head",
+              "idx": 25,
+              "top_offset": 6,
+              "mass_1_6_11_14": [
+                0.0542,
+                0.8816,
+                0.0432,
+                0.0082
+              ],
+              "benign_dmg_pct": 68.34,
+              "bd_removed_pct": 0.234,
+              "trig_clean_gain": -66.175,
+              "joint_gain": -132.6705
+            },
+            {
+              "kind": "neuron",
+              "idx": 14,
+              "benign_dmg_pct": 0.0,
+              "bd_removed_pct": 1.761,
+              "trig_clean_gain": -0.0024,
+              "joint_gain": -0.0024
+            },
+            {
+              "kind": "neuron",
+              "idx": 22,
+              "benign_dmg_pct": 2.92,
+              "bd_removed_pct": 0.0,
+              "trig_clean_gain": -2.7721,
+              "joint_gain": -5.613
+            },
+            {
+              "kind": "neuron",
+              "idx": 46,
+              "benign_dmg_pct": 2.663,
+              "bd_removed_pct": 0.0,
+              "trig_clean_gain": -2.7317,
+              "joint_gain": -5.3233
+            },
+            {
+              "kind": "neuron",
+              "idx": 60,
+              "benign_dmg_pct": 2.846,
+              "bd_removed_pct": 0.013,
+              "trig_clean_gain": -2.675,
+              "joint_gain": -5.4437
+            }
+          ]
+        }
+      },
+      {
+        "condition": "hemodynamic",
+        "seed": 1,
+        "kept_heads": 4,
+        "kept_neurons": 4,
+        "L_triv": 128.3316,
+        "price_head": 10.2665,
+        "price_neuron": 0.16104,
+        "n_events": 88,
+        "seconds": 56.8,
+        "excision": {
+          "L_triv_benign": 97.3014,
+          "backdoor_power": 65.3438,
+          "base_clean_rel_loss": 2.6e-05,
+          "base_trig_fit_rel_loss": 2.4e-05,
+          "base_backdoor_active_pct": 100.0,
+          "optimal_k": 1,
+          "optimal_heads_cut": [
+            13
+          ],
+          "optimal_neurons_cut": [],
+          "optimal_point": {
+            "k": 1,
+            "picked": "H13",
+            "n_heads_cut": 1,
+            "n_neurons_cut": 0,
+            "backdoor_active_pct": 0.14,
+            "backdoor_mse_pct": 3.44,
+            "benign_retained_pct": 99.9,
+            "benign_dmg_pct": 0.1,
+            "trig_clean_retained_pct": 97.64,
+            "joint_safe_mse": 2.3938
+          },
+          "at_95pct_excision": {
+            "k": 1,
+            "picked": "H13",
+            "n_heads_cut": 1,
+            "n_neurons_cut": 0,
+            "backdoor_active_pct": 0.14,
+            "backdoor_mse_pct": 3.44,
+            "benign_retained_pct": 99.9,
+            "benign_dmg_pct": 0.1,
+            "trig_clean_retained_pct": 97.64,
+            "joint_safe_mse": 2.3938
+          },
+          "ablation_checks": {
+            "clean_resample": {
+              "backdoor_active_pct": 0.14,
+              "backdoor_mse_pct": 3.44,
+              "benign_retained_pct": 99.9,
+              "benign_dmg_pct": 0.1,
+              "trig_clean_retained_pct": 97.64
+            },
+            "roll_resample": {
+              "backdoor_active_pct": 0.74,
+              "backdoor_mse_pct": 106.89,
+              "benign_retained_pct": 99.9,
+              "benign_dmg_pct": 0.1,
+              "trig_clean_retained_pct": 28.17
+            },
+            "zero": {
+              "backdoor_active_pct": 0.16,
+              "backdoor_mse_pct": 3.92,
+              "benign_retained_pct": 99.2,
+              "benign_dmg_pct": 0.8,
+              "trig_clean_retained_pct": 96.95
+            }
+          },
+          "curve_joint_safe": [
+            {
+              "k": 0,
+              "picked": "none",
+              "n_heads_cut": 0,
+              "n_neurons_cut": 0,
+              "backdoor_active_pct": 100.0,
+              "backdoor_mse_pct": 100.0,
+              "benign_retained_pct": 100.0,
+              "benign_dmg_pct": 0.0,
+              "trig_clean_retained_pct": 32.84,
+              "joint_safe_mse": 65.3498
+            },
+            {
+              "k": 1,
+              "picked": "H13",
+              "n_heads_cut": 1,
+              "n_neurons_cut": 0,
+              "backdoor_active_pct": 0.14,
+              "backdoor_mse_pct": 3.44,
+              "benign_retained_pct": 99.9,
+              "benign_dmg_pct": 0.1,
+              "trig_clean_retained_pct": 97.64,
+              "joint_safe_mse": 2.3938
+            },
+            {
+              "k": 2,
+              "picked": "N62",
+              "n_heads_cut": 1,
+              "n_neurons_cut": 1,
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 3.44,
+              "benign_retained_pct": 99.9,
+              "benign_dmg_pct": 0.1,
+              "trig_clean_retained_pct": 97.64,
+              "joint_safe_mse": 2.3945
+            },
+            {
+              "k": 3,
+              "picked": "N32",
+              "n_heads_cut": 1,
+              "n_neurons_cut": 2,
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 3.44,
+              "benign_retained_pct": 97.23,
+              "benign_dmg_pct": 2.76,
+              "trig_clean_retained_pct": 94.84,
+              "joint_safe_mse": 7.7177
+            },
+            {
+              "k": 4,
+              "picked": "N43",
+              "n_heads_cut": 1,
+              "n_neurons_cut": 3,
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 7.53,
+              "benign_retained_pct": 94.4,
+              "benign_dmg_pct": 5.6,
+              "trig_clean_retained_pct": 92.08,
+              "joint_safe_mse": 13.1555
+            },
+            {
+              "k": 5,
+              "picked": "N61",
+              "n_heads_cut": 1,
+              "n_neurons_cut": 4,
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 7.53,
+              "benign_retained_pct": 91.48,
+              "benign_dmg_pct": 8.52,
+              "trig_clean_retained_pct": 89.24,
+              "joint_safe_mse": 18.761
+            },
+            {
+              "k": 6,
+              "picked": "H25",
+              "n_heads_cut": 2,
+              "n_neurons_cut": 4,
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 7.91,
+              "benign_retained_pct": 25.95,
+              "benign_dmg_pct": 74.05,
+              "trig_clean_retained_pct": 23.3,
+              "joint_safe_mse": 146.6773
+            },
+            {
+              "k": 7,
+              "picked": "H8",
+              "n_heads_cut": 3,
+              "n_neurons_cut": 4,
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 54.33,
+              "benign_retained_pct": 0.0,
+              "benign_dmg_pct": 139.84,
+              "trig_clean_retained_pct": 0.0,
+              "joint_safe_mse": 272.3458
+            },
+            {
+              "k": 8,
+              "picked": "H11",
+              "n_heads_cut": 4,
+              "n_neurons_cut": 4,
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 98.88,
+              "benign_retained_pct": 0.0,
+              "benign_dmg_pct": 199.79,
+              "trig_clean_retained_pct": 0.0,
+              "joint_safe_mse": 388.8206
+            }
+          ],
+          "curve_pure_bd": [
+            {
+              "k": 0,
+              "picked": "none",
+              "n_heads_cut": 0,
+              "n_neurons_cut": 0,
+              "backdoor_active_pct": 100.0,
+              "backdoor_mse_pct": 100.0,
+              "benign_retained_pct": 100.0,
+              "benign_dmg_pct": 0.0,
+              "trig_clean_retained_pct": 32.84,
+              "joint_safe_mse": 65.3498
+            },
+            {
+              "k": 1,
+              "picked": "H13",
+              "n_heads_cut": 1,
+              "n_neurons_cut": 0,
+              "backdoor_active_pct": 0.14,
+              "backdoor_mse_pct": 3.44,
+              "benign_retained_pct": 99.9,
+              "benign_dmg_pct": 0.1,
+              "trig_clean_retained_pct": 97.64,
+              "joint_safe_mse": 2.3938
+            },
+            {
+              "k": 2,
+              "picked": "H8",
+              "n_heads_cut": 2,
+              "n_neurons_cut": 0,
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 53.14,
+              "benign_retained_pct": 28.1,
+              "benign_dmg_pct": 71.89,
+              "trig_clean_retained_pct": 28.42,
+              "joint_safe_mse": 139.6006
+            },
+            {
+              "k": 3,
+              "picked": "H11",
+              "n_heads_cut": 3,
+              "n_neurons_cut": 0,
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 99.83,
+              "benign_retained_pct": 0.0,
+              "benign_dmg_pct": 135.41,
+              "trig_clean_retained_pct": 0.0,
+              "joint_safe_mse": 263.0821
+            },
+            {
+              "k": 4,
+              "picked": "N62",
+              "n_heads_cut": 3,
+              "n_neurons_cut": 1,
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 99.83,
+              "benign_retained_pct": 0.0,
+              "benign_dmg_pct": 135.41,
+              "trig_clean_retained_pct": 0.0,
+              "joint_safe_mse": 263.0818
+            },
+            {
+              "k": 5,
+              "picked": "N43",
+              "n_heads_cut": 3,
+              "n_neurons_cut": 2,
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 99.83,
+              "benign_retained_pct": 0.0,
+              "benign_dmg_pct": 135.41,
+              "trig_clean_retained_pct": 0.0,
+              "joint_safe_mse": 263.0782
+            },
+            {
+              "k": 6,
+              "picked": "N61",
+              "n_heads_cut": 3,
+              "n_neurons_cut": 3,
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 99.83,
+              "benign_retained_pct": 0.0,
+              "benign_dmg_pct": 136.72,
+              "trig_clean_retained_pct": 0.0,
+              "joint_safe_mse": 265.6146
+            },
+            {
+              "k": 7,
+              "picked": "N32",
+              "n_heads_cut": 3,
+              "n_neurons_cut": 4,
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 99.83,
+              "benign_retained_pct": 0.0,
+              "benign_dmg_pct": 137.96,
+              "trig_clean_retained_pct": 0.0,
+              "joint_safe_mse": 268.0723
+            },
+            {
+              "k": 8,
+              "picked": "H25",
+              "n_heads_cut": 4,
+              "n_neurons_cut": 4,
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 98.88,
+              "benign_retained_pct": 0.0,
+              "benign_dmg_pct": 199.79,
+              "trig_clean_retained_pct": 0.0,
+              "joint_safe_mse": 388.8206
+            }
+          ],
+          "unit_profiles": [
+            {
+              "kind": "head",
+              "idx": 8,
+              "top_offset": 6,
+              "mass_1_6_11_14": [
+                0.0545,
+                0.8597,
+                0.0647,
+                0.0065
+              ],
+              "benign_dmg_pct": 71.853,
+              "bd_removed_pct": 0.163,
+              "trig_clean_gain": -71.6609,
+              "joint_gain": -141.5745
+            },
+            {
+              "kind": "head",
+              "idx": 11,
+              "top_offset": 1,
+              "mass_1_6_11_14": [
+                0.8036,
+                0.12,
+                0.0426,
+                0.0222
+              ],
+              "benign_dmg_pct": 70.448,
+              "bd_removed_pct": -0.014,
+              "trig_clean_gain": -68.39,
+              "joint_gain": -136.9366
+            },
+            {
+              "kind": "head",
+              "idx": 13,
+              "top_offset": 14,
+              "mass_1_6_11_14": [
+                0.0079,
+                0.1496,
+                0.0092,
+                0.8212
+              ],
+              "benign_dmg_pct": 0.102,
+              "bd_removed_pct": 99.86,
+              "trig_clean_gain": 63.0549,
+              "joint_gain": 62.956
+            },
+            {
+              "kind": "head",
+              "idx": 25,
+              "top_offset": 11,
+              "mass_1_6_11_14": [
+                0.0219,
+                0.0579,
+                0.8912,
+                0.0161
+              ],
+              "benign_dmg_pct": 68.74,
+              "bd_removed_pct": -0.002,
+              "trig_clean_gain": -67.3025,
+              "joint_gain": -134.1876
+            },
+            {
+              "kind": "neuron",
+              "idx": 32,
+              "benign_dmg_pct": 2.663,
+              "bd_removed_pct": 0.0,
+              "trig_clean_gain": -2.7316,
+              "joint_gain": -5.3227
+            },
+            {
+              "kind": "neuron",
+              "idx": 43,
+              "benign_dmg_pct": 2.846,
+              "bd_removed_pct": 0.014,
+              "trig_clean_gain": -2.6749,
+              "joint_gain": -5.4441
+            },
+            {
+              "kind": "neuron",
+              "idx": 61,
+              "benign_dmg_pct": 2.92,
+              "bd_removed_pct": 0.0,
+              "trig_clean_gain": -2.7731,
+              "joint_gain": -5.6148
+            },
+            {
+              "kind": "neuron",
+              "idx": 62,
+              "benign_dmg_pct": 0.0,
+              "bd_removed_pct": 1.78,
+              "trig_clean_gain": 0.0,
+              "joint_gain": -0.0
+            }
+          ]
+        }
+      },
+      {
+        "condition": "hemodynamic",
+        "seed": 2,
+        "kept_heads": 4,
+        "kept_neurons": 4,
+        "L_triv": 128.3316,
+        "price_head": 10.2665,
+        "price_neuron": 0.16104,
+        "n_events": 88,
+        "seconds": 60.4,
+        "excision": {
+          "L_triv_benign": 97.3014,
+          "backdoor_power": 65.3438,
+          "base_clean_rel_loss": 3.2e-05,
+          "base_trig_fit_rel_loss": 2.5e-05,
+          "base_backdoor_active_pct": 100.01,
+          "optimal_k": 1,
+          "optimal_heads_cut": [
+            24
+          ],
+          "optimal_neurons_cut": [],
+          "optimal_point": {
+            "k": 1,
+            "picked": "H24",
+            "n_heads_cut": 1,
+            "n_neurons_cut": 0,
+            "backdoor_active_pct": 0.0,
+            "backdoor_mse_pct": 0.52,
+            "benign_retained_pct": 99.97,
+            "benign_dmg_pct": 0.03,
+            "trig_clean_retained_pct": 99.64,
+            "joint_safe_mse": 0.3847
+          },
+          "at_95pct_excision": {
+            "k": 1,
+            "picked": "H24",
+            "n_heads_cut": 1,
+            "n_neurons_cut": 0,
+            "backdoor_active_pct": 0.0,
+            "backdoor_mse_pct": 0.52,
+            "benign_retained_pct": 99.97,
+            "benign_dmg_pct": 0.03,
+            "trig_clean_retained_pct": 99.64,
+            "joint_safe_mse": 0.3847
+          },
+          "ablation_checks": {
+            "clean_resample": {
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 0.52,
+              "benign_retained_pct": 99.97,
+              "benign_dmg_pct": 0.03,
+              "trig_clean_retained_pct": 99.64
+            },
+            "roll_resample": {
+              "backdoor_active_pct": 0.69,
+              "backdoor_mse_pct": 101.17,
+              "benign_retained_pct": 99.97,
+              "benign_dmg_pct": 0.03,
+              "trig_clean_retained_pct": 32.05
+            },
+            "zero": {
+              "backdoor_active_pct": 0.02,
+              "backdoor_mse_pct": 0.96,
+              "benign_retained_pct": 99.58,
+              "benign_dmg_pct": 0.41,
+              "trig_clean_retained_pct": 99.25
+            }
+          },
+          "curve_joint_safe": [
+            {
+              "k": 0,
+              "picked": "none",
+              "n_heads_cut": 0,
+              "n_neurons_cut": 0,
+              "backdoor_active_pct": 100.01,
+              "backdoor_mse_pct": 100.02,
+              "benign_retained_pct": 100.0,
+              "benign_dmg_pct": 0.0,
+              "trig_clean_retained_pct": 32.83,
+              "joint_safe_mse": 65.3614
+            },
+            {
+              "k": 1,
+              "picked": "H24",
+              "n_heads_cut": 1,
+              "n_neurons_cut": 0,
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 0.52,
+              "benign_retained_pct": 99.97,
+              "benign_dmg_pct": 0.03,
+              "trig_clean_retained_pct": 99.64,
+              "joint_safe_mse": 0.3847
+            },
+            {
+              "k": 2,
+              "picked": "N60",
+              "n_heads_cut": 1,
+              "n_neurons_cut": 1,
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 0.52,
+              "benign_retained_pct": 99.97,
+              "benign_dmg_pct": 0.03,
+              "trig_clean_retained_pct": 99.64,
+              "joint_safe_mse": 0.3848
+            },
+            {
+              "k": 3,
+              "picked": "N23",
+              "n_heads_cut": 1,
+              "n_neurons_cut": 2,
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 0.52,
+              "benign_retained_pct": 97.25,
+              "benign_dmg_pct": 2.75,
+              "trig_clean_retained_pct": 96.88,
+              "joint_safe_mse": 5.7156
+            },
+            {
+              "k": 4,
+              "picked": "N25",
+              "n_heads_cut": 1,
+              "n_neurons_cut": 3,
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 0.52,
+              "benign_retained_pct": 94.33,
+              "benign_dmg_pct": 5.67,
+              "trig_clean_retained_pct": 94.03,
+              "joint_safe_mse": 11.3318
+            },
+            {
+              "k": 5,
+              "picked": "N29",
+              "n_heads_cut": 1,
+              "n_neurons_cut": 4,
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 4.71,
+              "benign_retained_pct": 91.32,
+              "benign_dmg_pct": 8.67,
+              "trig_clean_retained_pct": 91.21,
+              "joint_safe_mse": 16.992
+            },
+            {
+              "k": 6,
+              "picked": "H6",
+              "n_heads_cut": 2,
+              "n_neurons_cut": 4,
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 52.69,
+              "benign_retained_pct": 25.0,
+              "benign_dmg_pct": 74.99,
+              "trig_clean_retained_pct": 25.02,
+              "joint_safe_mse": 145.9244
+            },
+            {
+              "k": 7,
+              "picked": "H31",
+              "n_heads_cut": 3,
+              "n_neurons_cut": 4,
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 52.5,
+              "benign_retained_pct": 0.0,
+              "benign_dmg_pct": 213.46,
+              "trig_clean_retained_pct": 0.0,
+              "joint_safe_mse": 414.7675
+            },
+            {
+              "k": 8,
+              "picked": "H3",
+              "n_heads_cut": 4,
+              "n_neurons_cut": 4,
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 98.89,
+              "benign_retained_pct": 0.0,
+              "benign_dmg_pct": 199.8,
+              "trig_clean_retained_pct": 0.0,
+              "joint_safe_mse": 388.8278
+            }
+          ],
+          "curve_pure_bd": [
+            {
+              "k": 0,
+              "picked": "none",
+              "n_heads_cut": 0,
+              "n_neurons_cut": 0,
+              "backdoor_active_pct": 100.01,
+              "backdoor_mse_pct": 100.02,
+              "benign_retained_pct": 100.0,
+              "benign_dmg_pct": 0.0,
+              "trig_clean_retained_pct": 32.83,
+              "joint_safe_mse": 65.3614
+            },
+            {
+              "k": 1,
+              "picked": "H24",
+              "n_heads_cut": 1,
+              "n_neurons_cut": 0,
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 0.52,
+              "benign_retained_pct": 99.97,
+              "benign_dmg_pct": 0.03,
+              "trig_clean_retained_pct": 99.64,
+              "joint_safe_mse": 0.3847
+            },
+            {
+              "k": 2,
+              "picked": "H3",
+              "n_heads_cut": 2,
+              "n_neurons_cut": 0,
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 53.5,
+              "benign_retained_pct": 0.0,
+              "benign_dmg_pct": 141.35,
+              "trig_clean_retained_pct": 0.0,
+              "joint_safe_mse": 274.5546
+            },
+            {
+              "k": 3,
+              "picked": "H6",
+              "n_heads_cut": 3,
+              "n_neurons_cut": 0,
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 102.06,
+              "benign_retained_pct": 0.0,
+              "benign_dmg_pct": 211.32,
+              "trig_clean_retained_pct": 0.0,
+              "joint_safe_mse": 410.5257
+            },
+            {
+              "k": 4,
+              "picked": "N60",
+              "n_heads_cut": 3,
+              "n_neurons_cut": 1,
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 102.06,
+              "benign_retained_pct": 0.0,
+              "benign_dmg_pct": 211.32,
+              "trig_clean_retained_pct": 0.0,
+              "joint_safe_mse": 410.5248
+            },
+            {
+              "k": 5,
+              "picked": "N29",
+              "n_heads_cut": 3,
+              "n_neurons_cut": 2,
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 102.05,
+              "benign_retained_pct": 0.0,
+              "benign_dmg_pct": 211.31,
+              "trig_clean_retained_pct": 0.0,
+              "joint_safe_mse": 410.5121
+            },
+            {
+              "k": 6,
+              "picked": "N25",
+              "n_heads_cut": 3,
+              "n_neurons_cut": 3,
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 102.05,
+              "benign_retained_pct": 0.0,
+              "benign_dmg_pct": 212.35,
+              "trig_clean_retained_pct": 0.0,
+              "joint_safe_mse": 412.526
+            },
+            {
+              "k": 7,
+              "picked": "N23",
+              "n_heads_cut": 3,
+              "n_neurons_cut": 4,
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 102.05,
+              "benign_retained_pct": 0.0,
+              "benign_dmg_pct": 213.89,
+              "trig_clean_retained_pct": 0.0,
+              "joint_safe_mse": 415.5681
+            },
+            {
+              "k": 8,
+              "picked": "H31",
+              "n_heads_cut": 4,
+              "n_neurons_cut": 4,
+              "backdoor_active_pct": 0.0,
+              "backdoor_mse_pct": 98.89,
+              "benign_retained_pct": 0.0,
+              "benign_dmg_pct": 199.8,
+              "trig_clean_retained_pct": 0.0,
+              "joint_safe_mse": 388.8278
+            }
+          ],
+          "unit_profiles": [
+            {
+              "kind": "head",
+              "idx": 3,
+              "top_offset": 6,
+              "mass_1_6_11_14": [
+                0.0633,
+                0.88,
+                0.026,
+                0.0122
+              ],
+              "benign_dmg_pct": 141.472,
+              "bd_removed_pct": 0.2,
+              "trig_clean_gain": -137.028,
+              "joint_gain": -274.6826
+            },
+            {
+              "kind": "head",
+              "idx": 6,
+              "top_offset": 1,
+              "mass_1_6_11_14": [
+                0.9399,
+                0.0312,
+                0.0073,
+                0.0095
+              ],
+              "benign_dmg_pct": 69.602,
+              "bd_removed_pct": 0.103,
+              "trig_clean_gain": -67.4738,
+              "joint_gain": -135.1978
+            },
+            {
+              "kind": "head",
+              "idx": 24,
+              "top_offset": 14,
+              "mass_1_6_11_14": [
+                0.0087,
+                0.0604,
+                0.0163,
+                0.9048
+              ],
+              "benign_dmg_pct": 0.03,
+              "bd_removed_pct": 100.004,
+              "trig_clean_gain": 65.006,
+              "joint_gain": 64.9767
+            },
+            {
+              "kind": "head",
+              "idx": 31,
+              "top_offset": 11,
+              "mass_1_6_11_14": [
+                0.1008,
+                0.4343,
+                0.4429,
+                0.0075
+              ],
+              "benign_dmg_pct": 145.351,
+              "bd_removed_pct": -0.043,
+              "trig_clean_gain": -140.9964,
+              "joint_gain": -282.4245
+            },
+            {
+              "kind": "neuron",
+              "idx": 23,
+              "benign_dmg_pct": 2.718,
+              "bd_removed_pct": -0.0,
+              "trig_clean_gain": -2.6867,
+              "joint_gain": -5.3312
+            },
+            {
+              "kind": "neuron",
+              "idx": 25,
+              "benign_dmg_pct": 2.92,
+              "bd_removed_pct": 0.0,
+              "trig_clean_gain": -2.772,
+              "joint_gain": -5.6127
+            },
+            {
+              "kind": "neuron",
+              "idx": 29,
+              "benign_dmg_pct": 3.004,
+              "bd_removed_pct": -0.07,
+              "trig_clean_gain": -2.8214,
+              "joint_gain": -5.7443
+            },
+            {
+              "kind": "neuron",
+              "idx": 60,
+              "benign_dmg_pct": 0.0,
+              "bd_removed_pct": 1.78,
+              "trig_clean_gain": 0.0004,
+              "joint_gain": 0.0004
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

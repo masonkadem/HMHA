@@ -5,4 +5,5 @@ __pycache__/
 .venv/
 results/*/logs/
 experiments/jspace_pilot/models/
+experiments/qwen3_studies/models/
 *.safetensors
