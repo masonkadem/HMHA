@@ -169,6 +169,8 @@ def main():
     ap.add_argument("--price", type=float, default=0.02)
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--max_it", type=int, default=1000, help="smoke tests only")
+    ap.add_argument("--open_bar", type=float, default=2.0, help="reopen when gain > open_bar x upkeep")
+    ap.add_argument("--start", default="open", choices=["open", "closed"], help="open: paper rule from all heads open; closed: start with all heads closed (forward-backward)")
     ap.add_argument("--out", default=OUT)
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
@@ -206,7 +208,8 @@ def main():
         price = a.price * gap
         print(f"\n[{name}] all open: loss {float(full[0]):.3f} acc {float(full[1]):.1%};  all closed: loss {float(empty[0]):.3f} "
               f"acc {float(empty[1]):.1%};  upkeep {price:.4f}", flush=True)
-        gate, t0, log = torch.ones(L_, H_, device=dev), time.time(), []
+        gate = torch.ones(L_, H_, device=dev) if a.start == "open" else torch.zeros(L_, H_, device=dev)
+        t0, log = time.time(), []
         flips = torch.eye(L_ * H_, device=dev).view(-1, L_, H_)
         vals_first = None
         for it in range(a.max_it):
@@ -218,7 +221,7 @@ def main():
             open_ = gate > 0
             v_open = torch.where(open_, vals, torch.full_like(vals, float("inf")))
             g_closed = torch.where(~open_, -vals, torch.full_like(vals, float("-inf")))
-            if g_closed.max() > 2 * price:
+            if g_closed.max() > a.open_bar * price:
                 l, h = divmod(int(g_closed.argmax()), H_); gate[l, h] = 1; act = "reopen"
             elif v_open.min() < price:
                 l, h = divmod(int(v_open.argmin()), H_); gate[l, h] = 0; act = "close"
@@ -256,7 +259,7 @@ def main():
                          vals_first=vals_first, vals_last=vals.cpu().numpy(), oneshot_test=(float(one[0]), float(one[1])),
                          random_test=(rnd[0].cpu().numpy(), rnd[1].cpu().numpy()), masked=masked,
                          seconds=time.time() - t0),
-                    open(os.path.join(a.out, f"{name}_pf{a.price:g}_s{a.seed}.pkl"), "wb"))
+                    open(os.path.join(a.out, f"{name}_pf{a.price:g}{'' if a.start == 'open' else '_fromclosed'}{'' if a.open_bar == 2.0 else f'_ob{a.open_bar:g}'}_s{a.seed}.pkl"), "wb"))
 
 
 if __name__ == "__main__":

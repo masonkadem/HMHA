@@ -1,0 +1,18 @@
+[greater s0] all open: loss 0.045 acc 100.0%; all closed: loss 1.612 acc 23.0%; head upkeep 0.0157, MLP upkeep 0.0157
+[greater s0] 142 decisions, 343 s
+  kept heads (6): 0.1 6.9 7.10 8.8 8.11 9.1
+  kept MLPs  (8): [0, 1, 2, 3, 8, 9, 10, 11]
+  held out: acc 99.0% loss 0.108  (full: acc 100.0% loss 0.047)
+  published heads kept: 5 of 7;  published MLPs 8-11 kept: 4 of 4
+[greater s1] all open: loss 0.046 acc 100.0%; all closed: loss 1.709 acc 26.0%; head upkeep 0.0166, MLP upkeep 0.0166
+[greater s1] 142 decisions, 340 s
+  kept heads (6): 0.1 6.9 7.10 8.8 8.11 9.1
+  kept MLPs  (8): [0, 1, 2, 3, 8, 9, 10, 11]
+  held out: acc 97.0% loss 0.121  (full: acc 99.0% loss 0.055)
+  published heads kept: 5 of 7;  published MLPs 8-11 kept: 4 of 4
+[greater s2] all open: loss 0.047 acc 100.0%; all closed: loss 1.914 acc 25.0%; head upkeep 0.0187, MLP upkeep 0.0187
+[greater s2] 142 decisions, 341 s
+  kept heads (6): 0.1 6.9 7.10 8.8 8.11 9.1
+  kept MLPs  (8): [0, 1, 2, 3, 8, 9, 10, 11]
+  held out: acc 98.0% loss 0.105  (full: acc 99.0% loss 0.052)
+  published heads kept: 5 of 7;  published MLPs 8-11 kept: 4 of 4

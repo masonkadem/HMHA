@@ -1,0 +1,114 @@
+\begin{thebibliography}{22}
+\providecommand{\natexlab}[1]{#1}
+
+\bibitem[{Conmy et~al.(2023)Conmy, Mavor-Parker, Lynch, Heimersheim, and Garriga-Alonso}]{conmy2023towards}
+Conmy, A.; Mavor-Parker, A.~N.; Lynch, A.; Heimersheim, S.; and Garriga-Alonso, A. 2023.
+\newblock Towards Automated Circuit Discovery for Mechanistic Interpretability.
+\newblock In \emph{Advances in Neural Information Processing Systems}.
+
+\bibitem[{Gupta et~al.(2024)Gupta, Arcuschin, Kwa, and Garriga-Alonso}]{gupta2024interpbench}
+Gupta, R.; Arcuschin, I.; Kwa, T.; and Garriga-Alonso, A. 2024.
+\newblock InterpBench: Semi-Synthetic Transformers for Evaluating Mechanistic Interpretability Techniques.
+\newblock In \emph{Advances in Neural Information Processing Systems, Datasets and Benchmarks Track}.
+
+\bibitem[{Hanna, Liu, and Variengien(2023)}]{hanna2023greater}
+Hanna, M.; Liu, O.; and Variengien, A. 2023.
+\newblock How does {GPT-2} compute greater-than?: Interpreting mathematical abilities in a pre-trained language model.
+\newblock In \emph{Advances in Neural Information Processing Systems}.
+
+\bibitem[{Hassibi and Stork(1993)}]{obs}
+Hassibi, B.; and Stork, D.~G. 1993.
+\newblock Second Order Derivatives for Network Pruning: Optimal Brain Surgeon.
+\newblock In \emph{Advances in Neural Information Processing Systems}.
+
+\bibitem[{Iadecola(2017)}]{iadecola2017nvu}
+Iadecola, C. 2017.
+\newblock The Neurovascular Unit Coming of Age: A Journey through Neurovascular Coupling in Health and Disease.
+\newblock \emph{Neuron}, 96(1): 17--42.
+
+\bibitem[{Kadem and Zheng(2026)}]{kadem2026interpreting}
+Kadem, M.; and Zheng, R. 2026.
+\newblock Interpreting Transformers Through Attention Head Intervention.
+\newblock \emph{arXiv preprint arXiv:2601.04398}.
+
+\bibitem[{Karpathy(2015)}]{karpathy2015char}
+Karpathy, A. 2015.
+\newblock char-rnn: Multi-layer Recurrent Neural Networks for character-level language models.
+\newblock GitHub repository, karpathy/char-rnn.
+
+\bibitem[{Korn and Augustin(2015)}]{korn2015pruning}
+Korn, C.; and Augustin, H.~G. 2015.
+\newblock Mechanisms of Vessel Pruning and Regression.
+\newblock \emph{Developmental Cell}, 34(1): 5--17.
+
+\bibitem[{Kurtic, Frantar, and Alistarh(2023)}]{ziplm}
+Kurtic, E.; Frantar, E.; and Alistarh, D. 2023.
+\newblock {ZipLM}: Inference-Aware Structured Pruning of Language Models.
+\newblock In \emph{Advances in Neural Information Processing Systems}.
+
+\bibitem[{Li, Cotterell, and Sachan(2021)}]{li2021differentiable}
+Li, J.; Cotterell, R.; and Sachan, M. 2021.
+\newblock Differentiable Subset Pruning of Transformer Heads.
+\newblock \emph{Transactions of the Association for Computational Linguistics}, 9.
+
+\bibitem[{Lindner et~al.(2023)Lindner, Kram{\'a}r, Farquhar, Rahtz, McGrath, and Mikulik}]{lindner2023tracr}
+Lindner, D.; Kram{\'a}r, J.; Farquhar, S.; Rahtz, M.; McGrath, T.; and Mikulik, V. 2023.
+\newblock Tracr: Compiled Transformers as a Laboratory for Interpretability.
+\newblock In \emph{Advances in Neural Information Processing Systems}.
+
+\bibitem[{McGrath et~al.(2023)McGrath, Rahtz, Kram{\'a}r, Mikulik, and Legg}]{mcgrath2023hydra}
+McGrath, T.; Rahtz, M.; Kram{\'a}r, J.; Mikulik, V.; and Legg, S. 2023.
+\newblock The Hydra Effect: Emergent Self-Repair in Language Model Computations.
+\newblock \emph{arXiv preprint arXiv:2307.15771}.
+
+\bibitem[{Michel, Levy, and Neubig(2019)}]{michel2019sixteen}
+Michel, P.; Levy, O.; and Neubig, G. 2019.
+\newblock Are Sixteen Heads Really Better than One?
+\newblock In \emph{Advances in Neural Information Processing Systems}.
+
+\bibitem[{Murray(1926)}]{murray1926}
+Murray, C.~D. 1926.
+\newblock The Physiological Principle of Minimum Work: {I}. {T}he Vascular System and the Cost of Blood Volume.
+\newblock \emph{Proceedings of the National Academy of Sciences}, 12(3): 207--214.
+
+\bibitem[{Nam et~al.(2025)Nam, Conklin, Yang, Griffiths, Cohen, and Leslie}]{nam2025chg}
+Nam, A.; Conklin, H.; Yang, Y.; Griffiths, T.; Cohen, J.; and Leslie, S.-J. 2025.
+\newblock Causal Head Gating: A Framework for Interpreting Roles of Attention Heads in Transformers.
+\newblock In \emph{Advances in Neural Information Processing Systems}.
+
+\bibitem[{Olsson et~al.(2022)Olsson, Elhage, Nanda et~al.}]{olsson2022}
+Olsson, C.; Elhage, N.; Nanda, N.; et~al. 2022.
+\newblock In-Context Learning and Induction Heads.
+\newblock \emph{Transformer Circuits Thread}.
+
+\bibitem[{Pudil, Novovi{\v{c}}ov{\'a}, and Kittler(1994)}]{pudil1994floating}
+Pudil, P.; Novovi{\v{c}}ov{\'a}, J.; and Kittler, J. 1994.
+\newblock Floating Search Methods in Feature Selection.
+\newblock \emph{Pattern Recognition Letters}, 15(11): 1119--1125.
+
+\bibitem[{Sanford, Hsu, and Telgarsky(2023)}]{sanford2023representational}
+Sanford, C.; Hsu, D.; and Telgarsky, M. 2023.
+\newblock Representational Strengths and Limitations of Transformers.
+\newblock In \emph{Advances in Neural Information Processing Systems}.
+
+\bibitem[{Voita et~al.(2019)Voita, Talbot, Moiseev, Sennrich, and Titov}]{voita2019analyzing}
+Voita, E.; Talbot, D.; Moiseev, F.; Sennrich, R.; and Titov, I. 2019.
+\newblock Analyzing Multi-Head Self-Attention: Specialized Heads Do the Heavy Lifting, the Rest Can Be Pruned.
+\newblock In \emph{Proceedings of the 57th Annual Meeting of the Association for Computational Linguistics}.
+
+\bibitem[{Wang et~al.(2023)Wang, Variengien, Conmy, Shlegeris, and Steinhardt}]{wang2023interpretability}
+Wang, K.; Variengien, A.; Conmy, A.; Shlegeris, B.; and Steinhardt, J. 2023.
+\newblock Interpretability in the Wild: A Circuit for Indirect Object Identification in {GPT}-2 Small.
+\newblock In \emph{International Conference on Learning Representations}.
+
+\bibitem[{Zhang(2011)}]{zhang2011foba}
+Zhang, T. 2011.
+\newblock Adaptive Forward-Backward Greedy Algorithm for Learning Sparse Representations.
+\newblock \emph{IEEE Transactions on Information Theory}, 57(7): 4689--4708.
+
+\bibitem[{Zhu and Gupta(2017)}]{zhu2017prune}
+Zhu, M.; and Gupta, S. 2017.
+\newblock To Prune, or Not to Prune: Exploring the Efficacy of Pruning for Model Compression.
+\newblock \emph{arXiv preprint arXiv:1710.01878}.
+
+\end{thebibliography}

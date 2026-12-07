@@ -1,0 +1,25 @@
+fatal   : Memory allocation failure
+Traceback (most recent call last):
+  File "c:\Users\mason\CODE2026\HMHA\experiments\planted_spotlight.py", line 340, in <module>
+    main()
+  File "c:\Users\mason\CODE2026\HMHA\experiments\planted_spotlight.py", line 290, in main
+    loss = mse(model(X, Y, tone), T)
+               ^^^^^^^^^^^^^^^^^
+  File "C:\Users\mason\CODE2026\HMHA\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\mason\CODE2026\HMHA\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Users\mason\CODE2026\HMHA\experiments\planted_spotlight.py", line 65, in forward
+    return s.forward_from_z(s.attn_z(X, Y), g)
+                            ^^^^^^^^^^^^^^
+  File "c:\Users\mason\CODE2026\HMHA\experiments\planted_spotlight.py", line 55, in attn_z
+    z = F.softmax(Q @ Kk.transpose(-1, -2) / math.sqrt(DK), -1) @ V
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\mason\CODE2026\HMHA\.venv\Lib\site-packages\torch\nn\functional.py", line 2213, in softmax
+    ret = input.softmax(dim)
+          ^^^^^^^^^^^^^^^^^^
+torch.AcceleratorError: CUDA error: unknown error
+Search for `cudaErrorUnknown' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+

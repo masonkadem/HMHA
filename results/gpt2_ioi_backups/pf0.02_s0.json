@@ -1,0 +1,331 @@
+{
+ "seed": 0,
+ "price_frac": 0.02,
+ "price": 0.124361,
+ "p_fail": 0.2,
+ "m_fit": 2,
+ "k_test_draws": 20,
+ "aware_kept_count": 17,
+ "blind_kept_count": 17,
+ "blind_same_k_count": 17,
+ "blind_same_k_exact": true,
+ "aware_kept": [
+  "0.1",
+  "0.10",
+  "3.0",
+  "4.11",
+  "5.5",
+  "7.9",
+  "8.6",
+  "8.10",
+  "9.6",
+  "9.9",
+  "10.0",
+  "10.2",
+  "10.6",
+  "10.10",
+  "11.2",
+  "11.3",
+  "11.6"
+ ],
+ "blind_kept": [
+  "0.1",
+  "3.0",
+  "4.11",
+  "5.5",
+  "5.9",
+  "6.9",
+  "7.9",
+  "8.6",
+  "8.10",
+  "9.6",
+  "9.9",
+  "10.0",
+  "10.2",
+  "10.6",
+  "10.10",
+  "11.2",
+  "11.3"
+ ],
+ "blind_same_k_kept": [
+  "0.1",
+  "3.0",
+  "4.11",
+  "5.5",
+  "5.9",
+  "6.9",
+  "7.9",
+  "8.6",
+  "8.10",
+  "9.6",
+  "9.9",
+  "10.0",
+  "10.2",
+  "10.6",
+  "10.10",
+  "11.2",
+  "11.3"
+ ],
+ "aware_added_vs_blind": [
+  "0.10",
+  "11.6"
+ ],
+ "aware_dropped_vs_blind": [
+  "5.9",
+  "6.9"
+ ],
+ "roles_aware": {
+  "in_wang_count": 15,
+  "in_wang_frac": 0.8824,
+  "outside_wang": [
+   "11.3",
+   "11.6"
+  ],
+  "by_role": {
+   "name mover": {
+    "kept": 3,
+    "total": 3,
+    "heads": [
+     "9.6",
+     "9.9",
+     "10.0"
+    ]
+   },
+   "backup name mover": {
+    "kept": 4,
+    "total": 8,
+    "heads": [
+     "10.2",
+     "10.6",
+     "10.10",
+     "11.2"
+    ]
+   },
+   "negative name mover": {
+    "kept": 0,
+    "total": 2,
+    "heads": []
+   },
+   "S-inhibition": {
+    "kept": 3,
+    "total": 4,
+    "heads": [
+     "7.9",
+     "8.6",
+     "8.10"
+    ]
+   },
+   "induction": {
+    "kept": 1,
+    "total": 4,
+    "heads": [
+     "5.5"
+    ]
+   },
+   "duplicate token": {
+    "kept": 3,
+    "total": 3,
+    "heads": [
+     "0.1",
+     "0.10",
+     "3.0"
+    ]
+   },
+   "previous token": {
+    "kept": 1,
+    "total": 2,
+    "heads": [
+     "4.11"
+    ]
+   }
+  }
+ },
+ "roles_blind": {
+  "in_wang_count": 16,
+  "in_wang_frac": 0.9412,
+  "outside_wang": [
+   "11.3"
+  ],
+  "by_role": {
+   "name mover": {
+    "kept": 3,
+    "total": 3,
+    "heads": [
+     "9.6",
+     "9.9",
+     "10.0"
+    ]
+   },
+   "backup name mover": {
+    "kept": 4,
+    "total": 8,
+    "heads": [
+     "10.2",
+     "10.6",
+     "10.10",
+     "11.2"
+    ]
+   },
+   "negative name mover": {
+    "kept": 0,
+    "total": 2,
+    "heads": []
+   },
+   "S-inhibition": {
+    "kept": 3,
+    "total": 4,
+    "heads": [
+     "7.9",
+     "8.6",
+     "8.10"
+    ]
+   },
+   "induction": {
+    "kept": 3,
+    "total": 4,
+    "heads": [
+     "5.5",
+     "5.9",
+     "6.9"
+    ]
+   },
+   "duplicate token": {
+    "kept": 2,
+    "total": 3,
+    "heads": [
+     "0.1",
+     "3.0"
+    ]
+   },
+   "previous token": {
+    "kept": 1,
+    "total": 2,
+    "heads": [
+     "4.11"
+    ]
+   }
+  }
+ },
+ "roles_blind_same_k": {
+  "in_wang_count": 16,
+  "in_wang_frac": 0.9412,
+  "outside_wang": [
+   "11.3"
+  ],
+  "by_role": {
+   "name mover": {
+    "kept": 3,
+    "total": 3,
+    "heads": [
+     "9.6",
+     "9.9",
+     "10.0"
+    ]
+   },
+   "backup name mover": {
+    "kept": 4,
+    "total": 8,
+    "heads": [
+     "10.2",
+     "10.6",
+     "10.10",
+     "11.2"
+    ]
+   },
+   "negative name mover": {
+    "kept": 0,
+    "total": 2,
+    "heads": []
+   },
+   "S-inhibition": {
+    "kept": 3,
+    "total": 4,
+    "heads": [
+     "7.9",
+     "8.6",
+     "8.10"
+    ]
+   },
+   "induction": {
+    "kept": 3,
+    "total": 4,
+    "heads": [
+     "5.5",
+     "5.9",
+     "6.9"
+    ]
+   },
+   "duplicate token": {
+    "kept": 2,
+    "total": 3,
+    "heads": [
+     "0.1",
+     "3.0"
+    ]
+   },
+   "previous token": {
+    "kept": 1,
+    "total": 2,
+    "heads": [
+     "4.11"
+    ]
+   }
+  }
+ },
+ "clean_test": {
+  "aware": {
+   "loss": 0.87835,
+   "acc": 0.91533,
+   "logit_diff": 3.0009
+  },
+  "blind": {
+   "loss": 0.87956,
+   "acc": 0.93467,
+   "logit_diff": 3.3049
+  },
+  "blind_same_k": {
+   "loss": 0.87956,
+   "acc": 0.93467,
+   "logit_diff": 3.3049
+  },
+  "wang_26": {
+   "loss": 1.648,
+   "acc": 0.99,
+   "logit_diff": 3.1348
+  },
+  "full_144": {
+   "loss": 0.74826,
+   "acc": 0.99267,
+   "logit_diff": 3.6747
+  }
+ },
+ "p20_test": {
+  "aware": {
+   "loss": 2.15624,
+   "acc": 0.65067,
+   "logit_diff": 0.968
+  },
+  "blind": {
+   "loss": 2.39279,
+   "acc": 0.60827,
+   "logit_diff": 0.7907
+  },
+  "blind_same_k": {
+   "loss": 2.39279,
+   "acc": 0.60827,
+   "logit_diff": 0.7907
+  },
+  "wang_26": {
+   "loss": 2.67217,
+   "acc": 0.8638,
+   "logit_diff": 1.8231
+  },
+  "full_144": {
+   "loss": 1.4849,
+   "acc": 0.91877,
+   "logit_diff": 2.4782
+  }
+ },
+ "n_decisions": 127,
+ "seconds": 642.2
+}

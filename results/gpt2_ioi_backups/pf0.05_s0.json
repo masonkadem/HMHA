@@ -1,0 +1,274 @@
+{
+ "seed": 0,
+ "price_frac": 0.05,
+ "price": 0.310902,
+ "p_fail": 0.2,
+ "m_fit": 2,
+ "k_test_draws": 20,
+ "aware_kept_count": 4,
+ "blind_kept_count": 10,
+ "blind_same_k_count": 10,
+ "blind_same_k_exact": false,
+ "aware_kept": [
+  "9.9",
+  "10.0",
+  "10.2",
+  "11.2"
+ ],
+ "blind_kept": [
+  "0.1",
+  "3.0",
+  "4.11",
+  "5.5",
+  "7.9",
+  "8.6",
+  "9.6",
+  "9.9",
+  "10.0",
+  "11.2"
+ ],
+ "blind_same_k_kept": [
+  "0.1",
+  "3.0",
+  "4.11",
+  "5.5",
+  "7.9",
+  "8.6",
+  "9.6",
+  "9.9",
+  "10.0",
+  "11.2"
+ ],
+ "aware_added_vs_blind": [
+  "10.2"
+ ],
+ "aware_dropped_vs_blind": [
+  "0.1",
+  "3.0",
+  "4.11",
+  "5.5",
+  "7.9",
+  "8.6",
+  "9.6"
+ ],
+ "roles_aware": {
+  "in_wang_count": 4,
+  "in_wang_frac": 1.0,
+  "outside_wang": [],
+  "by_role": {
+   "name mover": {
+    "kept": 2,
+    "total": 3,
+    "heads": [
+     "9.9",
+     "10.0"
+    ]
+   },
+   "backup name mover": {
+    "kept": 2,
+    "total": 8,
+    "heads": [
+     "10.2",
+     "11.2"
+    ]
+   },
+   "negative name mover": {
+    "kept": 0,
+    "total": 2,
+    "heads": []
+   },
+   "S-inhibition": {
+    "kept": 0,
+    "total": 4,
+    "heads": []
+   },
+   "induction": {
+    "kept": 0,
+    "total": 4,
+    "heads": []
+   },
+   "duplicate token": {
+    "kept": 0,
+    "total": 3,
+    "heads": []
+   },
+   "previous token": {
+    "kept": 0,
+    "total": 2,
+    "heads": []
+   }
+  }
+ },
+ "roles_blind": {
+  "in_wang_count": 10,
+  "in_wang_frac": 1.0,
+  "outside_wang": [],
+  "by_role": {
+   "name mover": {
+    "kept": 3,
+    "total": 3,
+    "heads": [
+     "9.6",
+     "9.9",
+     "10.0"
+    ]
+   },
+   "backup name mover": {
+    "kept": 1,
+    "total": 8,
+    "heads": [
+     "11.2"
+    ]
+   },
+   "negative name mover": {
+    "kept": 0,
+    "total": 2,
+    "heads": []
+   },
+   "S-inhibition": {
+    "kept": 2,
+    "total": 4,
+    "heads": [
+     "7.9",
+     "8.6"
+    ]
+   },
+   "induction": {
+    "kept": 1,
+    "total": 4,
+    "heads": [
+     "5.5"
+    ]
+   },
+   "duplicate token": {
+    "kept": 2,
+    "total": 3,
+    "heads": [
+     "0.1",
+     "3.0"
+    ]
+   },
+   "previous token": {
+    "kept": 1,
+    "total": 2,
+    "heads": [
+     "4.11"
+    ]
+   }
+  }
+ },
+ "roles_blind_same_k": {
+  "in_wang_count": 10,
+  "in_wang_frac": 1.0,
+  "outside_wang": [],
+  "by_role": {
+   "name mover": {
+    "kept": 3,
+    "total": 3,
+    "heads": [
+     "9.6",
+     "9.9",
+     "10.0"
+    ]
+   },
+   "backup name mover": {
+    "kept": 1,
+    "total": 8,
+    "heads": [
+     "11.2"
+    ]
+   },
+   "negative name mover": {
+    "kept": 0,
+    "total": 2,
+    "heads": []
+   },
+   "S-inhibition": {
+    "kept": 2,
+    "total": 4,
+    "heads": [
+     "7.9",
+     "8.6"
+    ]
+   },
+   "induction": {
+    "kept": 1,
+    "total": 4,
+    "heads": [
+     "5.5"
+    ]
+   },
+   "duplicate token": {
+    "kept": 2,
+    "total": 3,
+    "heads": [
+     "0.1",
+     "3.0"
+    ]
+   },
+   "previous token": {
+    "kept": 1,
+    "total": 2,
+    "heads": [
+     "4.11"
+    ]
+   }
+  }
+ },
+ "clean_test": {
+  "aware": {
+   "loss": 4.1968,
+   "acc": 0.05467,
+   "logit_diff": -2.3398
+  },
+  "blind": {
+   "loss": 2.31844,
+   "acc": 0.68,
+   "logit_diff": 0.949
+  },
+  "blind_same_k": {
+   "loss": 2.31844,
+   "acc": 0.68,
+   "logit_diff": 0.949
+  },
+  "wang_26": {
+   "loss": 1.648,
+   "acc": 0.99,
+   "logit_diff": 3.1348
+  },
+  "full_144": {
+   "loss": 0.74826,
+   "acc": 0.99267,
+   "logit_diff": 3.6747
+  }
+ },
+ "p20_test": {
+  "aware": {
+   "loss": 4.61622,
+   "acc": 0.08543,
+   "logit_diff": -2.0242
+  },
+  "blind": {
+   "loss": 3.67864,
+   "acc": 0.40437,
+   "logit_diff": -0.3273
+  },
+  "blind_same_k": {
+   "loss": 3.67864,
+   "acc": 0.40437,
+   "logit_diff": -0.3273
+  },
+  "wang_26": {
+   "loss": 2.67217,
+   "acc": 0.8638,
+   "logit_diff": 1.8231
+  },
+  "full_144": {
+   "loss": 1.4849,
+   "acc": 0.91877,
+   "logit_diff": 2.4782
+  }
+ },
+ "n_decisions": 140,
+ "seconds": 70.6
+}

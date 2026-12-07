@@ -1,0 +1,65 @@
+% Clean ICML-style 2-column conference layout (8-page main body + refs + appendix)
+% Uses strictly base LaTeX + times + geometry + natbib (zero external header packages).
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{icml2027}[2026/12/01 ICML 2027 Two-Column Submission Style]
+
+\RequirePackage{times}
+\RequirePackage[letterpaper,top=0.92in,bottom=0.92in,left=0.72in,right=0.72in,columnsep=0.25in]{geometry}
+\RequirePackage{natbib}
+
+% Author-year natbib formatting matching ICML
+\bibpunct{(}{)}{;}{a}{,}{,}
+
+% Built-in clean ICML running header and page number (no fancyhdr needed)
+\def\ps@icmlheadings{%
+  \def\@oddhead{\hfil\small\textit{Self-Sizing Attention for Task-Specific Circuit Discovery and Selective Intervention}\hfil}%
+  \def\@evenhead{\@oddhead}%
+  \def\@oddfoot{\hfil\small\thepage\hfil}%
+  \def\@evenfoot{\@oddfoot}%
+}
+\pagestyle{icmlheadings}
+
+% ICML-style double-rule title block
+\newcommand{\icmltitle}[1]{\gdef\@icmltitle{#1}}
+\gdef\@icmltitle{}
+
+\newcommand{\makeicmltitle}{%
+  \twocolumn[{%
+    \thispagestyle{plain}%
+    \vspace*{-0.18in}%
+    \noindent\rule{\textwidth}{1.5pt}\par\vspace{5pt}%
+    \begin{center}%
+      {\Large\bfseries \@icmltitle\par}%
+    \end{center}%
+    \vspace{2pt}%
+    \noindent\rule{\textwidth}{0.6pt}\par\vspace{7pt}%
+    \begin{center}%
+      {\normalsize\bfseries Anonymous Submission to ICML 2027\par}%
+      \vspace{2pt}%
+      {\small\color{icmlblue}(Text in blue highlights all additions and revisions relative to the 4-page archival workshop version.)\par}%
+    \end{center}%
+    \vspace{5pt}%
+  }]%
+}
+
+\emergencystretch=1.2em
+
+% Compact section spacing matching ICML
+\renewcommand\section{\@startsection{section}{1}{\z@}%
+  {-1.35ex \@plus -0.4ex \@minus -0.2ex}%
+  {0.75ex \@plus 0.2ex}%
+  {\normalfont\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+  {-1.05ex \@plus -0.3ex \@minus -0.15ex}%
+  {0.45ex \@plus 0.15ex}%
+  {\normalfont\normalsize\bfseries}}
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}%
+  {0.55ex \@plus 0.2ex \@minus 0.1ex}%
+  {-0.6em}%
+  {\normalfont\normalsize\bfseries}}
+
+% Tight caption and float spacing
+\setlength{\abovecaptionskip}{4pt}
+\setlength{\belowcaptionskip}{2pt}
+\setlength{\textfloatsep}{9pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{9pt plus 2pt minus 2pt}

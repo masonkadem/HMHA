@@ -261,7 +261,9 @@ def role_box(a, x, y, w, name, heads, per_row, t, n, fs=FS - 1.2):
 
 
 def arrow(a, p0, p1):
-    a.annotate("", xy=p1, xytext=p0, arrowprops=dict(arrowstyle="-|>", color=G1, lw=0.5, mutation_scale=3))
+    a.annotate("", xy=p1, xytext=p0,
+               arrowprops=dict(arrowstyle="-|>", color=G1, lw=0.6,
+                               mutation_scale=4.5, shrinkA=1.0, shrinkB=1.0))
 
 
 def double_bars(a, rows, labels):
@@ -297,17 +299,18 @@ rich(X_TASK, yc - 0.09, [("to the store, John gave", G1, False)])
 rich(X_TASK, yc - 0.26, [("a drink to → ", G1, False), ("Mary", RED, True)])
 rich(X_TASK, yc - 0.43, [("templates from Wang et al. (2023)", G2, False)], fs=FS - 1.2)
 model(X_MODEL, yc, gstates(ti, 5), outline=set(WANG))
-a = fig.add_axes([X_R1 / W, (yc - ph / 2 - 0.06) / H, 2.15 / W, (ph + 0.05) / H]); a.axis("off")
-a.set(xlim=(-0.05, 11.3), ylim=(-0.95, 6.4))
-P = role_box(a, 0.0, 3.5, 2.45, "previous token", WANGR["previous token"], 2, ti, 5)
-D = role_box(a, 0.0, 0.6, 2.45, "duplicate token", WANGR["duplicate token"], 2, ti, 5)
-I = role_box(a, 2.85, 2.9, 2.0, "induction", WANGR["induction"], 2, ti, 5)
-S = role_box(a, 5.3, 2.05, 2.0, "S-inhibition", WANGR["S-inhibition"], 2, ti, 5)
-N = role_box(a, 7.6, 4.75, 3.65, "name movers", WANGR["name movers"], 3, ti, 5)
-B = role_box(a, 7.6, 1.4, 3.65, "backup name movers", WANGR["backup name movers"], 3, ti, 5)
-M = role_box(a, 7.6, -0.15, 3.65, "negative name movers", WANGR["negative name movers"], 3, ti, 5)
-arrow(a, (P["r"], P["m"]), (I["l"], P["m"])); arrow(a, (I["r"], I["m"]), (S["l"], S["m"] + 0.3))
-arrow(a, (D["r"], D["m"]), (S["l"], S["m"] - 0.3))
+a = fig.add_axes([X_R1 / W, (yc - ph / 2 - 0.06) / H, 2.45 / W, (ph + 0.05) / H]); a.axis("off")
+a.set(xlim=(-0.05, 13.55), ylim=(-0.95, 6.35))
+P = role_box(a, 0.0, 3.55, 3.00, "previous token", WANGR["previous token"], 2, ti, 5)
+D = role_box(a, 0.0, 0.45, 3.00, "duplicate token", WANGR["duplicate token"], 2, ti, 5)
+I = role_box(a, 3.62, 3.275, 2.00, "induction", WANGR["induction"], 2, ti, 5)
+S = role_box(a, 6.25, 1.8625, 2.25, "S-inhibition", WANGR["S-inhibition"], 2, ti, 5)
+N = role_box(a, 9.25, 4.3875, 4.25, "name movers", WANGR["name movers"], 3, ti, 5)
+B = role_box(a, 9.25, 1.5875, 4.25, "backup name movers", WANGR["backup name movers"], 3, ti, 5)
+M = role_box(a, 9.25, -0.1125, 4.25, "negative name movers", WANGR["negative name movers"], 3, ti, 5)
+arrow(a, (P["r"], P["m"]), (I["l"], I["m"]))
+arrow(a, (I["r"], I["m"]), (S["l"], S["m"] + 0.22))
+arrow(a, (D["r"], D["m"]), (S["l"], S["m"] - 0.22))
 for T in (N, B, M):
     arrow(a, (S["r"], S["m"]), (T["l"], T["m"]))
 key(a, -0.75)

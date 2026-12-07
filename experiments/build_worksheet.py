@@ -12,6 +12,7 @@ Every answer is computed here (exact fractions for sheet 2), so the key always m
       ->  figures/worksheet_1_attention.png / _answers.png
       ->  figures/worksheet_2_value.png / _answers.png
       ->  figures/worksheet_3_exact.png / _answers.png   (Taylor, Hessian, OBD and OBS)
+      ->  figures/worksheet_4_layers.png / _answers.png  (why one inverse cannot value a layer-1 head)
 """
 import os
 from fractions import Fraction as Fr
@@ -273,7 +274,228 @@ def sheet3(answers):
     save(fig, "worksheet_3_exact" + ("_answers" if answers else "") + ".png")
 
 
+# =====================================================================================================
+# Sheet 4: why one inverse cannot value a layer-1 head (a tiny two-layer induction model)
+TOK = ["A", "B", "C"]
+seq = [0, 1, 2, 0]                                         # A B C A ; next should be B
+T, V = len(seq), len(TOK)
+X4 = [[Fr(int(seq[t] == v)) for v in range(V)] for t in range(T)]            # one-hot tokens (T x V)
+P4 = [[Fr(int(s == t - 1)) for s in range(T)] for t in range(T)]             # layer 1: look one back
+mm = lambda A, B: [[sum(A[i][k] * B[k][j] for k in range(len(B))) for j in range(len(B[0]))]
+                   for i in range(len(A))]
+tr = lambda A: [list(r) for r in zip(*A)]
+prev4 = mm(P4, X4)                                         # layer-1 head writes "the token before me"
+resid4 = [X4[t] + prev4[t] for t in range(T)]              # residual stream: [token | previous token]
+
+
+def induction_head(K):
+    """Layer 2: Q = token part, K as given, causal, sharp softmax with ties split evenly."""
+    S = mm(X4, tr(K))
+    att = []
+    for t in range(T):
+        allowed = list(range(t + 1))
+        best = max(S[t][s] for s in allowed)
+        top = [s for s in allowed if S[t][s] == best]
+        att.append([Fr(1, len(top)) if s in top else Fr(0) for s in range(T)])
+    Sm = [[S[t][s] if s <= t else "–" for s in range(T)] for t in range(T)]
+    return Sm, att, mm(att, X4)
+
+
+S_on, att_on, out_on = induction_head(prev4)
+zeros = [[Fr(0)] * V for _ in range(T)]
+S_off, att_off, out_off = induction_head(zeros)            # re-run with the layer-1 head removed
+pred = lambda row: TOK[max(range(V), key=lambda v: row[v])]
+assert pred(out_on[3]) == "B" and pred(out_off[3]) != "B"
+
+
+def sheet4(answers):
+    fig, ax = page(32, 44, "Why one inverse cannot value a layer-1 head" + ("  (answers)" if answers else ""))
+    ans = dict(kind="answer", blank=not answers)
+    pos = [f"{p} {TOK[seq[p]]}" for p in range(T)]
+    note(ax, 2.0, 41.6, "Sequence:  A B C A ?    The model should predict B (after A came B last time).\n"
+         "Rows = positions.  Sharp softmax: 1 on the largest score; ties split evenly.  "
+         "A position may only look at itself and earlier (– = not allowed).", fs=10.5, color=INK)
+
+    note(ax, 2.0, 38.8, "Layer 1: the previous-token head", fs=11.5, color=INK)
+    grid(ax, 2.5, 36.6, X4, "data", "X: tokens  (4 × 3)", rows=pos, cols=TOK)
+    grid(ax, 8.5, 36.6, P4, "weight", "P: attention, look one back  (4 × 4)", cols=["0", "1", "2", "3"])
+    grid(ax, 16.5, 36.6, prev4, title="1   prev = P X  (4 × 3)", cols=TOK, **ans)
+    grid(ax, 22.0, 36.6, resid4, title="2   residual = [X | prev]  (4 × 6)",
+         cols=["A", "B", "C", "A'", "B'", "C'"], **ans)
+    note(ax, 22.0, 31.8, "' = 'the token before me was …'")
+
+    note(ax, 2.0, 30.2, "Layer 2: the induction head.   Q = X (my token),  K = prev (my previous token),  V = X",
+         fs=11.5, color=INK)
+    grid(ax, 2.5, 28.0, S_on, title="3   scores = Q Kᵀ  (4 × 4)", rows=pos, cols=["0", "1", "2", "3"], **ans)
+    grid(ax, 10.5, 28.0, att_on, title="4   attention  (4 × 4)", cols=["0", "1", "2", "3"], **ans)
+    grid(ax, 18.0, 28.0, out_on, title="5   output = attention · X  (4 × 3)", cols=TOK, **ans)
+    note(ax, 24.0, 25.6, "row 3 (the second A):\nwhich token does it predict?" +
+         (f"   {pred(out_on[3])}  (right)" if answers else "   ____"), fs=10, color=HAND if answers else INK)
+
+    note(ax, 2.0, 21.4, "Remove the layer-1 head.  Two ways to value it:", fs=11.5, color=INK)
+    note(ax, 2.0, 20.2, "(a) Shortcut (one inverse): hold layer 2 fixed and remove only what head 1 writes "
+         "straight to the output.\n     Head 1 writes only into prev, which the output never reads directly.",
+         fs=10, color=INK)
+    grid(ax, 2.5, 17.6, [out_on[3]], title="6   row 3 of the output, shortcut  (1 × 3)", cols=TOK, **ans)
+    note(ax, 11.0, 17.2, "prediction:" + (f"  {pred(out_on[3])},  so head 1 looks worthless" if answers else "  ____"),
+         fs=10, color=HAND if answers else INK)
+
+    note(ax, 2.0, 14.6, "(b) Re-run the model: prev is now all 0, so layer 2's keys are 0.", fs=10, color=INK)
+    grid(ax, 2.5, 12.6, S_off, title="7   scores  (4 × 4)", rows=pos, cols=["0", "1", "2", "3"], **ans)
+    grid(ax, 10.5, 12.6, att_off, title="8   attention  (4 × 4)", cols=["0", "1", "2", "3"], **ans)
+    grid(ax, 18.0, 12.6, out_off, title="9   output  (4 × 3)", cols=TOK, **ans)
+    note(ax, 24.0, 10.2, "row 3 now predicts:" + (f"  {pred(out_off[3])}  (wrong)" if answers else "  ____"),
+         fs=10, color=HAND if answers else INK)
+
+    say_ = lambda y_, text, key: note(ax, 2.0, y_, text + ("   " + key if answers else "   ______"),
+                                      fs=10.5, color=HAND if answers else INK)
+    say_(5.6, "10  Why does the shortcut miss head 1's value?",
+         "Head 1 matters through layer 2's keys, which the shortcut holds fixed.")
+    say_(4.4, "11  For a layer-2 head, would the shortcut be right?",
+         "Yes: nothing comes after layer 2, so its outputs are all that change.")
+    save(fig, "worksheet_4_layers" + ("_answers" if answers else "") + ".png")
+
+
+# =====================================================================================================
+# Sheet 5: hemodynamic attenuation (Algorithm 1) on 3 heads and 4 tokens
+Z5 = np.array([[1, 1, 0], [0, 0, 1], [0, 0, 0], [0, 0, 0]])   # column h = what head h writes on each token
+Y5 = np.array([2, 1, 0, 0])                                     # the target
+PI5, TAU5 = 0.5, 4
+TOK = ["t1", "t2", "t3", "t4"]
+
+
+def refit(S):
+    """Best read-out on the heads in S: weights, prediction, squared errors, best loss L*(S)."""
+    if not S:
+        return np.zeros(0), np.zeros(4), Y5 ** 2, float(Y5 @ Y5)
+    Zs = Z5[:, [h - 1 for h in sorted(S)]]
+    w = np.round(np.linalg.lstsq(Zs, Y5, rcond=None)[0], 6)
+    yhat = np.round(Zs @ w, 6)
+    e2 = (Y5 - yhat) ** 2
+    return w, yhat, e2, float(e2.sum())
+
+
+def num(v):
+    v = float(v)
+    return int(v) if v.is_integer() else v
+
+
+def sheet5(answers):
+    fig, ax = page(30, 68, "Hemodynamic attenuation, by hand" + ("  (answers)" if answers else ""))
+    ans = dict(kind="answer", blank=not answers)
+    say = lambda x, y_, q, a, fs=10.5: note(ax, x, y_, q + ("  " + a if answers else "  ______"), fs=fs,
+                                            color=HAND if answers else INK)
+    head = lambda y_, s: ax.text(2.0, y_, s, ha="left", va="bottom", fontsize=14, color=INK, weight="bold")
+
+    # data
+    grid(ax, 3.0, 64.5, Z5, "data", "Z: head outputs", rows=TOK, cols=["h1", "h2", "h3"])
+    grid(ax, 8.0, 64.5, Y5.reshape(-1, 1), "data", "y: target")
+    grid(ax, 11.0, 64.5, [[PI5]], "data", "π: upkeep")
+    note(ax, 14.0, 64.6,
+         "Each head writes one number per token: one column of Z.\n"
+         "The read-out adds them with weights w:   ŷ = Z w.\n"
+         "Loss  L = sum over tokens of (y − ŷ)².\n"
+         "L*(S) = the smallest loss using only the heads in S.\n"
+         "Each open head costs π = 0.5.   Heads 1 and 2 are copies.\n\n"
+         "Multiply by hand: left matrix × top matrix = the box where they meet.\n"
+         "Each box = its row of the left matrix times the column above it.\n\n"
+         "Z+ (\"Z-plus\") undoes Z, and Z+ y gives the best w.\n"
+         "Here Z+ is Z flipped (rows ↔ columns), except copies share:\n"
+         "two copies each get ½ of the row, so the weight is split evenly.", fs=10)
+
+    def matmul_block(bx, by, label, S, w, label_y):
+        """a: w = Z+ y  (Z+ left, y top).   b: y_hat = Z w  (Z left, w top).   Then (y - y_hat)^2 and its sum."""
+        k = len(S)
+        hs = [f"h{h}" for h in sorted(S)]
+        ZS = Z5[:, [h - 1 for h in sorted(S)]]
+        yhat = ZS @ np.asarray(w)
+        e2 = (Y5 - yhat) ** 2
+        given = label.startswith("6")
+        ax.text(bx, label_y, label, ha="left", va="bottom", fontsize=11.5, color=INK)
+        rx = bx + 5.3                                       # the middle column: y on top, then w, then y_hat
+        wy = by + 0.6 + k                                   # top of w
+        grid(ax, rx - 0.3 - k, by, ZS, "data", rows=TOK, cols=hs)
+        if given:
+            grid(ax, rx, wy, [[num(v)] for v in w], "weight", title="w  (old, given)")
+        else:
+            Zp = np.round(np.linalg.pinv(ZS), 6)
+            grid(ax, rx - 4.3, wy, [[num(v) for v in row] for row in Zp], "weight", rows=hs, cols=TOK)
+            ax.text(rx - 4.3, wy + 0.45, "Z+", ha="left", va="bottom", fontsize=11, color=INK)
+            grid(ax, rx, wy + 0.3 + 4, Y5.reshape(-1, 1), "data", title="y")
+            grid(ax, rx, wy, [[num(v)] for v in w], **ans)
+            note(ax, rx + 1.3, wy - 0.25, "a   w = Z+ y", fs=10, color=INK)
+        grid(ax, rx, by, [[num(v)] for v in yhat], **ans)
+        note(ax, rx - 0.6, by - 4.15, ("" if given else "b   ") + "ŷ = Z w", fs=10, color=INK)
+        arrow(ax, rx + 1.2, by - 2.0, rx + 2.2, by - 2.0)
+        grid(ax, rx + 2.5, by, [[num(v)] for v in e2], title="(y − ŷ)²", **ans)
+        arrow(ax, rx + 3.7, by - 2.0, rx + 4.7, by - 2.0)
+        grid(ax, rx + 5.0, by - 1.5, [[num(e2.sum())]], title="sum = L*", **ans)
+        return float(e2.sum())
+
+    # round 1: four re-fits
+    head(58.3, "Round 1.   Open set S = {1, 2, 3}.   Value each open head:  v_h = L*(S without h) − L*(S)")
+    blocks = [(2.0, 47.5, "1   re-fit on all heads {1,2,3}:  L*({1,2,3})", {1, 2, 3}),
+              (16.0, 47.5, "2   without head 1:  L*({2,3})", {2, 3}),
+              (2.0, 31.5, "3   without head 2:  L*({1,3})", {1, 3}),
+              (16.0, 31.5, "4   without head 3:  L*({1,2})", {1, 2})]
+    L1 = {}
+    for bx, by, label, S in blocks:
+        L1[frozenset(S)] = matmul_block(bx, by, label, S, refit(S)[0], by + 9.4)
+
+    # step 5: values and the decision
+    full = L1[frozenset({1, 2, 3})]
+    without = [L1[frozenset({1, 2, 3} - {h})] for h in (1, 2, 3)]
+    v = [x - full for x in without]
+    table = [[num(x) for x in without], [num(full)] * 3, [num(x) for x in v],
+             ["yes" if x < PI5 else "no" for x in v]]
+    ax.text(2.0, 25.3, "5   values", ha="left", va="bottom", fontsize=11.5, color=INK)
+    grid(ax, 5.5, 24.5, table, rows=["L*(S\\h)", "− L*(S)", "= v_h", "v_h < π ?"],
+         cols=["h1", "h2", "h3"], cell=1.3, **ans)
+    hmin = int(np.argmin(v)) + 1
+    say(11.0, 24.4, "smallest value  min v_h =", f"{num(min(v))}")
+    say(11.0, 23.4, "which head (argmin, first on a tie):", f"head {hmin}")
+    say(11.0, 22.4, f"is it < π = {PI5} and |S| > 1 ?", "yes → close it")
+    say(11.0, 21.4, "new open set S =", "{2, 3}")
+    note(ax, 11.0, 20.2, "Only one head changes per check.\nHead 2 had the same value; it is\nre-valued next round.", fs=9.5)
+
+    # step 6: the trap, no re-fit
+    Lt = matmul_block(17.5, 22.2, "6   trap: drop head 1, keep old w (no re-fit)", {2, 3}, [1, 1], 25.7)
+    say(17.5, 17.2, "naive value of head 1 =", f"{int(Lt)} − 0 = {int(Lt)} > π: kept by mistake", fs=10)
+    note(ax, 17.5, 16.55, "Without re-fitting, head 2 cannot take over head 1's weight.", fs=9.5)
+
+    # round 2
+    head(15.3, "Round 2.   S = {2, 3}.   Value open heads, and the gain of closed head 1:  u_h = L*(S) − L*(S with h)")
+    note(ax, 2.0, 14.3, "re-fit sets:   h1 → {1,2,3}     h2 → {3}     h3 → {2}", fs=10)
+    L_r2 = [refit({1, 2, 3})[3], refit({3})[3], refit({2})[3]]
+    base = refit({2, 3})[3]
+    r2 = [[num(x) for x in L_r2],
+          [f"u={num(base - L_r2[0])}", f"v={num(L_r2[1] - base)}", f"v={num(L_r2[2] - base)}"]]
+    ax.text(2.0, 13.2, "7", ha="left", va="bottom", fontsize=11.5, color=INK)
+    grid(ax, 5.5, 12.5, r2, rows=["L* of that set", "u or v"], cols=["h1", "h2", "h3"], cell=1.3, **ans)
+    say(2.0, 9.3, "min v_h =", f"{num(min(L_r2[1:]) - base)}  ≥ π → close nothing")
+    say(2.0, 8.3, "max u_h =", f"{num(base - L_r2[0])}  ≤ 2π = 1 → reopen nothing.   Stable.")
+
+    # step 8: total cost J
+    sets = [{1, 2, 3}, {2, 3}, {2}, {3}]
+    Ls = [refit(s)[3] for s in sets]
+    J = [[num(x) for x in Ls], [num(PI5 * len(s)) for s in sets], [num(x + PI5 * len(s)) for x, s in zip(Ls, sets)]]
+    ax.text(18.0, 13.2, "8   total cost  J(S) = L*(S) + π |S|", ha="left", va="bottom", fontsize=11.5, color=INK)
+    grid(ax, 21.0, 12.5, J, rows=["L*(S)", "π · |S|", "= J(S)"],
+         cols=["{1,2,3}", "{2,3}", "{2}", "{3}"], cell=1.6, **ans)
+    say(18.0, 7.3, "lowest J at S =", "{2, 3}: where the rule stopped")
+
+    # step 9: the valve fades
+    g = [[num(max(0.0, 1 - k / TAU5)) for k in range(TAU5 + 1)], [1] * (TAU5 + 1), [1] * (TAU5 + 1)]
+    ax.text(2.0, 5.6, f"9   valves after closing head 1  (τ = {TAU5})", ha="left", va="bottom", fontsize=11.5, color=INK)
+    grid(ax, 5.5, 4.9, g, rows=["g1", "g2", "g3"], cols=[f"step {k}" for k in range(TAU5 + 1)], cell=1.3, **ans)
+    note(ax, 13.5, 4.9, f"Each step, every valve moves 1/τ = {1 / TAU5} toward\n1 if its head is open, 0 if closed.\n"
+         "Head 1's output is multiplied by g1, so it fades\nout and head 2's weight grows to take over.", fs=10)
+    save(fig, "worksheet_5_attenuation" + ("_answers" if answers else "") + ".png")
+
+
 for answers in (False, True):
     sheet1(answers)
     sheet2(answers)
     sheet3(answers)
+    sheet4(answers)
+    sheet5(answers)

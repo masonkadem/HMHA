@@ -1,0 +1,28 @@
+{
+ "R": 4,
+ "k": 2,
+ "seed": 0,
+ "steps": 5000,
+ "budget": 2.7,
+ "warm": 0.25,
+ "refit_wo": 0,
+ "heads": 4,
+ "neurons": 2,
+ "loss": 0.0023374371230602264,
+ "L_triv": 64.40016174316406,
+ "rel_loss": 3.62955163433008e-05,
+ "price_head": 5.2685,
+ "price_neuron": 0.08264,
+ "kept_head_values": [
+  15.799,
+  15.986,
+  15.818,
+  16.402
+ ],
+ "kept_neuron_values": [
+  0.3585,
+  0.3513
+ ],
+ "n_events": 90,
+ "seconds": 108.1
+}

@@ -59,6 +59,50 @@ ax.text(-0.95, 0.1, "flow:\nkept", fontsize=5.3, color=RED, ha="left", va="botto
 title(ax, "a", "Brain vessels")
 
 GPT2 = "--gpt2" in sys.argv
+BMODE = "collateral" if "--collateral" in sys.argv else "states" if "--states" in sys.argv else None
+if BMODE == "collateral":
+    # ------------------------------------------------------------ b  collateral value: a copy is worth nothing
+    ax = fig.add_subplot(gs[0, 1]); ax.axis("off"); ax.set(xlim=(0, 10), ylim=(0, 8.6))
+    LWc = 0.7
+    hx = (3.3, 5.6, 7.9)
+    for j, (x, lab) in enumerate(zip(hx, ("A", "A", "B"))):
+        closed = j == 0
+        ax.add_patch(Rectangle((x - 0.55, 4.4), 1.1, 2.0, fc="white", ec=G2 if closed else K, lw=LWc,
+                               ls=(0, (2, 1.5)) if closed else "-"))
+        ax.text(x, 5.4, lab, fontsize=6.5, ha="center", va="center", color=G2 if closed else K)
+        ax.plot([x, x], [4.4, 4.1], color=G2 if closed else K, lw=LWc)
+        ax.add_patch(Rectangle((x - 0.25, 3.45), 0.5, 0.65, fc="white" if closed else RED, ec=G2 if closed else RED, lw=0.6))
+        ax.plot([x, x], [3.45, 3.0], color=G2 if closed else K, lw=LWc)
+    ax.plot([hx[0], hx[-1]], [3.0, 3.0], color=K, lw=LWc)
+    ax.annotate("", xy=(5.6, 2.35), xytext=(5.6, 3.0), arrowprops=dict(arrowstyle="-|>", color=K, lw=LWc, mutation_scale=4.5, shrinkA=0, shrinkB=0))
+    ax.add_patch(Polygon([(3.8, 2.35), (7.4, 2.35), (6.2, 1.25), (5.0, 1.25)], closed=True, fc="white", ec=K, lw=LWc))
+    ax.text(5.6, 1.8, "refit", fontsize=5.0, ha="center", va="center", color=G1)
+    ax.add_patch(FancyArrowPatch((3.3, 6.55), (5.55, 6.55), connectionstyle="arc3,rad=-0.45", arrowstyle="-|>",
+                                 mutation_scale=5, color=RED, lw=0.8))
+    ax.text(4.45, 8.15, "the copy takes over", fontsize=5.2, color=RED, ha="center", va="center")
+    ax.text(0.05, 5.4, "copy\nscore 0", fontsize=5.2, color=G1, ha="left", va="center")
+    ax.text(7.9, 6.95, "unique, kept", fontsize=5.2, color=K, ha="center", va="center")
+    title(ax, "b", "Collateral value")
+elif BMODE == "states":
+    # ------------------------------------------------------------ b  head states: a head regresses gradually
+    ax = fig.add_subplot(gs[0, 1]); ax.axis("off"); ax.set(xlim=(0, 10), ylim=(0, 8.6))
+    LWs, cx, bw, bh = 0.7, 3.4, 4.6, 2.05
+    rows = ((7.0, "open", r"$g=1$", RED, "-", "#f6dcdf"), (4.2, "closing", r"$g$ fades", RED, "-", "white"),
+            (1.4, "closed", r"$g=0$", G2, (0, (2, 1.5)), "white"))
+    for y, name, sub, ec, ls, fc in rows:
+        ax.add_patch(Rectangle((cx - bw / 2, y - bh / 2), bw, bh, fc=fc, ec=ec, lw=LWs, ls=ls))
+        ax.text(cx, y + 0.42, name, fontsize=6.2, ha="center", va="center", color=K if name != "closed" else G1)
+        ax.text(cx, y - 0.5, sub, fontsize=5.2, ha="center", va="center", color=G1)
+    for (y0, y1), lab in (((7.0, 4.2), r"value $<\kappa$"), ((4.2, 1.4), r"$\tau$ steps")):
+        ax.annotate("", xy=(cx, y1 + bh / 2), xytext=(cx, y0 - bh / 2),
+                    arrowprops=dict(arrowstyle="-|>", color=K, lw=0.9, mutation_scale=5.5, shrinkA=0, shrinkB=0))
+        ax.text(cx + 0.25, (y0 + y1) / 2, lab, fontsize=5.2, ha="left", va="center", color=K)
+    xr = cx + bw / 2 + 1.1
+    ax.plot([cx + bw / 2, xr, xr], [1.4, 1.4, 7.0], color=G1, lw=0.8)
+    ax.annotate("", xy=(cx + bw / 2, 7.0), xytext=(xr, 7.0),
+                arrowprops=dict(arrowstyle="-|>", color=G1, lw=0.8, mutation_scale=5.5, shrinkA=0, shrinkB=0))
+    ax.text(xr + 0.2, 4.2, "reopen if\ngain " + r"$>2\kappa$", fontsize=5.2, ha="left", va="center", color=G1)
+    title(ax, "b", "A head regresses gradually")
 if GPT2:
     # ------------------------------------------------------------ b  GPT-2 small after the rule, as a pruned tree
     R = [pickle.load(open(os.path.join(ROOT, "results", "gpt2_ioi_wang", f"ioiwang_pf0.01_s{s}.pkl"), "rb"))
@@ -101,8 +145,8 @@ if GPT2:
     title(ax, "b", f"GPT-2 small: {n_all} of 144 kept")
 
 # ---------------------------------------------------------------- b  attention heads, architecture style
-ax = fig.add_subplot(gs[0, 1]) if not GPT2 else None
-if GPT2:
+ax = fig.add_subplot(gs[0, 1]) if not (GPT2 or BMODE) else None
+if GPT2 or BMODE:
     ax = fig.add_axes([0, 0, 0.01, 0.01]); ax.set_visible(False)             # the schematic is drawn off-figure
 ax.axis("off"); ax.set(xlim=(0, 10), ylim=(0, 8.6))
 LW = 0.7
@@ -132,7 +176,7 @@ arrow(5.0, 1.45, 5.0, 0.6)
 ax.text(9.15, 6.0, "heads", fontsize=5.2, color=G1, ha="left", va="center")
 ax.text(9.15, 4.27, "valves", fontsize=5.2, color=RED, ha="left", va="center")
 ax.text(7.7, 2.1, "read-out", fontsize=5.2, color=G1, ha="left", va="center")
-if not GPT2:
+if not (GPT2 or BMODE):
     title(ax, "b", "Attention heads")
 
 # ---------------------------------------------------------------- c  Murray's law
@@ -162,12 +206,12 @@ for a in range(12, 4, -1):
     ax.add_patch(FancyArrowPatch((a, tot[a] + 0.08), (a - 1, tot[a - 1] + 0.08), arrowstyle="-|>",
                                  mutation_scale=4.5, color=K, lw=0.5))
 ax.plot(4, tot[4], "o", color=RED, ms=3.5)
-ax.text(12.3, tot[12] + 0.16, "all open", fontsize=5.3, ha="right")
+ax.text(12.3, tot[12] + 0.16, "all heads", fontsize=5.3, ha="right")
 ax.text(4.5, 0.18, "heads needed", fontsize=5.3, color=RED, ha="left", va="center")
 ax.text(2.4, 0.3, "loss", fontsize=5.3, color=G1, ha="right")
 ax.text(12.4, 0.5, "upkeep", fontsize=5.3, color=G1, ha="right", va="top")
-ax.set(xlim=(-0.3, 12.6), ylim=(-0.05, 1.25), xticks=[0, 4, 8, 12], yticks=[], xlabel="open heads", ylabel="cost")
-title(ax, "d", "Our rule")
+ax.set(xlim=(-0.3, 12.6), ylim=(-0.05, 1.25), xticks=[0, 4, 8, 12], yticks=[], xlabel="kept heads", ylabel="cost")
+title(ax, "d", "Our method")
 
 def align_titles(fig):
     """Start every panel title (and its letter) at the panel's left edge, axis labels included, so panel
@@ -186,7 +230,7 @@ def align_titles(fig):
 
 align_titles(fig)
 
-out = os.path.join(ROOT, "paper", "neuroai", "fig_hero_gpt2" if GPT2 else "fig_hero")
+out = os.path.join(ROOT, "paper", "neuroai", f"fig_hero_{BMODE}" if BMODE else "fig_hero_gpt2" if GPT2 else "fig_hero")
 for ext in ("pdf", "png"):
     fig.savefig(f"{out}.{ext}", bbox_inches="tight", facecolor="white")
 print("wrote", out)

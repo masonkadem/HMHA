@@ -1,0 +1,66 @@
+{
+ "arm": "blind",
+ "seed": 0,
+ "head_dropout": 0.15,
+ "damage_blind": 1,
+ "price_frac": 0.03,
+ "price": 0.029837,
+ "L_triv": 0.994568,
+ "warm": 0.2,
+ "stop": 0.9,
+ "every": 25,
+ "taper": 100,
+ "steps": 5000,
+ "batch_size": 128,
+ "lr": 0.002,
+ "probe_batch": 512,
+ "probe_masks": 256,
+ "kept_heads": 4,
+ "kept_indices": [
+  4,
+  6,
+  7,
+  28
+ ],
+ "counts_1_5_9_13": [
+  1,
+  1,
+  1,
+  1
+ ],
+ "other_offset_heads": 0,
+ "core_copies": 1.0,
+ "periph_copies": 1.0,
+ "undamaged_rel_loss": 0.022626,
+ "undamaged_rel_core": 0.022621,
+ "undamaged_rel_periph": 0.022645,
+ "p20_refit_rel_all": 0.203685,
+ "p20_refit_rel_core": 0.211872,
+ "p20_refit_rel_periph": 0.170995,
+ "kept_head_values": [
+  0.39244,
+  0.09867,
+  0.39433,
+  0.09839
+ ],
+ "head_offsets": {
+  "4": {
+   "offset": 1,
+   "mass": 0.9607
+  },
+  "6": {
+   "offset": 9,
+   "mass": 0.9645
+  },
+  "7": {
+   "offset": 5,
+   "mass": 0.9603
+  },
+  "28": {
+   "offset": 13,
+   "mass": 0.9697
+  }
+ },
+ "n_events": 28,
+ "seconds": 35.7
+}

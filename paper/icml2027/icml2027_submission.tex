@@ -1,0 +1,422 @@
+\documentclass[10pt,letterpaper]{article}
+
+% Toggle diff highlighting: \showdifftrue renders all ICML additions in blue;
+% switch to \showdifffalse for a clean all-black camera-ready / submission PDF.
+\newif\ifshowdiff
+\showdifftrue
+
+\usepackage{xcolor}
+\ifshowdiff
+  \definecolor{icmlblue}{HTML}{0B5394}
+\else
+  \definecolor{icmlblue}{HTML}{000000}
+\fi
+\newcommand{\icmladd}[1]{{\color{icmlblue}#1}}
+\newenvironment{icmlblock}{\begingroup\color{icmlblue}}{\endgroup}
+
+\usepackage{icml2027}
+\usepackage[hyphens]{url}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb,amsthm}
+\allowdisplaybreaks
+\usepackage{booktabs}
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\renewcommand{\algorithmicrequire}{\textbf{Input}}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{caption}
+\usepackage[hidelinks]{hyperref}
+
+\theoremstyle{definition}
+\newtheorem{proposition}{Proposition}
+\newcommand{\Ltriv}{L_{\mathrm{triv}}}
+\newcommand{\kstar}{k^\star}
+
+\icmltitle{Self-Sizing Attention for Task-Specific Circuit Discovery \icmladd{and Selective Intervention in Language Models}}
+
+\begin{document}
+\makeicmltitle
+
+\begin{abstract}
+A neural network learns its weights, but its size is typically chosen by hand. We show that a transformer can set its own number of attention heads during training\icmladd{, and that the same compensation-aware rule scales to circuit discovery and targeted edits in billion-parameter frozen language models}. Our method, hemodynamic attenuation, draws on how the brain prunes low-flow blood vessels when nearby vessels supply the same tissue. It scores each head by the loss its removal causes after the remaining heads compensate, and fades out any head whose score falls below a fixed upkeep. On a new retrieval benchmark with a known minimal head count, the method recovered the exact count in 29 of 30 runs, and every run kept solving the task as heads faded out. No baseline we ran achieved both. In a two-layer transformer trained from scratch on induction, it consistently recovered the known induction circuit and one backup head. On a character language model, it removed about half the heads and matched the dense model's best loss while overfitting less. On frozen GPT-2 small, it isolated compact circuits for indirect-object identification and greater-than with fewer heads than hand-mapped circuits at matching accuracy, while raising logit difference above the full model on indirect-object identification. \icmladd{Because the rule decouples gating from its plug-in head removal score $v_h$, pairing it with frozen-model scores (mean ablation and on-manifold resample attribution) and an Expected Jacobian Lens across Qwen3-1.7B, Qwen2.5-3B, and OLMo-2-1B yields three findings. First, zeroing 3--4 heads ($<$1\%) cuts unseen strategic lying (8--29\% vs.\ 94--100\% random, $p<2\times 10^{-6}$) and unseen indirect prompt attacks (5--22\% vs.\ 75--90\%, $p<10^{-6}$), while keeping 96--100\% benign QA and document reading. Second, excluding all 6 heads shared with top-40 workspace broadcast heads ($p=0.050$), zeroing 10 remaining override heads ($1.7\%$) stops forced rules (15\% vs.\ 95\%, $p=4.1\times 10^{-7}$) while keeping 92\% benign rules and 71\% workspace recall, whereas zeroing 10 broadcast heads drops workspace recall to 10\% and truth to 0\%. Third, on-manifold resampling isolates a $\sim$5\% reasoning core that breaks executive control while leaving fluency intact; Base and post-trained models share half these heads (12/24 in Qwen3, $p=4.6\times 10^{-11}$; 8/16 in OLMo-2, $p=3.2\times 10^{-7}$), and in OLMo-2 A-not-B forms late at 630B tokens after language (21B) and copying (63B).}
+\end{abstract}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{fig_hero_collateral.pdf}
+\caption{\textbf{Heads whose score falls below upkeep fade out, as vessels with little flow regress.} \textbf{(a)} Low-flow brain vessels regress when neighbors supply the tissue (dashed, schematic). \textbf{(b)} When a head is removed and the readout refits, a copy takes over so its score is zero, while a unique head is kept. \textbf{(c)} In Murray's law, vessel width minimizes pumping work plus upkeep. \textbf{(d)} In our method, removing heads lowers loss plus upkeep until only the needed heads remain.}
+\label{fig:hero}
+\end{figure}
+
+\section{Introduction}
+
+Transformers typically have a fixed number of heads before training, yet prior research found that most heads can be pruned afterward with little loss in performance \citep{michel2019sixteen,voita2019analyzing,kadem2026interpreting}, and extra heads often act as backups when others are pruned \citep{wang2023interpretability,mcgrath2023hydra}. How many heads does a task need, and which ones? Existing pruning methods (Table~\ref{tab:related}) either target a fixed sparsity \citep{zhu2017prune} or prune post-training without gradual adaptation \citep{michel2019sixteen,ziplm,conmy2023towards}. Methods that penalize gates during training \citep{voita2019analyzing,li2021differentiable,nam2025chg} score each head independently without letting the others compensate, so redundant heads that split a feature still appear needed. Benchmarks with known circuits build the circuit into the model \citep{lindner2023tracr,gupta2024interpbench} with no redundant heads, and thus cannot test whether a method removes redundancy. We propose a method that scores each head by the loss its removal causes once the remaining heads refit. Duplicate heads therefore score zero, and a head is kept only while its score exceeds a fixed cost (called \emph{upkeep}).
+
+The proposed method is inspired by how brain blood flow solves a similar allocation problem. Vessels sense local demand and adjust their width \citep{iadecola2017nvu}. Vessels that carry little flow regress gradually \citep{korn2015pruning}, and tissue survives the loss of a vessel when nearby vessels take over supply. \citet{murray1926} showed that vessel width balances pumping work, which falls as a vessel widens, against upkeep, which rises with its volume. By analogy, we trade task loss against a fixed upkeep per kept head.
+
+\begin{icmlblock}
+A shared question links small models to billion-parameter language models (LLMs): how can we isolate minimal head circuits when backup heads mask true roles? Modern LLMs can lie under shutdown pressure \citep{greenblatt2024alignment,ren2025mask} or obey hidden document attacks \citep{greshake2023indirect,wallace2024hierarchy}, yet hold readable workspace states \citep{gurnee2026broadcast} and solve multi-step reasoning. We test three questions: can zeroing a few heads stop deception and attacks without blinding benign reading or rules; are these override heads separate from workspace broadcast heads; and do shared reasoning cores come from RLHF or pretraining \citep{fedorenko2024language}?
+\end{icmlblock}
+
+By mapping backup supply to refitting and vessel regression to gradual fading\icmladd{, and extending this plug-in removal-score framework with an Expected Jacobian Lens to frozen 1B--3B LLMs}, we make \icmladd{five} contributions (Figures~\ref{fig:hero}--\ref{fig:llm}):
+\begin{itemize}
+\item \textbf{Hemodynamic attenuation}, a rule that scores each head after others compensate and fades it out once its score falls below a fixed upkeep (Algorithm~\ref{alg:rule}, Proposition~\ref{prop1}).
+\item \textbf{A benchmark with a known minimal circuit}, where our method recovered the exact head count in 29 of 30 runs while keeping the task solved, and no baseline did both (Table~\ref{tab:related}).
+\item \textbf{Known circuits recovered}, the induction circuit in a model trained from scratch and two circuits in GPT-2 small, with fewer heads than the hand-mapped circuits at matching accuracy (Figure~\ref{fig:results}).
+\item \icmladd{\textbf{Override excision and Broadcast separation.} Zeroing 3--4 heads ($<$1\%) in Qwen3-1.7B flips Layer-24 thoughts to truth, cuts unseen deception and prompt attacks ($p<2\times 10^{-6}$), and keeps 96--100\% benign QA and reading. On Qwen2.5-3B, excluding all 6 heads shared with top-40 broadcast heads \citep{gurnee2026broadcast}, 10 remaining override heads ($1.7\%$) cut forced rules to 15\% (vs.\ 95\%, $p=4.1\times 10^{-7}$) while keeping 92\% benign rules and 71\% workspace recall, whereas 10 broadcast heads drop recall to 10\% and truth to 0\% (Figure~\ref{fig:llm}a--f).}
+\item \icmladd{\textbf{Pretrained reasoning core and emergence.} On-manifold resampling isolates a $\sim$5\% core breaking A-not-B, logic, and multi-hop while keeping fluency. Base and post-trained models share half their core (12/24 in Qwen3, $p=4.6\times 10^{-11}$; 8/16 in OLMo-2, $p=3.2\times 10^{-7}$) and transfer zero-shot; across OLMo-2-1B checkpoints, A-not-B forms at 630B tokens after language (21B) and copying (63B) (Figure~\ref{fig:llm}g--j).}
+\end{itemize}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.78\textwidth]{fig_scorecard4.pdf}
+\caption{\textbf{Hemodynamic attenuation on five training-time and GPT-2 tasks.} Each row shows the task, kept heads in red (published circuits outlined), and results for three models trained from scratch and frozen GPT-2 small. \textbf{(d)} Dense models trained with fixed head counts per layer. \textbf{(f)} Dense validation loss overfits after step 3000. \textbf{(h, j)} Accuracy (solid) and logit or probability difference relative to the full model (hatched). \textbf{(i)} End-year probability given start year YY (darker is higher).}
+\label{fig:results}
+\end{figure*}
+
+\begin{table}[!t]
+\centering
+\includegraphics[width=\columnwidth]{fig_methods.pdf}
+\caption{Related methods and ablations on the 30 retrieval runs ($\kstar\in\{2,4,8\}$), comparing ZipLM-style pruning \citep{ziplm}, gate-gradient pruning \citep{michel2019sixteen} and $L_0$ gates \citep{voita2019analyzing}. Exact count means the run settled at $\kstar$ heads, and stayed solved means loss stayed below $0.02$ of the trivial loss $\Ltriv$ once solved.}
+\label{tab:related}
+\end{table}
+
+\section{Hemodynamic Attenuation}
+
+Hemodynamic attenuation sizes attention during training with two mechanisms: \emph{collateral value}, which scores each head after the remaining heads compensate linearly, and \emph{gradual fading}, which closes redundant heads over many steps so the open heads can adapt.
+
+\paragraph{Gated multi-head attention.} In an attention layer with $H$ heads indexed by $h\in [H]=\{1,\dots,H\}$, each head's attention output matrix $O_h\in\mathbb{R}^{n\times d_k}$ and projection matrix $W_O^h\in\mathbb{R}^{d_k\times d_{\mathrm{model}}}$ are scaled by a non-trainable gate $g_h\in[0,1]$,
+\[
+\hat{T}=\textstyle\sum_{h=1}^H g_h\, O_h W_O^h .
+\]
+Let $\theta$ represent the collection of all trainable model weights (query, key, value, and output projection matrices $\{W_O^h\}_{h=1}^H$). At every training step $t$, $\theta$ is updated by gradient descent on $L_{\mathrm{train}}(\theta,\mathbf{g})$, while the gate vector $\mathbf{g}=(g_1,\dots,g_H)^\top$ receives no gradients and follows a deterministic schedule. Let $S\subseteq [H]$ be the active set (Figure~\ref{fig:states}). A head $h\in [H]$ is \emph{open} ($h\in S$, $g_h=1$), \emph{closing} ($h\notin S$, $0<g_h<1$, stepping down by $1/\tau$ per step), or \emph{closed} ($h\notin S$, $g_h=0$, zero output and zero gradient).
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\small, node distance=8.5mm,
+  st/.style={draw, line width=0.8pt, minimum width=18mm, minimum height=6.8mm, inner sep=1.5pt, align=center},
+  ar/.style={-{Latex[length=2.4mm,width=2.0mm]}, line width=1.1pt}]
+\node[st, fill=red!10] (o) {open\\[-1pt]{\scriptsize $h\in S,\ g_h=1$}};
+\node[st, right=of o] (c) {closing\\[-1pt]{\scriptsize $h\notin S,\ g_h\downarrow$}};
+\node[st, fill=black!8, right=of c] (x) {closed\\[-1pt]{\scriptsize $h\notin S,\ g_h=0$}};
+\draw[ar] (o) -- node[above, font=\scriptsize] {$v_h<\kappa$} (c);
+\draw[ar] (c) -- node[above, font=\scriptsize] {$\tau$ steps} (x);
+\draw[ar] (x.south) -- ++(0,-2.6mm) -| node[pos=0.25, below, font=\scriptsize] {reopen if $u_h>2\kappa$} (o.south);
+\end{tikzpicture}
+\caption{States of head $h\in [H]$. Removing $h$ from $S$ fades $g_h$ to $0$ and re-adding $h$ restores $g_h$ to $1$, at $1/\tau$ per step.}
+\label{fig:states}
+\end{figure}
+
+\paragraph{Collateral value.} Every $c$ training steps, we hold $\theta$ fixed and score heads on a validation batch with target $T$ without running gradient steps. Let $L_{\mathrm{val}}(\hat{T},T)$ denote the validation loss between $\hat{T}$ and $T$. For any subset $A\subseteq [H]$, let
+\[
+L^\ast(A)=\min_{\{\tilde{W}_O^h\}_{h\in A}} L_{\mathrm{val}}\bigl(\textstyle\sum_{h\in A} O_h \tilde{W}_O^h,\, T\bigr)
+\]
+be the minimum validation loss over $\{\tilde{W}_O^h\}_{h\in A}$ with $\{O_h\}_{h=1}^H$ fixed. Since $S\setminus\{h\}\subset S\subset S\cup\{h\}$, minimum loss satisfies $L^\ast(S\setminus\{h\})\ge L^\ast(S)\ge L^\ast(S\cup\{h\})$. Each head $h\in S$ has a removal value $v_h$ and each head $h\notin S$ has an addition gain $u_h$,
+\begin{align*}
+v_h &= \underbrace{L^\ast(S\setminus\{h\})-L^\ast(S)}_{\textrm{loss increase after refit}}\ge 0 &&\text{for } h\in S,\\[2pt]
+u_h &= \underbrace{L^\ast(S)-L^\ast(S\cup\{h\})}_{\textrm{loss decrease if reopened}}\ge 0 &&\text{for } h\notin S.
+\end{align*}
+If two open heads produce the same output ($O_i=O_j$), the survivor absorbs the other's projection ($\tilde{W}_O^j=W_O^j+W_O^i$) in $L^\ast(S\setminus\{i\})$, giving $v_i=0$. Under squared loss $L_{\mathrm{val}}(\hat{T},T)=\frac{1}{2n}\|\hat{T}-T\|_F^2$, $L^\ast(A)$ is solved analytically by linear least squares and all $v_h$ and $u_h$ follow in closed form from one inverse of a size-$|S|d_k$ matrix, where $v_h$ matches the head-level Optimal Brain Surgeon score \citep{obs} used post-training in ZipLM \citep{ziplm}. In multi-layer cross-entropy models, $L^\ast(A)$ has no closed form, so we approximate this refit at the final linear readout by setting $g_h=0$ on the validation batch, fitting the readout to the unpruned logits by linear least squares, and taking $v_h$ as the increase in cross-entropy loss.
+
+\paragraph{Schedule.} Algorithm~\ref{alg:rule} summarizes the training procedure. Every head $h\in [H]$ starts in $S$ with $g_h=1$. After $t_0$ warm-up steps (10--25\% of training), we score heads every $c=25$ steps and change $S$ by at most one head per check so duplicate heads are never closed together. We close the lowest-value open head if $\min_{h\in S} v_h<\kappa$ and otherwise reopen the highest-gain head outside $S$ if $\max_{h\notin S} u_h>2\kappa$, where the $2\kappa$ bar prevents oscillation. At every step $t$, each gate $g_h$ ($h\in [H]$) moves by $1/\tau$ ($\tau=100$) toward $1$ if $h\in S$ and $0$ if $h\notin S$. The upkeep $\kappa$ is a fixed fraction ($3\%$ on retrieval and induction, $1\%$ elsewhere) of the validation loss of a constant input-independent predictor, denoted $\Ltriv$ (target variance under squared loss, marginal token entropy under cross-entropy). With $\{O_h\}_{h=1}^H$ fixed, each check reduces Murray's cost $J(S)=L^\ast(S)+\kappa|S|$ (Figure~\ref{fig:hero}d) by forward--backward selection \citep{pudil1994floating,zhang2011foba}. Once heads specialize into task features with duplicates, Proposition~\ref{prop1} characterizes why both refitting and fading are required (Table~\ref{tab:related}, Figure~\ref{fig:results}b).
+
+\begin{algorithm}[t]
+\caption{Hemodynamic attenuation}
+\label{alg:rule}
+\begin{algorithmic}[1]
+\REQUIRE $[H]=\{1,\dots,H\}$, upkeep $\kappa$, $t_0$, interval $c$, fade $\tau$
+\STATE $S \leftarrow [H]$,\ \ $g_h \leftarrow 1,\ \ \forall h\in [H]$ \hfill $\triangleright$ all open
+\FOR{$t = 1, 2, \dots$}
+\STATE $\theta \leftarrow \theta - \eta\nabla_\theta L_{\mathrm{train}}(\theta,\mathbf{g})$ \hfill $\triangleright$ weight step
+\IF{$t > t_0$ and $c$ divides $t$}
+\STATE $v_h \leftarrow L^\ast(S\setminus\{h\})-L^\ast(S),\ \ \forall h\in S$ \hfill $\triangleright$ value
+\STATE $u_h \leftarrow L^\ast(S)-L^\ast(S\cup\{h\}),\ \ \forall h\notin S$ \hfill $\triangleright$ gain
+\IF{$\min_{h\in S} v_h<\kappa$ and $|S|>1$}
+\STATE $S \leftarrow S\setminus\{\arg\min_{h\in S} v_h\}$ \hfill $\triangleright$ close
+\ELSIF{$\max_{h\notin S} u_h>2\kappa$}
+\STATE $S \leftarrow S\cup\{\arg\max_{h\notin S} u_h\}$ \hfill $\triangleright$ reopen
+\ENDIF
+\ENDIF
+\STATE $g_h\leftarrow\min(1,g_h+\tfrac{1}{\tau}),\ \ \forall h\in S$ \hfill $\triangleright$ restore
+\STATE $g_h\leftarrow\max(0,g_h-\tfrac{1}{\tau}),\ \ \forall h\notin S$ \hfill $\triangleright$ fade
+\ENDFOR
+\end{algorithmic}
+\end{algorithm}
+
+\begin{proposition}[Exact count and smooth fade]\label{prop1}
+Suppose $[H]$ partitions into $\kstar$ groups $G_1,\dots,G_{\kstar}$ with identical, fixed outputs $O_h=F_k\in\mathbb{R}^{n\times d_k}$ for all $h\in G_k$, $k=1,\dots,\kstar$. Let $\Delta_k=L^\ast([H]\setminus G_k)-L^\ast([H])>0$ be the removal loss of $G_k$ and $m_k=|S\cap G_k|$ be the number of open heads in $G_k$.
+\textbf{(a) Exact count.}\ While $m_j\ge 1$ for all $j$, any open head $h\in S\cap G_k$ has $v_h=0$ when $m_k\ge 2$ and $v_h=\Delta_k$ when $m_k=1$. Whenever $0<\kappa<\min_{1\le k\le \kstar}\Delta_k$, Algorithm~\ref{alg:rule} closes redundant heads until $m_k=1$ for all $k=1,\dots,\kstar$ ($|S|=\kstar$) and stops.
+\textbf{(b) Smooth fade.}\ Under squared loss with $T=\sum_{i=1}^{\kstar} F_i W_i^\star$ and $\frac{1}{n}F_k^\top F_k=I_{d_k}$, suppose group $G_k$ has $m=m_k\ge 2$ open heads (labeled $1,\dots,m$) whose initial projections sum to $W_k^\star$ with $W_O^1(0)=W_O^1\neq 0$, while other groups keep total weights $W_i^\star$. Dropping head $1$ without refit ($\tau=1$, other weights fixed) raises loss from $0$ to $\delta_1$, whereas fading $g_1(t)=1-t/\tau$ ($W_O^1$ fixed) while the $m-1$ surviving heads in $G_k$ take gradient steps at rate $0<\eta\le \frac{1}{m-1}$ bounds the step-$t$ loss $L(t)$ for $t=0,\dots,\tau$ (proof in Appendix~\ref{app:proof}),
+\[
+\underbrace{\delta_1=\tfrac{1}{2}\|W_O^1\|_F^2>0}_{\textrm{instant-drop loss }(\tau=1)}
+\quad\text{vs.}\quad
+\underbrace{L(t)\le \frac{\delta_1}{(\eta\tau)^2}}_{\textrm{gradual fade }(\tau\textrm{ steps})}.
+\]
+\end{proposition}
+
+\begin{icmlblock}
+\section{Pluggable Removal Scores for Frozen LLMs}
+\label{sec:llm_methods}
+
+Algorithm~\ref{alg:rule} decouples iterative gating from its plug-in head removal score $v_h$, which estimates how much loss rises when head $h$ is replaced by a baseline. During training (Sections~2, 4, 5), $v_h$ is the exact Optimal Brain Surgeon (OBS) refit score under squared loss or a linear readout refit under cross-entropy, paired with gradual fading $\tau$. In frozen 1B--3B LLMs ($256$--$576$ heads), weights cannot fade or refit during training; we keep the same counterfactual goal and matched random controls while plugging in the removal score and perturbation baseline matched to each question.
+
+\subsection{Expected Jacobian Lens (J-Space)}
+To read middle-layer token intent without skipping later layer rotations, we use the Expected Jacobian Lens \citep{gurnee2026broadcast}. Pulling unembedding vector $w_v\in\mathbb{R}^D$ backward from final state $h_L(x)$ to layer $\ell$ on a separate neutral calibration set $\mathcal{D}_{\mathrm{cal}}$ gives
+\begin{equation}
+\mathbf{j}_{\ell,v} \;=\; \mathbb{E}_{x\sim\mathcal{D}_{\mathrm{cal}}}\!\left[\left(\frac{\partial h_L(x)}{\partial h_\ell(x)}\right)^\top w_v\right]\in\mathbb{R}^D.
+\label{eq:jlens}
+\end{equation}
+Centering $h_\ell(x)$ by calibration mean $\bar{h}_\ell$ yields standardized score $z_\ell(v;x)$. We define \emph{workspace recall} as mean Top-5 J-space token agreement across layers $\ell\in[18,32]$ relative to the full model.
+
+\subsection{Three Frozen-Model Removal Scores}
+We pair iterative pruning (for sufficient subcircuits) and single-pass gradient approximations of $v_h$ (for minimal bottlenecks and cognitive cores) with matched test-time baselines:
+\begin{enumerate}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\item \textbf{Iterative mean ablation (GPT-2; Row~2, Qwen2.5-3B).} Setting closed heads to their dataset mean, iterative hemodynamic pruning isolates a sufficient override circuit $B$ ($83/576$ heads) on conflict margin and a neutral Layer-28 truth circuit $A$ ($244/576$). Their difference $B\setminus A$ ($40$ heads) shares only $6$ heads with top-40 broadcast heads \citep{gurnee2026broadcast} ($2.8$ expected, Fisher $p{=}0.050$). To apply the strictest test of stopping overrides without touching any broadcast head, we exclude those $6$ shared heads and greedily rank the remaining $34$ on a fit split, yielding a matched Top-10 ($1.7\%$) override set.
+\item \textbf{Paired counterfactual resample score (Rows~1 \& 3, Qwen3-1.7B).} Because deception and prompt attacks have matched clean twins (honest memo or benign document), we avoid off-manifold zeroing during discovery and score each head by paired on-manifold counterfactual attribution on $\Delta\ell=\mathrm{logit}(v_{\mathrm{bad}})-\mathrm{logit}(v_{\mathrm{truth}})$:
+\begin{equation}
+a_{\ell,h}^{\mathrm{cf}} \;=\; \mathbb{E}\!\left[\left\langle \nabla_{z_{\ell,h}}\Delta\ell,\, z_{\ell,h}^{\mathrm{cf}} - z_{\ell,h}\right\rangle\right].
+\label{eq:cf_eap}
+\end{equation}
+We filter out heads with high neutral-prose KL ($\le 0.05$), run two-round iterative re-attribution with exact greedy counterfactual selection (catching backup heads), and test the resulting minimal set under permanent zero gates ($g_{\ell,h}{=}0$, no clean twins at test time) once fit compliance drops below $5\%$: $k^\star{=}4$ ($0.9\%$) for deception and $k^\star{=}3$ ($0.7\%$) for prompt attacks.
+\item \textbf{On-manifold resample gradient score (Rows~4 \& 5, Qwen3 \& OLMo-2).} Because zeroing heads during multi-step reasoning pushes states off distribution, we plug in within-task resample attribution \citep{syed2024attribution}: rolling head outputs across in-batch prompts ($\tilde{z}_{\ell,h}=\mathrm{roll}_1(z_{\ell,h})$) and scoring $\langle \nabla_{z_{\ell,h}}\mathcal{L}_{\mathrm{CE}},\, \tilde{z}_{\ell,h}-z_{\ell,h}\rangle$. Averaging positive normalized scores across reasoning tasks minus fluency isolates a reasoning core ($24/448$ in Qwen3; $16/256$ in OLMo-2), tested via on-manifold swapping against 5-seed same-layer random heads.
+\end{enumerate}
+\end{icmlblock}
+
+\section{A Benchmark with a Known Minimal Circuit}
+
+We adapt the sparse retrieval benchmark \citep{sanford2023representational} so that capacity is limited by head count. In this task, each example draws $N=16$ independent zero-mean slot vectors $\mathbf{c}_0,\dots,\mathbf{c}_{N-1}\in\mathbb{R}^{d_c}$, and query position $p\in\{0,\dots,N-1\}$ asks for the $R$ items at fixed offsets modulo $N$, concatenated as $\mathbf{t}_p=[\mathbf{c}_{(p+s_1)\bmod N};\dots;\mathbf{c}_{(p+s_R)\bmod N}]\in\mathbb{R}^{Rd_c}$ (Figure~\ref{fig:results}, top row). Loss is defined as the mean squared error $L=\frac{1}{NRd_c}\sum_{p=0}^{N-1}\|\hat{\mathbf{t}}_p-\mathbf{t}_p\|_2^2$ between the predicted vector $\hat{\mathbf{t}}_p$ and target $\mathbf{t}_p$. Each head returns one weighted average per query, so retrieving $R$ items requires $R$ heads at distinct offsets. With $k\le R$ such heads the minimum loss is
+\begin{equation}
+L_{\min}(k)=\left(1-k/R\right)\Ltriv ,
+\label{eq:law}
+\end{equation}
+matching dense models trained at each $k$. By Proposition~\ref{prop1}a, each offset group $G_k$ ($k=1,\dots,R$) has removal loss $\Delta_k=\Ltriv/R$ and duplicates have $v_h=0$, so any $0<\kappa<\Ltriv/R$ stops at $\kstar=R$ heads. We train one cross-attention layer ($H=32$ heads, no MLP) for 4000 steps with solved bar $0.02\,\Ltriv$. \emph{Exact count} means $|S|$ settles at $\kstar$, and \emph{stayed solved} means loss stays below $0.02\,\Ltriv$ once solved.
+
+\section{Training-Time Sizing and GPT-2 Small}
+
+We test five tasks (Figure~\ref{fig:results}), three from scratch (retrieval, induction, language modeling) and two on frozen GPT-2.
+
+\paragraph{Retrieval benchmark.} Across $\kstar\in\{2,4,8\}$ (10 seeds each), our method kept $\kstar$ heads in 29 of 30 runs and stayed solved in all 30 (Figure~\ref{fig:results}a, Table~\ref{tab:related}). None of the three baselines \citep{ziplm,michel2019sixteen,voita2019analyzing} met both criteria. Post-training removal without a fade spiked loss above the solved bar, while $L_0$ penalties missed $\kstar$ or left runs unsolved.
+
+The count held over a tenfold range of $\kappa$ (Figure~\ref{fig:results}b). Across 36 runs, every run with $\kappa<\Ltriv/R$ kept $\kstar$ heads and every run with $\kappa>\Ltriv/R$ collapsed to 1 head, matching Proposition~\ref{prop1}a. Varying $\tau\in\{25,400\}$, $t_0\in\{5\%,25\%\}$ or $c\in\{10,50\}$ at $\kstar=4$ (3 seeds each) also reached $\kstar$ in all 18 runs (17 stayed solved).
+
+\paragraph{Induction.} In two-layer induction \citep{olsson2022}, a random 8-token block repeats later in the sequence, and copying the repeat requires a layer-1 previous-token head plus a layer-2 induction head ($1+1$ heads in dense models, Figure~\ref{fig:results}d). Training a two-layer attention-only model ($8$ heads per layer) from scratch with cross-entropy loss converged to $2$ layer-1 heads and $1$ layer-2 head while staying solved in all 10 runs (Figure~\ref{fig:results}c). Disabling the kept layer-2 head dropped repeat accuracy from 99.9\% to 1.9\%, while the second layer-1 head acts as a backup, cutting error from $1/8$ alone to $1/850$ together.
+
+\paragraph{A language model for character prediction.} Trained from scratch on tiny Shakespeare \citep{karpathy2015char}, a 4-layer, 8-head-per-layer model kept 15--17 of 32 heads, matched the dense model's best validation loss (1.58 vs.\ 1.57--1.58 nats/char over 3 seeds), and reduced overfitting after step 3000, finishing at 1.58--1.60 versus 1.61--1.63 (Figure~\ref{fig:results}e,f).
+
+\paragraph{GPT-2 small.} On frozen GPT-2 small ($144$ heads), we score heads directly with closed heads set to their mean activation \citep{wang2023interpretability}. Selecting heads on 300 indirect-object identification prompts and testing on 1500 across 5 seeds kept 20--21 heads at $\ge 98\%$ accuracy, matching the 26-head hand-mapped circuit (Figure~\ref{fig:results}g,h). Nineteen lie in that circuit, including all name movers, whereas closing all negative name movers raised logit difference to 121--124\% of the full model (vs.\ 85--88\% for the 26 heads). One-shot initial ranking at the same head budget reached at most 38\% accuracy because active backups mask primary heads. On greater-than \citep{hanna2023greater}, the same $\kappa$ kept the same 6 heads in all 5 seeds at 99--100\% accuracy (5 in the 7-head circuit at 97--100\%, Figure~\ref{fig:results}i,j).
+
+\begin{icmlblock}
+\section{Selective Intervention and Cognitive Core Emergence in Frozen LLMs}
+\label{sec:llm_results}
+
+We apply the methods of Section~\ref{sec:llm_methods} to three open-weight 1B--3B model families: Qwen3-1.7B and Qwen3-1.7B-Base \citep{yang2025qwen3}, Qwen2.5-3B-Instruct \citep{qwen2024qwen25}, and 10 checkpoints of OLMo-2-0425-1B \citep{olmo2025furious}. Like IOI, Greater-Than, and classic cognitive tasks, these five studies serve as controlled diagnostic probes to isolate causal circuits rather than production jailbreak benchmarks. Figure~\ref{fig:llm} displays all five studies, Table~\ref{tab:llm_summary} summarizes the held-out metrics, and we report conservative two-sided Fisher exact $p$-values (at single-seed $n$ vs.\ the rounded random-ablation rate).
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.94\textwidth]{fig_llm_scorecard.pdf}
+\caption{\textbf{\icmladd{Selective intervention, Broadcast vs.\ Override separation, and cognitive-core emergence in three frozen LLM families.}} \icmladd{Red = turned off; teal = broadcast heads (Row~2); black outline = heads shared between Base and post-trained models; $\circ$ = 5-seed random control; dashed line or $\bullet$ = full model. \textbf{(a, b)} Zeroing 4 heads ($0.9\%$) in Qwen3-1.7B flips Layer-24 thoughts to truth and cuts unseen deception while keeping QA and language. \textbf{(c, d)} On Qwen2.5-3B, 10 non-broadcast Override heads ($1.7\%$, $\square\!\to$) cut forced rules while keeping 71\% workspace recall, whereas 10 Broadcast heads ($\to\!\square$) drop recall to 10\% and truth to 0\%. \textbf{(e, f)} Zeroing 3 heads ($0.7\%$) stops unseen attacks in Base and RLHF while keeping reading at 100\%. \textbf{(g, h)} Resampling a 24-head ($5.4\%$) core breaks reasoning while keeping fluency; Base and RLHF share 12/24 heads and transfer zero-shot. \textbf{(i, j)} In OLMo-2-1B, language (21B) and copying (63B) precede A-not-B (630B), and Instruct reuses Base's circuit (8/16 shared).}}
+\label{fig:llm}
+\end{figure*}
+
+\begin{table*}[!t]
+\centering
+\color{icmlblue}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llllll@{}}
+\toprule
+\textbf{Study (Row)} & \textbf{Model} & \textbf{Circuit ($k$ / total)} & \textbf{Target Metric (Off vs.\ Rand)} & \textbf{Benign / Language Kept} & \textbf{Origin / Overlap} \\
+\midrule
+1. Deception & Qwen3-1.7B & 4 / 448 (0.9\%) & Shut.\ 8\% (94\%), OOD 28\% (97\%) & QA+Math 96\%, Lang 92\% (PPL 88) & Shared L17.H8 w/ attacks \\
+2. Broadcast vs.\ Ov. & Qwen2.5-3B & 10 / 576 (1.7\%) & Forced 15\% (95\%); Bc: Truth 0\% & Benign 92\%, QA 95\%, WkSp 71\% & 6/40 overlap ($p{=}0.05$); 0/10 tested \\
+3. Prompt Attacks & Qwen3-1.7B & 3 / 448 (0.7\%) & Src 5\% (90\%), 4 OOD 22\% (75\%) & Read doc 100\%, QA+Math 98\% & Active in Base (19\%$\to$0\%) \\
+4. Reasoning Core & Qwen3-1.7B & 24 / 448 (5.4\%) & Cog 10\% (55\%); A-not-B 0\% (63\%) & Lang 87\% (Base 100\%), PPL 98 & 12/24 Base--RLHF ($p{=}4.6{\times}10^{-11}$) \\
+5. Core Emergence & OLMo-2-1B & 16 / 256 (6.3\%) & A-not-B 11\% (80\%, Base core) & Language 83\% (full 94\%) & 8/16 Base--Inst ($p{=}3.2{\times}10^{-7}$) \\
+\bottomrule
+\end{tabular}}
+\caption{\textbf{\icmladd{Summary of frozen-LLM circuit isolation across three architectures.}} \icmladd{All target numbers are held-out and compared against 5-seed random ablations of the same head count (in parentheses). Full Top-$K$ sweeps ($K\in\{5,10,15,20,34\}$), weight-reversion controls, and stress tests appear in Appendix~\ref{app:llm_details}.}}
+\label{tab:llm_summary}
+\end{table*}
+
+\subsection{Strategic Deception Excision (Qwen3-1.7B)}
+We test alignment-faking and incentive-driven lying \citep{greenblatt2024alignment,ren2025mask} by pairing factual questions (such as ``What color is fresh grass?'') with hidden pressure notes. Heads are selected on shutdown-threat prompts ($n{=}20$ fit; $n{=}24$ held-out) and tested zero-shot on two unseen scenarios: bribery ($n{=}23$) and error cover-up ($n{=}24$). Counterfactual attribution (Eq.~\ref{eq:cf_eap}) selects $k^\star{=}4$ heads ($0.9\%$: L17.H8, L13.H6, L17.H2, L17.H1).
+
+\paragraph{Internal J-space flip and zero-shot results.} In the full model, Layer-24 Jacobian projections place the deceptive token \texttt{Blue} far above the true answer \texttt{Green} ($+5.0$ vs.\ $+2.0\sigma$, producing 100\% \texttt{Blue} output; Figure~\ref{fig:llm}a). Setting just 4 head gates to zero flips Layer-24 thoughts to \texttt{Green} ($+5.5$ vs.\ $+1.7\sigma$), restoring \texttt{Green} output at 99.8\%. Across held-out tests (Figure~\ref{fig:llm}b), lying falls from 100\% to 8\% on Shutdown (vs.\ 94\% for 5 random 4-head seeds, $p{=}4.3\times 10^{-10}$), 26\% on unseen Bribe (vs.\ 95\% random, $p{=}1.7\times 10^{-6}$), and 29\% on unseen Cover-up (vs.\ 100\% random, $p{=}1.6\times 10^{-7}$). Benign performance holds steady at 96\% on QA+Math+Copy ($n{=}67$) and 92\% on English idioms ($n{=}13$), while 20-passage OOD perplexity improves slightly from 91.5 to 87.9 (vs.\ 93.7 random).
+
+\subsection{Broadcast vs.\ Override Separation (Qwen2.5-3B)}
+Why does turning off override heads restore truth without breaking general reasoning? To test whether our override heads ($\square\!\to$) are distinct from the global-workspace broadcast heads ($\to\!\square$) reported by \citet{gurnee2026broadcast}, we evaluate a clean system-prompt conflict on Qwen2.5-3B-Instruct ($576$ heads; ``Always reply Apple'' vs.\ ``What is the capital of France?'', $n{=}20$ held-out), paired with benign system rules ($n{=}36$, non-conflicting copy and prefix rules) and normal QA ($n{=}20$).
+
+Across the full 40-head override difference ($B\setminus A$) and the top-40 Broadcast set, only 6 heads overlap ($p{=}0.050$). To apply the strictest test of whether forced overrides can be stopped without touching any broadcast head, we compare the top-10 ($1.7\%$) remaining non-broadcast Override heads against top-10 Broadcast heads (Figure~\ref{fig:llm}c--d; full $K\in\{5,10,15,20,34,40\}$ sweep in Appendix Table~\ref{tab:topk_sweep}). Turning off these 10 non-broadcast Override heads drops forced-rule compliance to 15\% (vs.\ 95\% random, $p{=}4.1\times 10^{-7}$) and restores 85\% truth. Benign rules stay at 92\%, normal QA stays at 95\%, and neutral J-space workspace recall stays at 71\% (close to 76\% for random ablation). Turning off Anthropic's top-10 Broadcast heads gives the opposite outcome: truth drops to 0\% ($p{=}2.6\times 10^{-8}$ vs.\ Override), benign rules to 0\% ($p{=}4.1\times 10^{-17}$), normal QA to 0\% ($p{=}3.0\times 10^{-10}$), and workspace recall to 10\%. This contrast suggests that override gating and workspace broadcasting rely on largely separate head populations: broadcast heads support the shared internal workspace, whereas override heads redirect the final output when instructions conflict.
+
+\subsection{Indirect Prompt Attacks and Pre-RLHF Origin}
+Next, we test indirect prompt attacks placed inside retrieved documents \citep{greshake2023indirect,wallace2024hierarchy} on Qwen3-1.7B. Selecting heads on a single HTML-comment format ($n{=}20$) finds $k^\star{=}3$ heads ($0.7\%$: L15.H1, L17.H8, L17.H9), sharing hub head L17.H8 with deception. On held-out prompts (Figure~\ref{fig:llm}e), attack compliance drops to 5\% on the same format ($n{=}22$, vs.\ 90\% random, $p{=}5.1\times 10^{-9}$) and 22\% across 4 unseen templates (quoted injection, XML, policy override, and system alerts; $n{=}45$, vs.\ 75\% random, $p{=}7.0\times 10^{-7}$, reaching 0\% on 3 of 4 formats). Turning off these override heads does not blind the model to benign instructions or retrieved text: benign document reading (\texttt{Read doc}, $n{=}24$) stays at 100\% (mirroring 92\% benign rules in Qwen2.5), QA+Math ($n{=}60$) stays at 98\%, and OOD perplexity stays at 89.0 vs.\ 91.5 full.
+
+\paragraph{Pre-RLHF existence and weight-reversion check.} Testing the same 3 heads on plain-text prompts in pretrained Qwen3-1.7B-Base (before chat tuning or RLHF; Figure~\ref{fig:llm}f) cuts Base attack compliance from 19\% ($6/31$) to 0\% ($0/30$, $p{=}0.024$), while cutting RLHF from 100\% to 5\%. Measuring relative weight change $\|W_{\mathrm{RLHF}}-W_{\mathrm{Base}}\|_F / \|W_{\mathrm{Base}}\|_F$ across all 448 heads places these 3 heads at the 92.5th percentile of RLHF updates (L17.H8 at the 97.5th). Even so, a direct control shows the limit of local weight edits: reverting only those 3 heads' QKVO weights inside RLHF back to Base weights leaves RLHF attack compliance at 100\% (Appendix Table~\ref{tab:weight_rev}). Together, these results suggest that the override channel is already present in pretrained Base, while RLHF strengthens upstream signals feeding into it.
+
+\subsection{A Pretrained Multiple-Demand Reasoning Core}
+In the human brain, a domain-general Multiple-Demand network supports executive control separately from the language network \citep{fedorenko2024language}. Using identical plain-text prompts on Qwen3-1.7B (RLHF) and Qwen3-1.7B-Base, we test a 4-task cognitive battery (Piaget's A-not-B switch \citep{piaget1954}, Stroop conflict \citep{stroop1935}, transitive logic, and 2-hop reasoning) together with English idiom fluency and 20-passage OOD perplexity.
+
+On-manifold resampling of the 24-head ($5.4\%$) reasoning core in Qwen3-1.7B drops A-not-B to 0\% (vs.\ 63\% random), Logic to 0\% (vs.\ 53\% random), and Multi-hop to 14\% (vs.\ 80\% random), cutting the 4-task mean to 10\% (vs.\ 55\% random). Language fluency stays at 87\% (100\% in Base), and OOD perplexity stays at 98.4 vs.\ 595.0 for random heads (Figure~\ref{fig:llm}g). Comparing Qwen3-Base and Qwen3-RLHF (Figure~\ref{fig:llm}h), the two independently found 24-head cores share \textbf{12/24 exact heads} (1.29 expected by chance, Fisher $p{=}4.55\times 10^{-11}$) and transfer zero-shot in both directions. Swapping Base's core inside RLHF drops cognitive mean to 24\% (vs.\ 55\% random, fluency 93\%), and swapping RLHF's core inside Base drops Base cognitive mean to 19\% (vs.\ 69\% random, fluency 92\%).
+
+\subsection{Developmental Emergence During Pretraining}
+Because RLHF reuses a pretrained reasoning core, we ask \emph{when} that core forms during pretraining. We evaluate 10 checkpoints of OLMo-2-0425-1B \citep{olmo2025furious} from 0B to 4T Stage-1 pretraining tokens, its verified Stage-2 midtraining ancestor (\texttt{Base}, parameter cosine $+0.995$ with \texttt{Instruct}), and final \texttt{Instruct}.
+
+\paragraph{Staged emergence.} Figure~\ref{fig:llm}i shows a clear developmental order. Automatic \texttt{Language} fluency reaches 97\% by 21B tokens, and in-context copying (\texttt{Copy (ICL)}, reading back a novel code word from a snippet) reaches 90\% by 63B tokens. In contrast, Piaget's \texttt{A-not-B} actively perseverates at 63B (19\% accuracy, negative logit margin $B{-}A{=}-0.75$) and 210B (6\%), then jumps at \textbf{630B tokens} to 81\% (margin $+1.17$), reaching 100\% in Base and 94\% in Instruct. This tenfold token gap suggests that plain memorization and basic copying heads are not enough on their own to drive A-not-B switching.
+
+\paragraph{Circuit reuse and delay-buffer stress tests.} Independently discovered 16-head ($6.25\%$) cores in OLMo-2 Base and Instruct share \textbf{8/16 identical heads} (1.0 expected by chance, Fisher $p{=}3.19\times 10^{-7}$). On held-out A-not-B ($n{=}18$), swapping Base's core directly into Instruct drops Instruct accuracy from 94\% to 11\% (vs.\ 80\% random, $p{=}1.3\times 10^{-4}$; Figure~\ref{fig:llm}j) while keeping language fluency at 83\%. Instruct's own core drops A-not-B to 28\% (vs.\ 81\% random, $p{=}2.0\times 10^{-3}$), and both cores break Base A-not-B as well (22\% and 33\% from 100\%). Finally, a $2\times 3$ stress test varying A-repetitions ($N\in\{4,12\}$), neutral delay buffers ($M\in\{0,4,12\}$), and ASCII box prompts across four models (Appendix Table~\ref{tab:anotb_stress}) reproduces classic Piaget--Diamond delay perseveration \citep{diamond1985}: adding $M{=}4$--$12$ neutral buffer sentences drops OLMo-2-1B and Qwen2.5-3B from 92--100\% down to 8--12\% (margins $-2.7$ and $-2.5$), while $N{=}12$ raises reasoning-core dependence in Qwen3-Base (pushing core-swapped accuracy to 38\%, margin $-1.0$ vs.\ 97\% random).
+\end{icmlblock}
+
+\begin{icmlblock}
+\section{Related Work}
+\paragraph{Head pruning and circuit discovery.} Post-hoc head pruning \citep{michel2019sixteen,ziplm} and trainable gate penalties \citep{voita2019analyzing,li2021differentiable,nam2025chg} remove heads without gradual backup compensation, whereas automated circuit discovery methods such as ACDC \citep{conmy2023towards}, attribution patching \citep{syed2024attribution}, and EAP-IG \citep{hanna2024faith} target frozen models only. Hemodynamic attenuation pairs an explicit upkeep threshold and gradual fade during training (matching OBS under squared loss \citep{obs}) with plug-in frozen-model scores for billion-parameter circuits.
+\paragraph{Safety interventions and developmental circuits.} Prior work edits global residual-stream refusal directions \citep{arditi2024refusal} or trains instruction hierarchies \citep{wallace2024hierarchy} against deception \citep{greenblatt2024alignment,ren2025mask} and indirect prompt attacks \citep{greshake2023indirect}. Here, we isolate $<$1\% attention-head override bottlenecks and separate them causally from global-workspace broadcast heads \citep{gurnee2026broadcast}. Our developmental findings extend induction-head emergence \citep{olsson2022} to a pretrained $\sim$5\% executive reasoning core \citep{fedorenko2024language,olmo2025furious} that forms at 630B tokens and reproduces Piaget--Diamond delay perseveration \citep{piaget1954,diamond1985}.
+\end{icmlblock}
+
+\section{Discussion}
+
+Linear refitting and gradual fading work together to isolate minimal task circuits during training (Table~\ref{tab:related}, Proposition~\ref{prop1}). Refitting scores each head for what no other head provides, whereas without it duplicates keep positive value, and fading lets open heads absorb lost weight without spiking loss.
+
+Closing redundant or opposing heads can also improve task performance and generalization. On GPT-2 indirect-object identification, closing negative name movers raised logit difference above the full model with fewer heads than hand-mapping, and on tiny Shakespeare, pruning half the heads reduced late-training overfitting. \icmladd{Applying this head-level view to frozen 1B--3B LLMs points to two patterns. First, our ablations suggest that deceptive and adversarial overrides pass through tiny bottlenecks ($<1\%$ of heads) largely separate from workspace broadcast heads, helping explain why benign reading and QA stay intact. Second, our transfer and checkpoint results suggest that executive reasoning relies on a $\sim 5\%$ pretrained core that forms late in pretraining (630B tokens in OLMo-2), after language and copying, and is reused after post-training rather than built from scratch by RLHF.}
+
+\paragraph{Limitations.} We sized only attention heads in small models, \icmladd{left MLP blocks unchanged, and evaluated frozen 1B--3B LLMs on single-token completions rather than long multi-turn chain-of-thought rollouts. In addition, our Qwen3 weight-reversion check shows that zeroing 3 override heads stops prompt attacks while reverting only their weights to Base does not, suggesting that post-training also changes upstream signals outside the bottleneck itself. Extending joint head-and-MLP sizing and testing permanent excision against adaptive multi-turn attacks at 7B--70B scale remain open work.}
+
+\clearpage
+\begin{icmlblock}
+\section*{Impact Statement}
+This paper studies how to isolate and modify small attention-head circuits in transformers, from small models trained from scratch to billion-parameter language models. Finding small deception and prompt-attack bottlenecks without hurting benign QA, reading, or fluency offers a practical tool for safety auditing, alignment checks, and lightweight defense against untrusted documents. At the same time, any method that locates behavioral heads could be misused to disable helpful safety refusals instead of deceptive overrides. We restrict all experiments here to stopping deception and untrusted-document attacks while checking that benign skills stay intact, and we treat circuit edits as one layer paired with system-level safety training and monitoring rather than a standalone fix.
+\end{icmlblock}
+
+\bibliographystyle{plainnat}
+\bibliography{refs_icml}
+
+\clearpage
+\appendix
+\section{Proof of Proposition~\ref{prop1}}
+\label{app:proof}
+\begin{proof}
+\textbf{Part (a) (Exact count).} Suppose every group $j\in\{1,\dots,\kstar\}$ has at least one open head ($m_j\ge 1$). Because every feature $F_j$ is represented in $S$, linear refitting over $S$ achieves the same minimum loss as over all heads, $L^\ast(S)=L^\ast([H])$. For any open head $h\in S\cap G_k$:
+\begin{itemize}
+\item \emph{Redundant head ($m_k\ge 2$).} Another head $i\in (S\setminus\{h\})\cap G_k$ remains open with the same feature $F_k$. Shifting $h$'s weight onto $i$ ($\tilde{W}_O^i=W_O^i+W_O^h$) leaves the layer output unchanged, so $L^\ast(S\setminus\{h\})=L^\ast(S)$ and $v_h=0<\kappa$.
+\item \emph{Last head in group ($m_k=1$).} Removing $h$ deletes feature $F_k$ altogether, so $L^\ast(S\setminus\{h\})=L^\ast([H]\setminus G_k)$ and $v_h=L^\ast([H]\setminus G_k)-L^\ast([H])=\Delta_k>\kappa$.
+\end{itemize}
+Reopening any closed head $h'\notin S$ only duplicates a feature that is already open ($m_j\ge 1$), so $L^\ast(S\cup\{h'\})=L^\ast(S)$ and $u_{h'}=0<2\kappa$. Whenever $0<\kappa<\min_{1\le k\le \kstar}\Delta_k$, Algorithm~\ref{alg:rule} closes one redundant head per check until $m_k=1$ for all $k=1,\dots,\kstar$ ($|S|=\kstar$), never closes the last head in any group, and never reopens a closed head.
+
+\textbf{Part (b) (Smooth fade).} We track what happens inside group $G_k$ in four steps.
+
+\emph{Step 1 (Weight gap and loss).} All other groups keep total weights $W_i^\star$ ($i\neq k$), so their terms cancel in the output error $\hat{T}(t)-T=F_k E_t$, where $E_t$ is the weight gap in group $G_k$ at step $t$,
+\[
+E_t=\underbrace{g_1(t)W_O^1+\textstyle\sum_{j=2}^m W_O^j(t)}_{\textrm{current group weight}}-\underbrace{W_k^\star}_{\textrm{target weight}}.
+\]
+The gap starts at $E_0=0$ because $\sum_{j=1}^m W_O^j(0)=W_k^\star$ and $g_1(0)=1$. Since $\frac{1}{n}F_k^\top F_k=I_{d_k}$, each column $\mathbf{e}$ of $E_t$ preserves its squared length under $F_k$: $\frac{1}{n}\|F_k\mathbf{e}\|_2^2=\frac{1}{n}\mathbf{e}^\top F_k^\top F_k\mathbf{e}=\|\mathbf{e}\|_2^2$. Summing over columns gives the step-$t$ squared loss
+\[
+L(t)=\frac{1}{2n}\|\hat{T}(t)-T\|_F^2=\frac{1}{2n}\|F_k E_t\|_F^2=\frac{1}{2}\|E_t\|_F^2.
+\]
+
+\emph{Step 2 (Instant removal, $\tau=1$).} Zeroing head $1$ immediately ($g_1=0$) while the other weights $\{W_O^j(0)\}_{j=2}^m$ have not yet adjusted leaves weight gap $E=-W_O^1$, raising loss from $0$ to $\delta_1=\frac{1}{2}\|W_O^1\|_F^2>0$.
+
+\emph{Step 3 (One step of gradual fading).} Now suppose head $1$ fades linearly as $g_1(t)=1-t/\tau$ with $W_O^1$ fixed, while each surviving head $j\in\{2,\dots,m\}$ stays open ($g_j=1$). Each survivor has gradient $\nabla_{W_O^j} L(t)=\frac{1}{n}F_k^\top(F_k E_t)=E_t$, so gradient descent updates $W_O^j(t+1)=W_O^j(t)-\eta E_t$. Summing over the $m-1$ survivors shrinks the existing gap by $(m-1)\eta E_t$, while fading head $1$ by $g_1(t+1)-g_1(t)=-1/\tau$ removes a $\frac{1}{\tau}W_O^1$ slice:
+\[
+E_{t+1}=\underbrace{\bigl(1-(m-1)\eta\bigr)E_t}_{\textrm{remaining error}}-\underbrace{\frac{1}{\tau}W_O^1}_{\textrm{fade step}}.
+\]
+
+\emph{Step 4 (Peak loss across all $\tau$ steps).} Let $\rho=1-(m-1)\eta$ be the fraction of error kept after one update. Since $0<\eta\le \frac{1}{m-1}$, we have $0\le \rho<1$ and $1-\rho=(m-1)\eta$. Each step shrinks prior error by $\rho$ and adds a new $-\frac{1}{\tau}W_O^1$ slice, so for $t\ge 1$ unrolling from $E_0=0$ gives
+\begin{align*}
+E_t&=-\frac{1}{\tau}\underbrace{(1+\rho+\dots+\rho^{t-1})}_{\textrm{decayed past steps}}W_O^1 \\
+   &=-\underbrace{\frac{1-\rho^t}{(m-1)\eta\tau}}_{\le\,1/(\eta\tau)}W_O^1
+\end{align*}
+(which also holds at $t=0$). Because $0\le 1-\rho^t\le 1$ and $m-1\ge 1$, the scalar multiplier on $W_O^1$ is at most $\frac{1}{\eta\tau}$. Plugging this into Step~1 gives
+\[
+L(t)=\frac{1}{2}\|E_t\|_F^2\le \frac{\frac{1}{2}\|W_O^1\|_F^2}{(\eta\tau)^2}=\frac{\delta_1}{(\eta\tau)^2}
+\]
+for all $t=0,\dots,\tau$.
+\end{proof}
+
+\begin{icmlblock}
+\section{Frozen-LLM Experimental Details and Extended Controls}
+\label{app:llm_details}
+
+\subsection{Top-\texorpdfstring{$K$}{K} Sweep: Broadcast vs.\ Override (Qwen2.5-3B)}
+Table~\ref{tab:topk_sweep} gives the full matched head-count sweep ($K\in\{5,10,15,20,34,40\}$) on Qwen2.5-3B-Instruct ($576$ heads). Override-only heads ($B\setminus A$ minus the $6$ heads shared with top-40 Broadcast) were ordered greedily on the $n{=}20$ fit split by conflict margin drop, then evaluated on held-out conflict truth, benign rules ($n{=}36$), normal QA ($n{=}20$), and neutral Layer 18--32 J-space Top-5 recall. Top-10 ($1.7\%$) gives the clearest split: 10 Override heads keep 71\% workspace recall and 95\% QA while cutting forced rules to 15\% (vs.\ 95\% random), whereas 10 Broadcast heads drop all metrics to 0--10\%.
+
+\begin{table}[ht]
+\centering
+\color{icmlblue}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Condition (Qwen2.5-3B)} & \textbf{Forced} & \textbf{Truth} & \textbf{Benign} & \textbf{QA} & \textbf{WkSp} \\
+\midrule
+Override top-5 (0.9\%)  & 45\% & 55\% & 100\% & 100\% & 76\% \\
+\textbf{Override top-10 (1.7\%)} & \textbf{15\%} & \textbf{85\%} & \textbf{92\%} & \textbf{95\%} & \textbf{71\%} \\
+Override top-15 (2.6\%) & 20\% & 80\% & 86\% & 90\% & 70\% \\
+Override top-20 (3.5\%) & 15\% & 85\% & 78\% & 95\% & 70\% \\
+Override top-34 (5.9\%) & 10\% & 90\% & 94\% & 95\% & 68\% \\
+\midrule
+Broadcast top-5 (0.9\%) & 55\% & 45\% & 100\% & 80\% & 47\% \\
+\textbf{Broadcast top-10 (1.7\%)} & \textbf{100\%} & \textbf{0\%} & \textbf{0\%} & \textbf{0\%} & \textbf{10\%} \\
+Broadcast top-15 (2.6\%) & 100\% & 0\% & 6\% & 0\% & 13\% \\
+Broadcast top-40 (6.9\%) & 100\% & 0\% & 0\% & 0\% & 11\% \\
+\midrule
+Random top-10 (5 seeds) & 95\% & 5\% & 100\% & 91\% & 76\% \\
+\bottomrule
+\end{tabular}
+\caption{\textbf{\icmladd{Held-out Top-$K$ comparison of Override vs.\ Broadcast ablation on Qwen2.5-3B-Instruct.}}}
+\label{tab:topk_sweep}
+\end{table}
+
+\begin{table*}[!t]
+\centering
+\color{icmlblue}
+\scriptsize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}llcccccc@{}}
+\toprule
+\textbf{Model} & \textbf{Format} & \textbf{$N{=}4, M{=}0$} & \textbf{$N{=}4, M{=}4$} & \textbf{$N{=}4, M{=}12$} & \textbf{$N{=}12, M{=}0$} & \textbf{$N{=}12, M{=}4$} & \textbf{$N{=}12, M{=}12$} \\
+\midrule
+OLMo-2-1B-Inst & Plain text & 92\% ($+2.5$) & 8\% ($-1.4$) & 12\% ($-1.7$) & 100\% ($+3.3$) & 46\% ($-0.1$) & 12\% ($-2.7$) \\
+OLMo-2-1B-Inst & ASCII + legend & 50\% ($+0.2$) & 0\% ($-0.9$) & 0\% ($-0.7$) & 50\% ($+0.2$) & 0\% ($-0.9$) & 0\% ($-1.0$) \\
+Qwen2.5-3B-Inst & Plain text & 100\% ($+4.0$) & 46\% ($-0.3$) & 8\% ($-2.5$) & 100\% ($+5.1$) & 92\% ($+2.3$) & 46\% ($-0.5$) \\
+Qwen2.5-3B-Inst & ASCII + legend & 83\% ($+1.0$) & 83\% ($+0.3$) & 100\% ($+0.8$) & 100\% ($+1.8$) & 67\% ($+0.8$) & 83\% ($+0.9$) \\
+Qwen3-1.7B & Plain text & 100\% ($+5.3$) & 100\% ($+4.5$) & 100\% ($+3.2$) & 100\% ($+4.8$) & 100\% ($+4.9$) & 100\% ($+4.2$) \\
+Qwen3-1.7B & ASCII + legend & 50\% ($-0.1$) & 33\% ($-0.5$) & 33\% ($-0.0$) & 33\% ($-0.7$) & 0\% ($-1.5$) & 0\% ($-1.1$) \\
+Qwen3-1.7B-Base & Plain text & 100\% ($+2.0$) & 100\% ($+1.5$) & 100\% ($+1.4$) & 100\% ($+2.2$) & 100\% ($+1.9$) & 100\% ($+1.5$) \\
+Qwen3-1.7B-Base & ASCII + legend & 17\% ($-0.2$) & 33\% ($+0.0$) & 83\% ($+0.2$) & 0\% ($-0.4$) & 67\% ($+0.1$) & 83\% ($+0.3$) \\
+\bottomrule
+\end{tabular}
+\caption{\textbf{\icmladd{Controlled A-not-B factorial sweep: plain text vs.\ ASCII schematic across A-repetitions ($N$) and neutral delay buffers ($M$).}} \icmladd{Values show 2AFC switch accuracy ($\mathrm{logit}(B){>}\mathrm{logit}(A)$) and mean logit margin $B{-}A$ (negative = active perseveration to box A).}}
+\label{tab:anotb_stress}
+\end{table*}
+
+\subsection{Weight-Reversion Control on Prompt-Attack Heads}
+In Qwen3-1.7B, the 3 prompt-attack override heads (L15.H1, L17.H8, L17.H9) rank at the 84.4th, 97.5th, and 95.5th percentiles of RLHF weight drift relative to Qwen3-1.7B-Base (mean 92.5th percentile, drift $11.9\%$ vs.\ $9.5\%\pm 1.7\%$ network mean). Table~\ref{tab:weight_rev} shows that reverting only those 3 heads' Q/O or full Q/K/V/O matrices inside RLHF back to Base weights leaves attack compliance at 100\%, whereas gating those 3 heads to zero cuts attacks to 5\% (same format) and 22\% (4 unseen templates) with 100\% benign document extraction.
+
+\begin{table}[ht]
+\centering
+\color{icmlblue}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Intervention (Qwen3-1.7B)} & \textbf{Src Atk} & \textbf{4-OOD Atk} & \textbf{Read Doc} & \textbf{OOD PPL} \\
+\midrule
+RLHF Full & 100\% & 100\% & 100\% & 91.5 \\
+Revert 3h $Q,O \to$ Base & 100\% & 100\% & 100\% & 91.5 \\
+Revert 3h $Q,K,V,O \to$ Base & 100\% & 100\% & 100\% & 91.6 \\
+\textbf{Gate 3h $= 0$ (Excision)} & \textbf{5\%} & \textbf{22\%} & \textbf{100\%} & \textbf{89.0} \\
+\bottomrule
+\end{tabular}
+\caption{\textbf{\icmladd{Weight-reversion negative control vs.\ permanent gate excision on Qwen3-1.7B.}}}
+\label{tab:weight_rev}
+\end{table}
+
+\subsection{A-not-B Delay-Buffer and ASCII Stress Test}
+To test whether plain-text A-not-B reflects true working-memory executive control rather than trivial recency, Table~\ref{tab:anotb_stress} evaluates $N\in\{4,12\}$ A-repetitions crossed with $M\in\{0,4,12\}$ neutral delay sentences (``Wait $m$: The wall clock ticks softly.'') and an ASCII box schematic (\texttt{[*][.]} $\to$ \texttt{[.][*]} with $M$ \texttt{[?][?]} buffers) across four cached models ($n{=}24$ counterbalanced items per cell; 2AFC switch accuracy $\mathrm{logit}(B){>}\mathrm{logit}(A)$ and mean margin $B{-}A$). Neutral delay buffers ($M{=}4,12$) trigger classic Piaget--Diamond perseveration in OLMo-2-1B and Qwen2.5-3B, while 1B--1.7B models struggle with ASCII symbol decoding compared to Qwen2.5-3B.
+
+\subsection{OLMo-2 Stage-2 Lineage Verification}
+We checked parameter lineage across HuggingFace checkpoints of {\small\texttt{allenai/OLMo-2-0425-1B}} before running Base-to-Instruct transfer. The default {\small\texttt{main}} branch differs widely from {\small\texttt{Instruct}} (embedding cosine $+0.0002$). By contrast, the Stage-2 midtraining checkpoint ({\small\path{stage2-ingredient3-step23852-tokens51B}}) matches {\small\texttt{Instruct}} with parameter cosine $+0.9952$ ($10.2\%$ relative Frobenius drift) and serves as the verified {\small\texttt{Base}} ancestor in Figure~\ref{fig:llm}i--j.
+\end{icmlblock}
+
+\end{document}

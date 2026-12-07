@@ -1,0 +1,33 @@
+{
+ "R": 2,
+ "k": 2,
+ "H_init": 2,
+ "NN_init": 1,
+ "seed": 0,
+ "dense": true,
+ "alpha": 0.08,
+ "warm": 0.25,
+ "stop": 0.9,
+ "every": 20,
+ "fade": 100,
+ "steps": 5000,
+ "heads": 2,
+ "neurons": 1,
+ "loss": 0.35703152418136597,
+ "L_triv": 32.537376403808594,
+ "rel_loss": 0.010972965974588363,
+ "items_mse_per_coord": 9.946060890797526e-05,
+ "abs_mse_per_coord": 0.17692439258098602,
+ "abs_triv_per_coord": 0.35729628801345825,
+ "price_head": 2.603,
+ "price_neuron": 0.04083,
+ "kept_head_values": [
+  16.143,
+  16.263
+ ],
+ "kept_neuron_values": [
+  0.3618
+ ],
+ "n_events": 0,
+ "seconds": 59.1
+}

@@ -1,0 +1,13 @@
+[factual] 44 one-token capitals, 22 known in all 3 templates; fit 11 countries, test 11
+[factual s0] all open: loss 0.748 acc 90.9%; all closed: loss 3.857 acc 6.1%; head upkeep 0.0311, MLP upkeep 0.7461
+[factual s0] 144 decisions, 156 s
+  kept heads (13): 0.1 0.3 0.4 0.5 0.6 0.7 6.4 8.11 9.8 10.0 10.10 11.2 11.3
+  kept MLPs  (1): [0]
+  held out: acc 78.8% loss 1.143  (full: acc 90.9% loss 0.655)
+  MLP layers kept: [0];  heads by layer: {0: 6, 6: 1, 8: 1, 9: 1, 10: 2, 11: 2}
+[greater s0] all open: loss 0.045 acc 100.0%; all closed: loss 1.612 acc 23.0%; head upkeep 0.0157, MLP upkeep 0.3762
+[greater s0] 149 decisions, 585 s
+  kept heads (7): 0.1 0.3 0.5 5.1 7.10 9.1 10.2
+  kept MLPs  (0): []
+  held out: acc 28.0% loss 1.549  (full: acc 100.0% loss 0.047)
+  published heads kept: 3 of 7;  published MLPs 8-11 kept: 0 of 4

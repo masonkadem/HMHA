@@ -1,0 +1,21 @@
+[factual] 44 one-token capitals, 22 known in all 3 templates; fit 11 countries, test 11
+[factual s0] all open: loss 0.748 acc 90.9%; all closed: loss 3.857 acc 6.1%; head upkeep 0.0311, MLP upkeep 0.0311
+[factual s0] 137 decisions, 147 s
+  kept heads (9): 0.1 0.4 0.7 6.4 8.11 9.8 10.0 10.10 11.2
+  kept MLPs  (10): [0, 1, 2, 3, 5, 6, 7, 8, 10, 11]
+  held out: acc 90.9% loss 0.647  (full: acc 90.9% loss 0.655)
+  MLP layers kept: [0, 1, 2, 3, 5, 6, 7, 8, 10, 11];  heads by layer: {0: 3, 6: 1, 8: 1, 9: 1, 10: 2, 11: 1}
+[factual] 44 one-token capitals, 22 known in all 3 templates; fit 11 countries, test 11
+[factual s1] all open: loss 0.543 acc 97.0%; all closed: loss 4.082 acc 3.0%; head upkeep 0.0354, MLP upkeep 0.0354
+[factual s1] 139 decisions, 145 s
+  kept heads (8): 0.4 0.7 6.4 8.11 9.8 10.0 10.10 11.2
+  kept MLPs  (9): [0, 1, 2, 3, 4, 7, 8, 9, 10]
+  held out: acc 81.8% loss 0.999  (full: acc 84.8% loss 0.860)
+  MLP layers kept: [0, 1, 2, 3, 4, 7, 8, 9, 10];  heads by layer: {0: 2, 6: 1, 8: 1, 9: 1, 10: 2, 11: 1}
+[factual] 44 one-token capitals, 22 known in all 3 templates; fit 11 countries, test 11
+[factual s2] all open: loss 0.746 acc 87.9%; all closed: loss 4.083 acc 3.0%; head upkeep 0.0334, MLP upkeep 0.0334
+[factual s2] 139 decisions, 153 s
+  kept heads (9): 0.1 0.4 2.2 6.4 8.11 9.8 10.0 10.10 11.2
+  kept MLPs  (8): [0, 1, 2, 3, 4, 6, 10, 11]
+  held out: acc 87.9% loss 0.869  (full: acc 93.9% loss 0.657)
+  MLP layers kept: [0, 1, 2, 3, 4, 6, 10, 11];  heads by layer: {0: 2, 2: 1, 6: 1, 8: 1, 9: 1, 10: 2, 11: 1}
